@@ -5,7 +5,7 @@ class conf{
         'database' => 'synop',
         'login '   => 'root',
         'password' => '');
-
+cxxcx
     static public function getLogin(): string{
         return statuc::$databases['login']; }
 
