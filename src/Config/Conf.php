@@ -1,36 +1,24 @@
 <?php
 
-namespace App\Covoiturage\Config;
+$dbPath = __DIR__ . '/../DB/synop.db';
+
+try {
+
+    $pdo = new \PDO("sqlite:$dbPath");
 
 
-class Conf {
-static private array $databases = array(
-// Le nom d'hote est localhost sur votre machine
-'hostname' => 'localhost',
-// Sur votre machine, vous devrez creer une BDD
-'database' => 'r301-tp3',
-// Sur votre machine, vous avez surement un compte 'root'
-'login' => 'root',
-// Sur votre machine, vous avez créé ou non ce mdp a l'installation
-'password' => '123456789'
-);
-static public function getLogin() : string {
-// L'attribut statique $databases s'obtient
-// avec la syntaxe static::$databases
-// au lieu de $this->databases pour un attribut non statique
-return static::$databases['login'];
-}
+    $pdo->setAttribute(\PDO::ATTR_ERRMODE, \PDO::ERRMODE_EXCEPTION);
 
-static public function getHostname() : string {
-    return static::$databases['hostname'];
-}
+    $query = "SELECT * FROM stations LIMIT 10";
+    $stmt = $pdo->query($query);
 
-static public function getDatabase() : string {
-    return static::$databases['database'];
-}
+    $results = $stmt->fetchAll(\PDO::FETCH_ASSOC);
+    foreach ($results as $row) {
+        echo "Nom : " . $row['id_station'] . ", Email : " . $row['nom'] . "<br>";
+    }
 
-static public function getPassword() : string {
-    return static::$databases['password'];
-}
+} catch (\PDOException $e) {
+    // Gérer les erreurs de connexion ou d'exécution
+    echo "Erreur : " . $e->getMessage();
 }
 ?>
