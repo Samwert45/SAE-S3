@@ -11,9 +11,7 @@ class ControllerStation {
         self::afficheVue('station/list.php', ['stations' => $stations], 'Liste des stations'); // Redirection vers la vue
     }
 
-
-<<<<<<< HEAD
-   public static function regionCarte(){
+    public static function regionCarte(){
         $region = $_GET['region'] ?? null;
 
         if ($region) {
@@ -21,10 +19,6 @@ class ControllerStation {
             self::afficheVue('station/inforegion.php', ['departements' => $departements], 'Liste des stations'); 
         }
     }
-=======
->>>>>>> 5472546954d9885a49bbccb7adc9adbfd419d743
-    
-
 
     public static function read() {
         $numer_sta = $_GET['numer_sta'] ?? null;
