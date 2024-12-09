@@ -20,6 +20,8 @@ class ControllerStation {
         }
     }
     
+    
+
     public static function read() {
         $login = $_GET['numer_sta'] ?? null;
     
