@@ -11,13 +11,13 @@ class ControllerStation {
         self::afficheVue('station/list.php', ['stations' => $stations], 'Liste des stations'); // Redirection vers la vue
     }
     
-    
+
 
     public static function read() {
-        $login = $_GET['numer_sta'] ?? null;
+        $numer_sta = $_GET['numer_sta'] ?? null;
     
-        if ($login) {
-            $station = (new StationRepository())->select($login);
+        if ($numer_sta) {
+            $station = (new StationRepository())->select($numer_sta);
             if (is_object($station)) {
                 self::afficheVue('station/detail.php', ['station' => $station], 'Détail station');
             } else {
