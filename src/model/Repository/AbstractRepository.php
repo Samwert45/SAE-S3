@@ -20,6 +20,21 @@ abstract class AbstractRepository{
         
         return $table;
     }
+
+    public function selectAllWhere(string $nomCle,string $valeurCle): array{
+        $pdo = DatabaseConnection::getPdo();
+        $nomTable = $this->getNomTable();
+        $table = [];
+        $query = "SELECT * FROM $nomTable WHERE $nomCle = :valeurCle";
+        $pdoStatement = $pdo->prepare($query);
+        $pdoStatement->execute(['valeurCle' => $valeurCle]);
+        foreach ($pdoStatement as $objetFormatTableau) {
+            $table[] = $this->construire($objetFormatTableau);
+        }
+        
+        return $table;
+    }
+
     protected abstract function construire(array $objetFormatTableau): AbstractDataObject;
 
     public function select(string $valeurClePrimaire): ?AbstractDataObject {

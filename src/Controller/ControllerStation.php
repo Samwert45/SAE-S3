@@ -11,6 +11,8 @@ class ControllerStation {
         self::afficheVue('station/list.php', ['stations' => $stations], 'Liste des stations'); // Redirection vers la vue
     }
     
+    
+
     public static function read() {
         $login = $_GET['numer_sta'] ?? null;
     
