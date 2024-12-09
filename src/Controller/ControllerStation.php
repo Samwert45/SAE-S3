@@ -15,8 +15,8 @@ class ControllerStation {
         $region = $_GET['region'] ?? null;
 
         if ($region) {
-            $departement = (new )
-            self::afficheVue('station/inforegion.php', ['region' => $region], 'Liste des stations'); 
+            $departements = (new StationRepository())->selectAllWhere("nom_reg",$region); 
+            self::afficheVue('station/inforegion.php', ['departements' => $departements], 'Liste des stations'); 
         }
     }
     
