@@ -26,6 +26,10 @@ class ControllerStation {
         }
     }
 
+    public static function carte() {
+        self::afficheVue('station/carte.php', [], 'Carte');
+    }
+
     public static function error(string $errorMessage){
         self::afficheVue('station/error.php', ['error' => $errorMessage], 'Erreur');
     }
