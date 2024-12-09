@@ -1,5 +1,5 @@
 <?php
-namespace App\Covoiturage\Lib;
+namespace App\SAE3\Lib;
 
 /**
  * An example of a general-purpose implementation that includes the optional

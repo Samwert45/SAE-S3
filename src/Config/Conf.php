@@ -1,24 +1,14 @@
 <?php
+namespace App\SAE3\Config;
 
-$dbPath = __DIR__ . '/../DB/synop.db';
+class Conf {
+    static private array $databases = array(
+        // Chemin absolu vers le fichier de la base de données SQLite
+        'database_path' => __DIR__ . '/../DB/synop.db', // Chemin relatif à ce fichier
+    );
 
-try {
-
-    $pdo = new \PDO("sqlite:$dbPath");
-
-
-    $pdo->setAttribute(\PDO::ATTR_ERRMODE, \PDO::ERRMODE_EXCEPTION);
-
-    $query = "SELECT * FROM stations LIMIT 10";
-    $stmt = $pdo->query($query);
-
-    $results = $stmt->fetchAll(\PDO::FETCH_ASSOC);
-    foreach ($results as $row) {
-        echo "Nom : " . $row['id_station'] . ", Email : " . $row['nom'] . "<br>";
+    static public function getDatabasePath() : string {
+        return static::$databases['database_path'];
     }
-
-} catch (\PDOException $e) {
-    // Gérer les erreurs de connexion ou d'exécution
-    echo "Erreur : " . $e->getMessage();
 }
 ?>

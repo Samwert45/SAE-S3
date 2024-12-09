@@ -1,0 +1,43 @@
+<?php
+
+namespace App\SAE3\Controller;
+
+use App\SAE3\model\Repository\StationRepository;
+
+class ControllerStation {
+
+    public static function readAll() {
+        $stations = (new StationRepository())->selectAll(); // Appel au modèle pour gérer la BD
+        self::afficheVue('station/list.php', ['stations' => $stations], 'Liste des stations'); // Redirection vers la vue
+    }
+    
+    public static function read() {
+        $login = $_GET['numer_sta'] ?? null;
+    
+        if ($login) {
+            $station = (new StationRepository())->select($login);
+            if (is_object($station)) {
+                self::afficheVue('station/detail.php', ['station' => $station], 'Détail station');
+            } else {
+                self::afficheVue('station/error.php', [], 'Erreur');
+            }
+        } else {
+            self::afficheVue('station/error.php', [], 'Erreur');
+        }
+    }
+
+    public static function error(string $errorMessage){
+        self::afficheVue('station/error.php', ['error' => $errorMessage], 'Erreur');
+    }
+
+    private static function afficheVue(string $cheminVueBody, array $parametres = [], string $pagetitle = ''): void {
+        $parametres['cheminVueBody'] = $cheminVueBody;
+        $parametres['pagetitle'] = $pagetitle;
+    
+        extract($parametres);
+        require __DIR__ . "/../view/view.php";
+    }
+}
+
+
+?>
