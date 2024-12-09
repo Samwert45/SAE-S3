@@ -7,7 +7,9 @@ use App\SAE3\model\Repository\DatabaseConnection;
 use App\SAE3\model\DataObject\AbstractDataObject;
 
 abstract class AbstractRepository{
+
     protected abstract function getNomTable(): string;
+
     public function selectAll(): array{
         $pdo = DatabaseConnection::getPdo();
         $nomTable = $this->getNomTable();

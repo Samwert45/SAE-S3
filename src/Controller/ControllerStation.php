@@ -10,6 +10,15 @@ class ControllerStation {
         $stations = (new StationRepository())->selectAll(); // Appel au modèle pour gérer la BD
         self::afficheVue('station/list.php', ['stations' => $stations], 'Liste des stations'); // Redirection vers la vue
     }
+
+    public static function regionCarte(){
+        $region = $_GET['region'] ?? null;
+
+        if ($region) {
+            $departement = (new )
+            self::afficheVue('station/inforegion.php', ['region' => $region], 'Liste des stations'); 
+        }
+    }
     
     public static function read() {
         $login = $_GET['numer_sta'] ?? null;
