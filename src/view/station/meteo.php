@@ -2,12 +2,12 @@
 echo "<h1>Météo actuelle</h1>";
 
 $infosMeteo = [
-    'Température' => $weather->getTemperature() . "°C",
-    'Humidité' => $weather->getHumidite() . "%",
-    'Pression' => $weather->getPression() . " hPa",
-    'Vitesse du vent' => $weather->getVitesseVent() . " km/h",
-    'Direction du vent' => $weather->getDirectionVent() . "°",
-    'Type de nuage' => $weather->getTypeNuage()
+    'Température' => $meteo->getTemperature() . "°C",
+    'Humidité' => $meteo->getHumidite() . "%",
+    'Pression' => $meteo->getPression() . " hPa",
+    'Vitesse du vent' => $meteo->getVitesseVent() . " km/h",
+    'Direction du vent' => $meteo->getDirectionVent() . "°",
+    'Type de nuage' => $meteo->getTypeNuage()
 ];
 
 foreach ($infosMeteo as $label => $valeur) {

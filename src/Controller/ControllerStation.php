@@ -41,11 +41,11 @@ class ControllerStation {
     }
 
     public static function meteo() {
-        $weatherRepo = new MeteoRepository();
-        $weatherData = $weatherRepo->fetchWeatherData();
+        $meteoRepo = new MeteoRepository();
+        $meteoData = $meteoRepo->fetchMeteoData();
        
-        if ($weatherData) {
-            self::afficheVue('station/meteo.php', ['weather' => $weatherData], 'Météo actuelle');
+        if ($meteoData) {
+            self::afficheVue('station/meteo.php', ['meteo' => $meteoData], 'Météo actuelle');
         } else {
             self::afficheVue('meteo/error.php', ['error' => 'Impossible de récupérer les données météo.'], 'Erreur');
         }

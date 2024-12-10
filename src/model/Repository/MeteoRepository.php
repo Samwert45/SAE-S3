@@ -6,7 +6,7 @@ use App\SAE3\model\DataObject\Meteo;
 
 class MeteoRepository {
 
-    public function fetchWeatherData() {
+    public function fetchMeteoData() {
         $url = 'https://public.opendatasoft.com/api/explore/v2.1/catalog/datasets/donnees-synop-essentielles-omm/records?select=numer_sta%2Cdate%2Ct%20AS%20temperature%2Cu%20AS%20humidite%2Cpres%20AS%20pression_station%2Cff%20AS%20vitesse_vent%2Cdd%20AS%20direction_vent%2Ccl%20AS%20type_nuage_etage_inferieur&where=numer_sta%20%3D%2078925&order_by=date%20DESC&limit=1';
 
         $options = [
