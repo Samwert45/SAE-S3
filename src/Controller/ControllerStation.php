@@ -50,9 +50,9 @@ class ControllerStation {
         $meteoData = $meteoRepo->fetchMeteoData($id_station);
        
         if ($meteoData) {
-            self::afficheVue('station/meteo.php', ['meteo' => $meteoData], 'Météo actuelle');
+            self::afficheVue('station/meteo.php', ['statut' => 'Météo actuelle','meteo' => $meteoData], 'Météo actuelle');
         } else {
-            self::afficheVue('station/error.php', ['error' => 'Impossible de récupérer les données météo.'], 'Erreur');
+            self::afficheVue('station/meteo.php', ['statut' => 'Erreur aucune donnée','meteo' => $meteoData], 'Météo actuelle');
         }
     }
 

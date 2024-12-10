@@ -11,7 +11,7 @@
                 <ul>
                     <li><a href="../web/frontController.php?action=readAll&controller=station">Accueil des stations</a></li>
                     <li><a href="../web/frontController.php?action=carte&controller=station">Carte</a></li>
-                    <li><a href="../web/frontController.php?action=readAll&controller=trajet">Accueil des trajets</a></li>
+                    <li><a href="../web/frontController.php?action=rechercheStation&controller=station">Recherche station</a></li>
                 </ul>
             </nav>
         </header>
