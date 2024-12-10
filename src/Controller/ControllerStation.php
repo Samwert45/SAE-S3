@@ -17,7 +17,7 @@ class ControllerStation {
 
         if ($region) {
             $departements = (new StationRepository())->selectAllWhere("nom_reg",$region); 
-            self::afficheVue('station/inforegion.php', ['departements' => $departements], 'Liste des stations'); 
+            self::afficheVue('station/infoRegion.php', ['departements' => $departements], 'Liste des stations'); 
         }
     }
 
@@ -40,14 +40,19 @@ class ControllerStation {
         self::afficheVue('station/carte.php', [], 'Carte');
     }
 
-    public static function meteo() {
+    public static function rechercheStation(){
+        self::afficheVue('station/rechercheStation.php', [], 'Recherche station');
+    }
+
+    public static function dataMeteo() {
+        $id_station = $_POST["station_id"];
         $meteoRepo = new MeteoRepository();
-        $meteoData = $meteoRepo->fetchMeteoData();
+        $meteoData = $meteoRepo->fetchMeteoData($id_station);
        
         if ($meteoData) {
             self::afficheVue('station/meteo.php', ['meteo' => $meteoData], 'Météo actuelle');
         } else {
-            self::afficheVue('meteo/error.php', ['error' => 'Impossible de récupérer les données météo.'], 'Erreur');
+            self::afficheVue('station/error.php', ['error' => 'Impossible de récupérer les données météo.'], 'Erreur');
         }
     }
 

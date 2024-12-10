@@ -1,4 +1,5 @@
 <?php 
+require __DIR__ . '/rechercheStation.php';
 echo "<h1>Météo actuelle</h1>";
 
 $infosMeteo = [
@@ -13,3 +14,4 @@ $infosMeteo = [
 foreach ($infosMeteo as $label => $valeur) {
     echo "<p><strong>{$label}:</strong> {$valeur}</p>";
 }
+?>
