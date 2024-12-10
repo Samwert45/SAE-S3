@@ -3,6 +3,7 @@
 namespace App\SAE3\Controller;
 
 use App\SAE3\model\Repository\StationRepository;
+use App\SAE3\model\Repository\MeteoRepository;
 
 class ControllerStation {
 
@@ -37,6 +38,17 @@ class ControllerStation {
 
     public static function carte() {
         self::afficheVue('station/carte.php', [], 'Carte');
+    }
+
+    public static function meteo() {
+        $weatherRepo = new MeteoRepository();
+        $weatherData = $weatherRepo->fetchWeatherData();
+       
+        if ($weatherData) {
+            self::afficheVue('station/meteo.php', ['weather' => $weatherData], 'Météo actuelle');
+        } else {
+            self::afficheVue('meteo/error.php', ['error' => 'Impossible de récupérer les données météo.'], 'Erreur');
+        }
     }
 
     public static function error(string $errorMessage){
