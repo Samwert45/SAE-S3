@@ -10,10 +10,6 @@ foreach($departements as $departement) {
         
         if ($departementActuel !== $departement->getNom_dept()) {
             $departementActuel = $departement->getNom_dept();
-            if ($departementActuel == null){
-                $departementActuel = 'pas de département précisé';
-            }
-            
             echo "<h3>\nDépartement $departementActuel :\n</h3>";
         }
 
