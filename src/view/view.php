@@ -3,7 +3,7 @@
     <head>
         <meta charset="UTF-8">
         <title><?php echo htmlspecialchars($pagetitle, ENT_QUOTES, 'UTF-8'); ?></title>
-        <link rel="stylesheet" href="../web/assets/style.css">
+        <link rel="stylesheet" href="../web/assets/css/style.css">
     </head>
     <body>
         <header>
