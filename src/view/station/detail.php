@@ -1,29 +1,40 @@
-<?php
-    echo htmlspecialchars("Info station :");
-    echo "<br>";
-    echo htmlspecialchars("ID Station : " . $station->getId_station());
-    echo "<br>";
-    echo htmlspecialchars("Nom : " . $station->getNom());
-    echo "<br>";
-    echo htmlspecialchars("Latitude : " . $station->getLatitude());
-    echo "<br>";
-    echo htmlspecialchars("Longitude : " . $station->getLongitude());
-    echo "<br>";
-    echo htmlspecialchars("Altitude : " . $station->getAltitude());
-    echo "<br>";
-    echo htmlspecialchars("Code Géographique : " . $station->getCode_geo());
-    echo "<br>";
-    echo htmlspecialchars("Libellé Géographique : " . $station->getLib_geo());
-    echo "<br>";
-    echo htmlspecialchars("Code Département : " . $station->getCode_dept());
-    echo "<br>";
-    echo htmlspecialchars("Nom Département : " . $station->getNom_dept());
-    echo "<br>";
-    echo htmlspecialchars("Code Région : " . $station->getCode_reg());
-    echo "<br>";
-    echo htmlspecialchars("Nom Région : " . $station->getNom_reg());
-    echo "<br>";
-    echo htmlspecialchars("Code EPCI : " . $station->getCode_epci());
-    echo "<br>";
-    echo htmlspecialchars("Nom EPCI : " . $station->getNom_epci());
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Informations sur la Station</title>
+    <link rel="stylesheet" href="../web/assets/css/details.css">
+</head>
+<body>
+<div class="container">
+    <div class="info-container">
+    <?php
+    $fields = [
+        "Nom de la Station" => htmlspecialchars($station->getNom()), 
+        "ID Station" => htmlspecialchars($station->getId_station()),    
+        "Latitude" => htmlspecialchars($station->getLatitude()),
+        "Longitude" => htmlspecialchars($station->getLongitude()),
+        "Altitude" => htmlspecialchars($station->getAltitude()) . " mètres",
+        "Code Géographique" => htmlspecialchars($station->getCode_geo()),
+        "Libellé Géographique" => htmlspecialchars($station->getLib_geo()),
+        "Code Postale" => htmlspecialchars($station->getCode_dept()),
+        "Nom Département" => htmlspecialchars($station->getNom_dept()),
+        "Numero de la Région" => htmlspecialchars($station->getCode_reg()),
+        "Nom de la Région" => htmlspecialchars($station->getNom_reg()),
+        "Code EPCI" => htmlspecialchars($station->getCode_epci()),
+        "Nom EPCI" => htmlspecialchars($station->getNom_epci())
+    ];
+
+    foreach ($fields as $title => $value) {
+        echo "<div class='info-block'>";
+        echo "<h2 class='info-title'>$title</h2>";
+        echo "<p class='info-value'>$value</p>";
+        echo "</div>";
+    }
 ?>
+
+    </div>
+</div>
+</body>
+</html>
