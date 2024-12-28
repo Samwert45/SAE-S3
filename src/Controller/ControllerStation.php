@@ -73,6 +73,7 @@ class ControllerStation {
         extract($parametres);
         require __DIR__ . "/../view/view.php";
     }
+    
 }
 
 
