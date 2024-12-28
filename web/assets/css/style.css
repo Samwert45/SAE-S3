@@ -44,3 +44,34 @@ footer {
   bottom: 0;
   width: 100%;
 }
+
+.small-div{
+    display: flex;
+    border: #333 solid;
+    height: auto;
+    width: 150px;
+}
+
+.tout{
+    display: flex;
+    flex-direction: row;
+}
+
+.station{
+    border: #333 solid;
+    height: auto;
+    width: 30%;
+    background-color: #333;
+}
+
+    #navigation {
+        margin: 10px 0;
+    }
+    button {
+        padding: 5px 10px;
+        cursor: pointer;
+    }
+    button:disabled {
+        cursor: not-allowed;
+        opacity: 0.5;
+    }
