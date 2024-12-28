@@ -1,92 +1,88 @@
-/* Fond général */
+
 body {
   font-family: -apple-system, BlinkMacSystemFont, "San Francisco", "Segoe UI",
     Roboto, "Helvetica Neue", Arial, sans-serif;
-  background: linear-gradient(
-    180deg,
-    #0c2233,
-    #1a3550
-  ); /* Dégradé bleu profond */
+  background-color: 
+    #120D16;
   margin: 0;
   padding: 20px;
   color: #ffffff;
 }
 
-/* Conteneur principal */
-.dashboard-container {
-  display: grid;
-  grid-template-columns: repeat(
-    auto-fit,
-    minmax(300px, 1fr)
-  ); /* Colonnes flexibles */
-  gap: 20px;
-  padding: 20px;
+.carousel {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
 }
 
-/* Carte individuelle */
+.slide {
+  display: none;
+  width: 100%;
+}
+
+.slide.active {
+  display: block;
+}
+
+button {
+  position: relative;
+  margin: 10px;
+  padding: 10px 15px;
+  cursor: pointer;
+}
+
 .station-card {
-  background: rgba(
-    255,
-    255,
-    255,
-    0.15
-  ); /* Transparence pour simuler un effet de verre */
-  backdrop-filter: blur(10px); /* Effet de flou en arrière-plan */
-  border-radius: 15px;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2); /* Ombre douce */
-  overflow: hidden;
+  display: flexbox;
+  justify-items: center;
+  background-color: rgba(255, 255, 255, 0.50);
+  border-radius: 20px;
+  height: 250px;
+  width: 300px;
+  color: #fff;
+}
+
+
+#stations{
+  display: flex;
+  padding: 0%;
+  justify-content: center;
+  align-items: center; 
+  justify-content: space-evenly;
+
+}
+
+a {
+  text-decoration: none;
+  color: #dd5b30;
+}
+
+.dashboard-container{
   display: flex;
   flex-direction: column;
-  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
 }
 
-.station-card:hover {
-  transform: scale(1.05); /* Zoom léger au survol */
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3); /* Accentuation de l'ombre */
+#boutton{
+  display: flex;
+  flex-direction: row;
+  justify-content: space-evenly;
 }
 
-/* En-tête de la carte */
-.station-header {
-  background: rgba(
-    255,
-    255,
-    255,
-    0.2
-  ); /* Transparence plus marquée pour l'en-tête */
-  color: #ffffff;
-  padding: 15px;
-  text-align: center;
-  font-size: 1.5rem;
-  font-weight: bold;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.3); /* Ligne subtile */
+#temperature{
+  width: 500px ;
+  height: 500px;
 }
 
-/* Détails de la station */
-.station-details {
-  padding: 15px 20px;
-  color: #dfeaff; /* Couleur texte légèrement bleutée */
-  line-height: 1.5;
-  font-size: 1rem;
+#Humidite{
+  width: 500px ;
+  height: 500px;
 }
 
-/* Pied de la carte */
-.station-footer {
-  margin-top: auto; /* Force le footer à rester en bas */
-  background: rgba(255, 255, 255, 0.1); /* Couleur semi-transparente */
-  padding: 15px;
-  text-align: center;
+#Pression{
+  width: 500px ;
+  height: 500px;
 }
 
-.station-footer .btn {
-  background: rgba(0, 122, 255, 0.8); /* Couleur bouton bleu iOS */
-  color: #ffffff;
-  text-decoration: none;
-  padding: 10px 20px;
-  border-radius: 20px;
-  transition: background 0.2s ease-in-out;
-  font-size: 1rem;
-}
 
-.station-footer .btn:hover {
-  background: rgba(0, 122, 255, 1); /* Couleur au survol */
+#graphiques{
+  display: flex;
 }

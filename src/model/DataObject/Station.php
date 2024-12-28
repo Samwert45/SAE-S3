@@ -77,7 +77,11 @@ class Station extends AbstractDataObject {
     }
 
     public function getCode_dept(): string {
-        return $this->code_dept;
+        if ($this->code_dept == NULL) {
+            return 'il y a rien';
+        }else {
+            return $this->code_dept;   
+        }
     }
 
     public function getNom_dept(): string {
@@ -85,11 +89,20 @@ class Station extends AbstractDataObject {
     }
 
     public function getCode_reg(): string {
-        return $this->code_reg;
+        if ($this->code_reg == NULL) {
+            return 'il y a rien';
+        }else {
+            return $this->code_reg;   
+        }
     }
 
     public function getNom_reg(): string {
-        return $this->nom_reg;
+        
+        if ($this->nom_reg == NULL) {
+            return 'il y a rien';
+        }else {
+            return $this->nom_reg;   
+        }
     }
 
     public function getCode_epci(): string {

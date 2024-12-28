@@ -8,16 +8,20 @@ body {
 }
 
 header {
-  background: #007bff;
+  background: #dd5b30;
   color: #fff;
   padding: 1rem 0;
   text-align: center;
+  border-radius: 50px;
 }
 
 header ul {
+  display: flex;
   list-style: none;
   margin: 0;
   padding: 0;
+  justify-content: space-evenly;
+
 }
 
 header ul li {
