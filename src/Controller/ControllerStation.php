@@ -4,8 +4,9 @@ namespace App\SAE3\Controller;
 
 use App\SAE3\model\Repository\StationRepository;
 use App\SAE3\model\Repository\MeteoRepository;
+use App\SAE3\Controller\GenericController;
 
-class ControllerStation {
+class ControllerStation extends GenericController {
 
     public static function readAll() {
         $stationpardate = [];
@@ -24,6 +25,8 @@ class ControllerStation {
         if ($region) {
             $departements = (new StationRepository())->selectAllWhere("nom_reg",$region); 
             self::afficheVue('station/infoRegion.php', ['departements' => $departements], 'Liste des stations'); 
+        } else {
+            self::rediriger("../web/frontController.php?action=regionCarte&controller=station", "warning", "La région n'existe pas.");
         }
     }
 
@@ -35,10 +38,10 @@ class ControllerStation {
             if (is_object($station)) {
                 self::afficheVue('station/detail.php', ['station' => $station], 'Détail station');
             } else {
-                self::afficheVue('station/error.php', [], 'Erreur');
+                self::rediriger("../web/frontController.php?action=read&controller=station&numer_sta=$numer_sta", "warning", "Il n'y a pas de donnée !");
             }
         } else {
-            self::afficheVue('station/error.php', [], 'Erreur');
+            self::rediriger("../web/frontController.php?action=readAll&controller=station", "warning", "Veuillez mettre une station.");
         }
     }
 
@@ -58,22 +61,10 @@ class ControllerStation {
         if ($meteoData) {
             self::afficheVue('station/meteo.php', ['statut' => 'Météo actuelle','meteo' => $meteoData], 'Météo actuelle');
         } else {
-            self::afficheVue('station/meteo.php', ['statut' => 'Erreur aucune donnée','meteo' => $meteoData], 'Météo actuelle');
+            self::rediriger("../web/frontController.php?action=rechercheStation&controller=station", "warning", "Il n'y a pas de donnée !");
         }
     }
 
-    public static function error(string $errorMessage){
-        self::afficheVue('station/error.php', ['error' => $errorMessage], 'Erreur');
-    }
-
-    private static function afficheVue(string $cheminVueBody, array $parametres = [], string $pagetitle = ''): void {
-        $parametres['cheminVueBody'] = $cheminVueBody;
-        $parametres['pagetitle'] = $pagetitle;
-    
-        extract($parametres);
-        require __DIR__ . "/../view/view.php";
-    }
-    
 }
 
 

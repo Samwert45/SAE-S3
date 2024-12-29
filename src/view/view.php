@@ -13,11 +13,31 @@
                     <li><a href="../web/frontController.php?action=readAll&controller=station">Accueil des stations</a></li>
                     <li><a href="../web/frontController.php?action=carte&controller=station">Carte</a></li>
                     <li><a href="../web/frontController.php?action=rechercheStation&controller=station">Recherche station</a></li>
+                    <?php 
+                        use App\SAE3\Lib\ConnexionUtilisateur;
+                        if (!ConnexionUtilisateur::estConnecte()){
+                            echo "<li><a href='../web/frontController.php?action=formulaireConnexion&controller=utilisateur'>Connexion</a></li>";
+                        } else{
+                            $login = ConnexionUtilisateur::getLoginUtilisateurConnecte();
+                            echo "<li><a href='../web/frontController.php?action=read&controller=utilisateur&login=$login'><img src='../web/assets/img/user-icon.png'></a></li>";
+                            echo "<li><a href='../web/frontController.php?action=deconnecter&controller=utilisateur&login=$login'><img src='../web/assets/img/exit-icon.png'></a></li>";
+                        }
+                    ?>
                 </ul>
             </nav>
         </header>
         <main>
             <?php
+            use App\SAE3\Lib\MessageFlash;
+
+            $messagesFlash = MessageFlash::lireTousMessages();;
+            if (isset($messagesFlash)) {
+                foreach ($messagesFlash as $type => $messages) {
+                    foreach ($messages as $message) {
+                        echo "<div class=$type>{$message}</div>";
+                    }
+                }
+            }
             require __DIR__ . "/{$cheminVueBody}";
             ?>
         </main>

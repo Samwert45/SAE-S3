@@ -8,7 +8,7 @@ $loader->addNamespace('App\SAE3', __DIR__ . '/../src');
 // register the autoloader
 $loader->register();
 
-use App\SAE3\Controller\ControllerStation;
+use App\SAE3\Controller\GenericController;
 
 // On recupère l'action passée dans l'URL
 
@@ -20,13 +20,13 @@ if (isset($_GET['controller'])){
     if (method_exists($controllerClassName, $action)) {
         $controllerClassName::$action();
     } else {
-        ControllerStation::error("Methode non reconnu");
+        GenericController::error("Methode non reconnu");
     }
     }else{
-        ControllerStation::error("Veuillez mettre une action");
+        GenericController::error("Veuillez mettre une action");
     }
 
     } else {
-        ControllerStation::error("Controlleur non reconnu");
+        GenericController::error("Controlleur non reconnu");
 }
 
