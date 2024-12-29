@@ -75,3 +75,8 @@ footer {
         cursor: not-allowed;
         opacity: 0.5;
     }
+nav ul li a img {
+  height: 2em;
+  width: auto;
+  vertical-align: middle;
+}
