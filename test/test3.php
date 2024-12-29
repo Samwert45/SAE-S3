@@ -73,8 +73,6 @@ class MeteoRepository {
 }
 
 
-<!---
-<?php
 
 namespace App\SAE3\Controller;
 
