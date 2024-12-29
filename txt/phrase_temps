@@ -1,0 +1,118 @@
+00 - Développement des nuages non observé ou non observable
+01 - Nuages se dissipant ou devenant moins développés
+02 - État du ciel inchangé dans l'ensemble
+03 - Nuages se formant ou se développant
+04 - Visibilité réduite par de la fumée (incendies, fumée industrielle, cendres volcaniques)
+05 - Brume sèche
+06 - Poussière généralisée en suspension dans l'air, non soulevée par le vent à ou près de la station au moment de
+l'observation
+07 - Poussière ou sable soulevé par le vent à ou près de la station au moment de l'observation, mais pas de tourbillons
+de poussière ou de sable bien développés, et aucune tempête de poussière ou de sable vue ; ou, dans le cas des
+navires, embruns soufflés à la station
+08 - Tourbillons de poussière ou de sable bien développés observés à ou près de la station au cours de l'heure
+précédente ou au moment de l'observation, mais aucune tempête de poussière ou de sable
+09 - Tempête de poussière ou de sable visible au moment de l'observation, ou à la station au cours de l'heure
+précédente
+10 - Brouillard
+11 - Poches de brouillard peu profond ou de brouillard givrant à la station, sur terre ou en mer, ne dépassant pas
+environ 2 mètres sur terre ou 10 mètres en mer
+12 - Brouillard peu profond ou brouillard givrant continu à la station, sur terre ou en mer, ne dépassant pas environ 2
+m/terre ou 10 m/mer
+13 - Éclairs visibles ou tonnerre entendu
+14 - Précipitations visibles, n'atteignant pas le sol ou la surface de la mer
+15 - Précipitations visibles, atteignant le sol ou la surface de la mer, mais éloignées, c.-à-d. > 5 km de la station
+16 - Précipitations visibles, atteignant le sol ou la surface de la mer, proches, mais pas à la station
+17 - Orage, mais pas de précipitations au moment de l'observation
+18 - Rafales à ou visibles depuis la station au cours de l'heure précédente ou au moment de l'observation
+19 - Nuages en entonnoir à ou visibles depuis la station au cours de l'heure précédente ou au moment de l'observation
+20 - Bruine (non verglaçante) ou grains de neige, ne tombant pas en averses, au cours de l'heure précédente mais pas
+au moment de l'observation
+21 - Pluie (non verglaçante), ne tombant pas en averses, au cours de l'heure précédente mais pas au moment de
+l'observation
+22 - Neige, ne tombant pas en averses, au cours de l'heure précédente mais pas au moment de l'observation
+23 - Pluie et neige ou grésil, ne tombant pas en averses ; au cours de l'heure précédente mais pas au moment de
+l'observation
+24 - Bruine verglaçante ou pluie verglaçante ; au cours de l'heure précédente mais pas au moment de l'observation
+25 - Averse(s) de pluie au cours de l'heure précédente mais pas au moment de l'observation
+26 - Averse(s) de neige, ou de pluie et de neige au cours de l'heure précédente mais pas au moment de l'observation
+27 - Averse(s) de grêle, ou de pluie et de grêle au cours de l'heure précédente mais pas au moment de l'observation
+28 - Brouillard ou brouillard givrant au cours de l'heure précédente mais pas au moment de l'observation
+29 - Orage (avec ou sans précipitations) au cours de l'heure précédente mais pas au moment de l'observation
+30 - Tempête de poussière ou de sable légère ou modérée - a diminué au cours de l'heure précédente
+31 - Tempête de poussière ou de sable légère ou modérée - pas de changement appréciable au cours de l'heure
+précédente
+32 - Tempête de poussière ou de sable légère ou modérée - a commencé ou a augmenté au cours de l'heure
+précédente
+33 - Tempête de poussière ou de sable sévère - a diminué au cours de l'heure précédente
+34 - Tempête de poussière ou de sable sévère - pas de changement appréciable au cours de l'heure précédente
+35 - Tempête de poussière ou de sable sévère - a commencé ou a augmenté au cours de l'heure précédente
+36 - Neige dérivante légère/modérée - généralement basse (sous le niveau des yeux)
+37 - Neige dérivante forte - généralement basse (sous le niveau des yeux)
+38 - Neige soufflée légère/modérée - généralement haute (au-dessus du niveau des yeux)
+39 - Neige soufflée forte - généralement haute (au-dessus du niveau des yeux)
+40 - Brouillard ou brouillard givrant à une certaine distance au moment de l'observation, mais pas à la station au cours
+de l'heure précédente, le brouillard ou le brouillard givrant s'étendant à un niveau au-dessus de celui de l'observateur
+41 - Brouillard ou brouillard givrant en nappes
+42 - Brouillard/brouillard givrant, ciel visible, est devenu plus mince au cours de l'heure précédente
+43 - Brouillard/brouillard givrant, ciel invisible, est devenu plus mince au cours de l'heure précédente
+44 - Brouillard ou brouillard givrant, ciel visible, pas de changement appréciable au cours de la dernière heure
+45 - Brouillard ou brouillard givrant, ciel invisible, pas de changement appréciable au cours de l'heure précédente
+46 - Brouillard ou brouillard givrant, ciel visible, a commencé ou est devenu plus épais au cours de l'heure précédente
+47 - Brouillard ou brouillard givrant, ciel invisible, a commencé ou est devenu plus épais au cours de l'heure précédente
+48 - Brouillard, déposant du givre, ciel visible
+49 - Brouillard, déposant du givre, ciel invisible
+50 - Bruine, non verglaçante, intermittente, légère au moment de l'observation
+51 - Bruine, non verglaçante, continue, légère au moment de l'observation
+52 - Bruine, non verglaçante, intermittente, modérée au moment de l'observation
+53 - Bruine, non verglaçante, continue, modérée au moment de l'observation
+54 - Bruine, non verglaçante, intermittente, forte au moment de l'observation
+55 - Bruine, non verglaçante, continue, forte au moment de l'observation
+56 - Bruine verglaçante, légère
+57 - Bruine verglaçante, modérée ou forte (dense)
+58 - Pluie et bruine, légère
+59 - Pluie et bruine, modérée ou forte
+60 - Pluie, non verglaçante, intermittente, légère au moment de l'observation
+61 - Pluie, non verglaçante, continue, légère au moment de l'observation
+62 - Pluie, non verglaçante, intermittente, modérée au moment de l'observation
+63 - Pluie, non verglaçante, continue, modérée au moment de l'observation
+64 - Pluie, non verglaçante, intermittente, forte au moment de l'observation
+65 - Pluie, non verglaçante, continue, forte au moment de l'observation
+66 - Pluie verglaçante, légère
+67 - Pluie verglaçante, modérée ou forte
+68 - Pluie ou bruine et neige, légère
+69 - Pluie ou bruine et neige, modérée ou forte
+70 - Chute intermittente de flocons de neige, légère au moment de l'observation
+71 - Chute continue de flocons de neige, légère au moment de l'observation
+72 - Chute intermittente de flocons de neige, modérée au moment de l'observation
+73 - Chute continue de flocons de neige, modérée au moment de l'observation
+74 - Chute intermittente de flocons de neige, forte au moment de l'observation
+75 - Chute continue de flocons de neige, forte au moment de l'observation
+76 - Poussière de diamant (avec ou sans brouillard)
+77 - Grains de neige (avec ou sans brouillard)
+78 - Cristaux de neige en forme d'étoile isolés (avec ou sans brouillard)
+79 - Granules de glace
+80 - Averse(s) de pluie, légère(s)
+81 - Averse(s) de pluie, modérée(s) ou forte(s)
+82 - Averse(s) de pluie, violente(s)
+83 - Averse(s) de pluie et de neige, légère(s)
+84 - Averse(s) de pluie et de neige, modérée(s) ou forte(s)
+85 - Averse(s) de neige, légère(s)
+86 - Averse(s) de neige, modérée(s) ou forte(s)
+87 - Averse(s) de grésil ou petite grêle, avec ou sans pluie ou pluie et neige mélangées - légère(s)
+88 - Averse(s) de grésil ou petite grêle, avec ou sans pluie ou pluie et neige mélangées - modérée(s) ou forte(s)
+89 - Averse(s) de grêle, avec ou sans pluie ou pluie et neige mélangées, non associée(s) à un orage - légère(s)
+90 - Averse(s) de grêle, avec ou sans pluie ou pluie et neige mélangées, non associée(s) à un orage - modérée(s) ou
+forte(s)
+91 - Pluie légère au moment de l'observation - Orage au cours de l'heure précédente mais pas au moment de
+l'observation
+92 - Pluie modérée ou forte au moment de l'observation - Orage au cours de l'heure précédente mais pas au moment
+de l'observation
+93 - Neige légère, ou pluie et neige mélangées ou grêle au moment de l'observation - Orage au cours de l'heure
+précédente mais pas au moment de l'observation
+94 - Neige modérée ou forte, ou pluie et neige mélangées ou grêle au moment de l'observation - Orage au cours de
+l'heure précédente mais pas au moment de l'observation
+95 - Orage, léger ou modéré, sans grêle, mais avec pluie et/ou neige au moment de l'observation
+96 - Orage, léger ou modéré, avec grêle au moment de l'observation
+97 - Orage, fort, sans grêle, mais avec pluie et/ou neige au moment de l'observation
+98 - Orage combiné avec tempête de poussière/sable au moment de l'observation
+99 - Orage, fort avec grêle au moment de l'observation
