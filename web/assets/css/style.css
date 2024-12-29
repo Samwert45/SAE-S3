@@ -8,7 +8,6 @@ body {
 }
 
 header {
-  background: #dd5b30;
   color: #fff;
   padding: 1rem 0;
   text-align: center;
@@ -75,3 +74,52 @@ footer {
         cursor: not-allowed;
         opacity: 0.5;
     }
+nav ul li a img {
+  height: 2em;
+  width: auto;
+  vertical-align: middle;
+}
+
+
+
+header ul {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  justify-content: space-evenly;
+  background-color: #333; /* Fond sombre pour le header */
+  padding: 10px 20px; /* Espacement autour des liens */
+  border-radius: 8px; /* Coins arrondis pour un look moderne */
+}
+
+header ul li {
+  margin: 0 15px; /* Espacement horizontal entre les éléments */
+}
+
+header ul li a {
+  color: #ffffff; /* Couleur du texte */
+  text-decoration: none; /* Supprime les soulignements */
+  font-weight: bold;
+  font-size: 16px;
+  padding: 8px 12px; /* Ajoute un peu d'espace autour des liens */
+  transition: all 0.3s ease-in-out; /* Animation fluide pour les interactions */
+  border-radius: 4px; /* Coins arrondis pour chaque lien */
+}
+
+header ul li a:hover {
+  background-color: #555; /* Fond différent au survol */
+  color: #f0a500; /* Couleur de texte accentuée au survol */
+  transform: scale(1.1); /* Lien légèrement agrandi au survol */
+}
+
+header ul li img {
+  height: 24px; /* Taille des icônes */
+  width: 24px;
+  vertical-align: middle; /* Aligne les icônes avec le texte */
+  transition: transform 0.3s ease-in-out;
+}
+
+header ul li img:hover {
+  transform: rotate(360deg); /* Ajoute un effet de rotation au survol des icônes */
+}

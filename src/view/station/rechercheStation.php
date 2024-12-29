@@ -1,12 +1,12 @@
-<form method="post" action="../web/frontController.php?action=dataMeteo&controller=station">
-    <fieldset>
-        <legend>Mon formulaire :</legend>
-        <p>
-            <label for="station_id">ID Station</label> :
-            <input type="text" placeholder="id station" name="station_id" id="station_id" required/>
+<form method="post" action="../web/frontController.php?action=dataMeteo&controller=station" id="station-form">
+    <fieldset class="form-container">
+        <legend class="form-title">Mon formulaire :</legend>
+        <p class="form-group">
+            <label for="station_id" class="form-label">ID Station</label> :
+            <input type="text" placeholder="id station" name="station_id" id="station_id" class="form-input" required />
         </p>
-        <p>
-            <input type="submit" value="Envoyer" />
+        <p class="form-group">
+            <input type="submit" value="Envoyer" class="form-submit" />
         </p>
     </fieldset>
 </form>

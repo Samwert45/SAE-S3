@@ -11,7 +11,6 @@
             <nav>
                 <ul>
                     <li><a href="../web/frontController.php?action=readAll&controller=station">Accueil des stations</a></li>
-                    <li><a href="../web/frontController.php?action=carte&controller=station">Carte</a></li>
                     <li><a href="../web/frontController.php?action=rechercheStation&controller=station">Recherche station</a></li>
                     <?php 
                         use App\SAE3\Lib\ConnexionUtilisateur;

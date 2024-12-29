@@ -9,3 +9,4 @@
     </p>
     <button type="submit">Se connecter</button>
 </form>
+<p>Pas de compte ? <a href="../web/frontController.php?action=create&controller=utilisateur">S'inscrire</a></p>
