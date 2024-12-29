@@ -31,9 +31,6 @@ class Meteo {
         $this->setpressionstation($data['pression_station']);
         $this->setvariationpression3h($data['variation_pression_3h'] );
         $this->settypetendancebarometrique($data['type_tendance_barometrique']);
-
-
-
         $this->setTempsPresent($data['temps_present'] ?? null);
     }
 
