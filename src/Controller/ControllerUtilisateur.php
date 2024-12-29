@@ -22,7 +22,7 @@ class ControllerUtilisateur extends GenericController{
                 self::rediriger("../web/frontController.php?action=readAll&controller=station", "warning", "L'utilisateur n'existe pas !");
             }
         } else {
-            self::afficheVue('utilisateur/error.php', [], 'Erreur');
+            self::rediriger("../web/frontController.php?action=readAll&controller=station", "warning", "Veuillez mettre un login.");
         }
     }
 
