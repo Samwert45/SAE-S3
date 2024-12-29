@@ -9,17 +9,14 @@ class Meteo {
     private $vitesseVent;
     private $directionVent;
     private $typeNuage;
-<<<<<<< HEAD
+
     private $nebulositetotal;
     private $hauteurbasnuage;
     private $visibilitehorizontale;
     private $pressionstation;   
     private $variationpressionen3h;
     private $typetendancebarometrique;
-=======
-    private $typeTendanceBarometrique;
     private $tempsPresent;
->>>>>>> fe84ef620a5cf5bb1952c83f515bb69604123677
 
     public function __construct($data) {
         $this->setTemperature(isset($data['temperature']) ? round($data['temperature'] - 273.15, 1) : null);
@@ -28,7 +25,6 @@ class Meteo {
         $this->setVitesseVent($data['vitesse_vent'] ?? null);
         $this->setDirectionVent($data['direction_vent'] ?? null);
         $this->setTypeNuage($data['type_nuage_etage_inferieur'] ?? 'Aucun nuage détecté');
-<<<<<<< HEAD
         $this->setnebulositetotal($data['nebulosite_totale'] ?? 'Pas de nebolisté');
         $this->sethauteurbasnuage($data['hauteur_base_nuages_inferieur'] ?? 'Pas de nuage');
         $this->setvisibilitehorizontale($data['visibilite_horizontale'] );
@@ -37,10 +33,8 @@ class Meteo {
         $this->settypetendancebarometrique($data['type_tendance_barometrique']);
 
 
-=======
-        $this->setTypeTendanceBarometrique($data['type_tendance_barometrique'] ?? 'Aucune tendance barométrique détectée');
+
         $this->setTempsPresent($data['temps_present'] ?? null);
->>>>>>> fe84ef620a5cf5bb1952c83f515bb69604123677
     }
 
     public function getTemperature() {
@@ -91,7 +85,7 @@ class Meteo {
         $this->typeNuage = $typeNuage;
     }
 
-<<<<<<< HEAD
+
     public function getnebulositetotal(){
         return $this->nebulositetotal;
     }
@@ -130,14 +124,6 @@ class Meteo {
         $this->typetendancebarometrique=$typetendancebarometrique;
     }
 
-=======
-    public function getTypeTendanceBarometrique() {
-        return $this->typeTendanceBarometrique;
-    }
-
-    public function setTypeTendanceBarometrique($typeTendanceBarometrique) {
-        $this->typeTendanceBarometrique = $typeTendanceBarometrique;
-    }
 
     public function getTempsPresent() {
         return $this->tempsPresent;
@@ -146,5 +132,5 @@ class Meteo {
     public function setTempsPresent($tempsPresent) {
         $this->tempsPresent = $tempsPresent;
     }
->>>>>>> fe84ef620a5cf5bb1952c83f515bb69604123677
+
 }
