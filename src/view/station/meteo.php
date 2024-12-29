@@ -4,6 +4,7 @@ echo "<h1>$statut</h1>";
 
 if ($meteo){
     $infosMeteo = [
+        'date' => $meteo->getdate(),
         'Température' => $meteo->getTemperature() . "°C",
         'Humidité' => $meteo->getHumidite() . "%",
         'Pression' => $meteo->getPression() . " hPa",

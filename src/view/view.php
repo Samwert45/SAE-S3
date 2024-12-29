@@ -40,8 +40,6 @@
             require __DIR__ . "/{$cheminVueBody}";
             ?>
         </main>
-        <footer>
-           
-        </footer>
+    
     </body>
 </html>

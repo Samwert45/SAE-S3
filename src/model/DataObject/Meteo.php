@@ -17,6 +17,7 @@ class Meteo {
     private $variationpressionen3h;
     private $typetendancebarometrique;
     private $tempsPresent;
+    private $date;
 
     public function __construct($data) {
         $this->setTemperature(isset($data['temperature']) ? round($data['temperature'] - 273.15, 1) : null);
@@ -32,6 +33,13 @@ class Meteo {
         $this->setvariationpression3h($data['variation_pression_3h'] );
         $this->settypetendancebarometrique($data['type_tendance_barometrique']);
         $this->setTempsPresent($data['temps_present'] ?? null);
+        $this->setdate($data['date'] ?? null);
+    }
+    public function getdate(){
+        return $this->date;
+    }
+    public function setdate($date){
+        $this->date=$date;
     }
 
     public function getTemperature() {

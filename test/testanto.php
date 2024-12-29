@@ -109,21 +109,26 @@
         $data = json_decode($jsonData, true);
         if (isset($data['results']) && is_array($data['results']) && count($data['results']) > 0) {
             echo "<h3>Résultats :</h3>";
-            echo "<table border='1'><tr>";
+            $meteo = $data['results'][0]; // Prendre le premier résultat pour exemple
 
-            foreach (array_keys($data['results'][0]) as $key) {
-                echo "<th>$key</th>";
-            }
-            echo "</tr>";
+            $infosMeteo = [
+                'Température' => $meteo['t'] . "°C",
+                'Humidité' => $meteo['u'] . "%",
+                'Pression' => $meteo['pres'] . " hPa",
+                'Vitesse du vent' => $meteo['ff'] . " km/h",
+                'Direction du vent' => $meteo['dd'] . "°",
+                'Type de nuage' => $meteo['n'] ?? 'Non spécifié',
+                'Nébulosité totale' => $meteo['niv_bar'] ?? 'Non spécifié',
+                'Visibilité horizontale' => $meteo['vv'] . "m",
+                'Hauteur de base des nuages' => $meteo['hbas'] . "m",
+                'Variation pression en 3h' => $meteo['tend'] ?? 'Non spécifié',
+                'Type de la tendance barométrique' => $meteo['cod_tend'] ?? 'Non spécifié',
+                'Temps présent' => $meteo['cm'] ?? 'Non spécifié'
+            ];
 
-            foreach ($data['results'] as $row) {
-                echo "<tr>";
-                foreach ($row as $value) {
-                    echo "<td>" . htmlspecialchars($value) . "</td>";
-                }
-                echo "</tr>";
+            foreach ($infosMeteo as $label => $valeur) {
+                echo "<p><strong>{$label}:</strong> {$valeur}</p>";
             }
-            echo "</table>";
 
             echo "<h3>Graphique des températures :</h3>";
             echo "<canvas id='chart' width='400' height='200'></canvas>";
