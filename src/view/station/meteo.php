@@ -10,6 +10,7 @@ if ($meteo){
         'Vitesse du vent' => $meteo->getVitesseVent() . " km/h",
         'Direction du vent' => $meteo->getDirectionVent() . "°",
         'Type de nuage' => $meteo->getTypeNuage(),
+<<<<<<< HEAD
         'Nébulosité totale' => $meteo->getnebulositetotal() . "%",
         'Visibilité horizontale' => $meteo->getvisibilitehorizontale() . "m",
         'Hauteur de base des nuages' => $meteo->gethauteurbasnuage() . "m",
@@ -19,6 +20,10 @@ if ($meteo){
         
 
 
+=======
+        'Type de tendance barométrique' => $meteo->getTypeTendanceBarometrique(),
+        'Temps present' => $meteo->getTempsPresent()
+>>>>>>> fe84ef620a5cf5bb1952c83f515bb69604123677
     ];
     
     foreach ($infosMeteo as $label => $valeur) {
