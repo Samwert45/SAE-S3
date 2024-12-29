@@ -9,6 +9,8 @@ class Meteo {
     private $vitesseVent;
     private $directionVent;
     private $typeNuage;
+    private $typeTendanceBarometrique;
+    private $tempsPresent;
 
     public function __construct($data) {
         $this->setTemperature(isset($data['temperature']) ? round($data['temperature'] - 273.15, 1) : null);
@@ -17,6 +19,8 @@ class Meteo {
         $this->setVitesseVent($data['vitesse_vent'] ?? null);
         $this->setDirectionVent($data['direction_vent'] ?? null);
         $this->setTypeNuage($data['type_nuage_etage_inferieur'] ?? 'Aucun nuage détecté');
+        $this->setTypeTendanceBarometrique($data['type_tendance_barometrique'] ?? 'Aucune tendance barométrique détectée');
+        $this->setTempsPresent($data['temps_present'] ?? null);
     }
 
     public function getTemperature() {
@@ -65,5 +69,21 @@ class Meteo {
 
     public function setTypeNuage($typeNuage) {
         $this->typeNuage = $typeNuage;
+    }
+
+    public function getTypeTendanceBarometrique() {
+        return $this->typeTendanceBarometrique;
+    }
+
+    public function setTypeTendanceBarometrique($typeTendanceBarometrique) {
+        $this->typeTendanceBarometrique = $typeTendanceBarometrique;
+    }
+
+    public function getTempsPresent() {
+        return $this->tempsPresent;
+    }
+
+    public function setTempsPresent($tempsPresent) {
+        $this->tempsPresent = $tempsPresent;
     }
 }

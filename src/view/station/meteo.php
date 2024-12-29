@@ -9,7 +9,9 @@ if ($meteo){
         'Pression' => $meteo->getPression() . " hPa",
         'Vitesse du vent' => $meteo->getVitesseVent() . " km/h",
         'Direction du vent' => $meteo->getDirectionVent() . "°",
-        'Type de nuage' => $meteo->getTypeNuage()
+        'Type de nuage' => $meteo->getTypeNuage(),
+        'Type de tendance barométrique' => $meteo->getTypeTendanceBarometrique(),
+        'Temps present' => $meteo->getTempsPresent()
     ];
     
     foreach ($infosMeteo as $label => $valeur) {
