@@ -9,7 +9,16 @@ if ($meteo){
         'Pression' => $meteo->getPression() . " hPa",
         'Vitesse du vent' => $meteo->getVitesseVent() . " km/h",
         'Direction du vent' => $meteo->getDirectionVent() . "°",
-        'Type de nuage' => $meteo->getTypeNuage()
+        'Type de nuage' => $meteo->getTypeNuage(),
+        'Nébulosité totale' => $meteo->getnebulositetotal() . "%",
+        'Visibilité horizontale' => $meteo->getvisibilitehorizontale() . "m",
+        'Hauteur de base des nuages' => $meteo->gethauteurbasnuage() . "m",
+        'Pression station' => $meteo->getpressionstation() . "hPa",
+        'Variation pression en 3h' => $meteo->getvariationpression3h() . "hPa",
+        'Type de la tendance barométrique' => $meteo->gettypetendancebarometrique(),
+        
+
+
     ];
     
     foreach ($infosMeteo as $label => $valeur) {
