@@ -1,42 +1,77 @@
 body {
-    font-family: Arial, sans-serif;
-    margin: 0;
-    padding: 0;
-    line-height: 1.6;
-    background-color: #f4f4f9;
-    color: #333;
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  line-height: 1.6;
+  background-color: #f4f4f9;
+  color: #333;
 }
 
 header {
-    background: #007BFF;
-    color: #fff;
-    padding: 1rem 0;
-    text-align: center;
+  background: #dd5b30;
+  color: #fff;
+  padding: 1rem 0;
+  text-align: center;
+  border-radius: 50px;
 }
 
 header ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  justify-content: space-evenly;
+
 }
 
 header ul li {
-    display: inline;
-    margin: 0 15px;
+  display: inline;
+  margin: 0 15px;
 }
 
 header ul li a {
-    color: white;
-    text-decoration: none;
-    font-weight: bold;
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
 }
 
 footer {
-    background: #333;
-    color: #fff;
-    text-align: center;
-    padding: 1rem 0;
-    position: fixed;
-    bottom: 0;
-    width: 100%;
+  background: #333;
+  color: #fff;
+  text-align: center;
+  padding: 1rem 0;
+  position: fixed;
+  bottom: 0;
+  width: 100%;
 }
+
+.small-div{
+    display: flex;
+    border: #333 solid;
+    height: auto;
+    width: 150px;
+}
+
+.tout{
+    display: flex;
+    flex-direction: row;
+}
+
+.station{
+    border: #333 solid;
+    height: auto;
+    width: 30%;
+    background-color: #333;
+}
+
+    #navigation {
+        margin: 10px 0;
+    }
+    button {
+        padding: 5px 10px;
+        cursor: pointer;
+    }
+    button:disabled {
+        cursor: not-allowed;
+        opacity: 0.5;
+    }
