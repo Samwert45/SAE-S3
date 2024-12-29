@@ -23,7 +23,7 @@ if (isset($_GET['controller'])){
         ControllerStation::error("Methode non reconnu");
     }
     }else{
-        ControllerStation::error("Mettre une action non reconnu");
+        ControllerStation::error("Veuillez mettre une action");
     }
 
     } else {
