@@ -4,16 +4,15 @@ namespace App\SAE3\Controller;
 
 use App\SAE3\model\Repository\StationRepository;
 use App\SAE3\model\Repository\MeteoRepository;
-use App\SAE3\Controller\GenericController;
 
-class ControllerStation extends GenericController {
+class ControllerStation {
 
     public static function readAll() {
         $stationpardate = [];
         for ($i=1; $i < 8; $i++) { 
             $date = (new \DateTime())->modify("-$i day")->format('Y-m-d');
             $stationdate = (new MeteoRepository())->fetchMeteoDataDate("78897","$date");
-            $stationpardate["$i"] = $stationdate;
+            $stationpardate["$i"] = [$stationdate,$date];
         }
         $stations = (new StationRepository())->selectAll();
         self::afficheVue('station/list.php', ['stations' => $stations, 'stationpardate' => $stationpardate], 'Liste des stations'); // Redirection vers la vue
@@ -25,8 +24,6 @@ class ControllerStation extends GenericController {
         if ($region) {
             $departements = (new StationRepository())->selectAllWhere("nom_reg",$region); 
             self::afficheVue('station/infoRegion.php', ['departements' => $departements], 'Liste des stations'); 
-        } else {
-            self::rediriger("../web/frontController.php?action=regionCarte&controller=station", "warning", "La région n'existe pas.");
         }
     }
 
@@ -38,10 +35,10 @@ class ControllerStation extends GenericController {
             if (is_object($station)) {
                 self::afficheVue('station/detail.php', ['station' => $station], 'Détail station');
             } else {
-                self::rediriger("../web/frontController.php?action=read&controller=station&numer_sta=$numer_sta", "warning", "Il n'y a pas de donnée !");
+                self::afficheVue('station/error.php', [], 'Erreur');
             }
         } else {
-            self::rediriger("../web/frontController.php?action=readAll&controller=station", "warning", "Veuillez mettre une station.");
+            self::afficheVue('station/error.php', [], 'Erreur');
         }
     }
 
@@ -61,10 +58,22 @@ class ControllerStation extends GenericController {
         if ($meteoData) {
             self::afficheVue('station/meteo.php', ['statut' => 'Météo actuelle','meteo' => $meteoData], 'Météo actuelle');
         } else {
-            self::rediriger("../web/frontController.php?action=rechercheStation&controller=station", "warning", "Il n'y a pas de donnée !");
+            self::afficheVue('station/meteo.php', ['statut' => 'Erreur aucune donnée','meteo' => $meteoData], 'Météo actuelle');
         }
     }
 
+    public static function error(string $errorMessage){
+        self::afficheVue('station/error.php', ['error' => $errorMessage], 'Erreur');
+    }
+
+    private static function afficheVue(string $cheminVueBody, array $parametres = [], string $pagetitle = ''): void {
+        $parametres['cheminVueBody'] = $cheminVueBody;
+        $parametres['pagetitle'] = $pagetitle;
+    
+        extract($parametres);
+        require __DIR__ . "/../view/view.php";
+    }
+    
 }
 
 
