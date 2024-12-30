@@ -1,4 +1,6 @@
+<link rel="stylesheet" href="../web/assets/css/list.css">
 <?php
+
 usort($departements, function($a, $b) {
     return $a->getCode_dept() <=> $b->getCode_dept();
 });

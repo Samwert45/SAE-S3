@@ -35,7 +35,7 @@ abstract class AbstractRepository{
         }
         
         return $table;
-    }
+    }   
 
     protected abstract function construire(array $objetFormatTableau): AbstractDataObject;
 
