@@ -17,7 +17,7 @@ foreach($departements as $departement) {
 
         echo '<p>
             station 
-            <a href="../web/frontController.php?action=read&controller=station&numer_sta=' . $departementUrl . '">'
+            <a href="../web/frontController.php?action=readStationDash&controller=station&station_id=' . $departementUrl . '">'
             . $departementHtml . '</a>
             </p>';
     }

@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <html>
     <head>
-        <meta charset="UTF-8">
+    <meta charset="UTF-8">
         <title><?php echo htmlspecialchars($pagetitle, ENT_QUOTES, 'UTF-8'); ?></title>
-        <link rel="stylesheet" href="../web/assets/css/style.css">
-       
+        <link rel="stylesheet" href="../web/assets/css/list.css">
+        <script src="../web/assets/js/carousel.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     </head>
     <body>
         <header>
@@ -40,6 +41,8 @@
             require __DIR__ . "/{$cheminVueBody}";
             ?>
         </main>
-    
+        <footer>
+           
+        </footer>
     </body>
 </html>

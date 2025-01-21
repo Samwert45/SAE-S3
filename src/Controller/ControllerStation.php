@@ -62,6 +62,43 @@ class ControllerStation {
         }
     }
 
+
+
+    public static function readStationDash() {
+        $id_station = $_GET["station_id"];
+        $stationpardate = [];
+        if (isset($_GET['date'])) {
+            $datee = $_GET['date'];
+            for ($i=1; $i < 8; $i++) { 
+                $date = (new \DateTime("$datee"))->modify("-$i day")->format('Y-m-d');
+                $stationdate = (new MeteoRepository())->fetchMeteoDataDate("$id_station","$date");
+                $stationpardate["$i"] = [$stationdate,$date];
+            }
+            $stations = (new StationRepository())->selectAll();
+            self::afficheVue('station/dashboard.php', ['stations' => $stations, 'stationpardate' => $stationpardate], 'Liste des stations'); // Redirection vers la vue
+        }else {
+            for ($i=1; $i < 8; $i++) { 
+                $date = (new \DateTime())->modify("-$i day")->format('Y-m-d');
+                $stationdate = (new MeteoRepository())->fetchMeteoDataDate("$id_station","$date");
+                $stationpardate["$i"] = [$stationdate,$date];
+            }
+            $stations = (new StationRepository())->selectAll();
+            self::afficheVue('station/dashboard.php', ['stations' => $stations, 'stationpardate' => $stationpardate], 'Liste des stations'); // Redirection vers la vue
+        }
+
+    }
+
+
+
+
+
+
+
+
+
+
+
+
     public static function error(string $errorMessage){
         self::afficheVue('station/error.php', ['error' => $errorMessage], 'Erreur');
     }
