@@ -4,6 +4,7 @@ echo "<h1>$statut</h1>";
 
 if ($meteo){
     $infosMeteo = [
+        'date' => $meteo->getdate(),
         'Température' => $meteo->getTemperature() . "°C",
         'Humidité' => $meteo->getHumidite() . "%",
         'Pression' => $meteo->getPression() . " hPa",
@@ -13,9 +14,9 @@ if ($meteo){
 
         'Nébulosité totale' => $meteo->getnebulositetotal() . "%",
         'Visibilité horizontale' => $meteo->getvisibilitehorizontale() . "m",
-        'Hauteur de base des nuages' => $meteo->gethauteurbasnuage() . "m",
+        'Hauteur de base des nuages' => $meteo->gethauteurbasenuage() . "m",
         'Pression station' => $meteo->getpressionstation() . "hPa",
-        'Variation pression en 3h' => $meteo->getvariationpression3h() . "hPa",
+        'Variation pression en 3h' => $meteo->getvariationpressionen3h() . "hPa",
         'Type de la tendance barométrique' => $meteo->gettypetendancebarometrique(),
         
 

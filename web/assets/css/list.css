@@ -1,10 +1,127 @@
 body {
-  font-family: -apple-system, BlinkMacSystemFont, "San Francisco", "Segoe UI",
-    Roboto, "Helvetica Neue", Arial, sans-serif;
-  background-color: #120d16;
+  font-family: Arial, sans-serif;
   margin: 0;
-  padding: 20px;
+  padding: 0;
+  line-height: 1.6;
+  background-color: rgb(33, 33, 36);
   color: #ffffff;
+}
+
+header {
+  color: #fff;
+  padding: 1rem 0;
+  text-align: center;
+  border-radius: 50px;
+}
+
+header ul {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  justify-content: space-evenly;
+
+}
+
+header ul li {
+  display: inline;
+  margin: 0 15px;
+}
+
+header ul li a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+footer {
+  background: #333;
+  color: #fff;
+  text-align: center;
+  padding: 1rem 0;
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+}
+
+.small-div{
+    display: flex;
+    border: #333 solid;
+    height: auto;
+    width: 150px;
+}
+
+.tout{
+    display: flex;
+    flex-direction: row;
+}
+
+.station{
+    border: #333 solid;
+    height: auto;
+    width: 30%;
+    background-color: #333;
+}
+
+    #navigation {
+        margin: 10px 0;
+    }
+    button {
+        padding: 5px 10px;
+        cursor: pointer;
+    }
+    button:disabled {
+        cursor: not-allowed;
+        opacity: 0.5;
+    }
+nav ul li a img {
+  height: 2em;
+  width: auto;
+  vertical-align: middle;
+}
+
+
+
+header ul {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  justify-content: space-evenly;
+  background-color: #333; /* Fond sombre pour le header */
+  padding: 10px 20px; /* Espacement autour des liens */
+  border-radius: 8px; /* Coins arrondis pour un look moderne */
+}
+
+header ul li {
+  margin: 0 15px; /* Espacement horizontal entre les éléments */
+}
+
+header ul li a {
+  color: #ffffff; /* Couleur du texte */
+  text-decoration: none; /* Supprime les soulignements */
+  font-weight: bold;
+  font-size: 16px;
+  padding: 8px 12px; /* Ajoute un peu d'espace autour des liens */
+  transition: all 0.3s ease-in-out; /* Animation fluide pour les interactions */
+  border-radius: 4px; /* Coins arrondis pour chaque lien */
+}
+
+header ul li a:hover {
+  background-color: #555; /* Fond différent au survol */
+  color: #f0a500; /* Couleur de texte accentuée au survol */
+  transform: scale(1.1); /* Lien légèrement agrandi au survol */
+}
+
+header ul li img {
+  height: 24px; /* Taille des icônes */
+  width: 24px;
+  vertical-align: middle; /* Aligne les icônes avec le texte */
+  transition: transform 0.3s ease-in-out;
+}
+
+header ul li img:hover {
+  transform: rotate(360deg); /* Ajoute un effet de rotation au survol des icônes */
 }
 
 .carousel {
@@ -134,37 +251,41 @@ a {
 }
 
 
-#Temperature{
-
-  width: 100%;
-  height: 100%;
-  margin: 0%;
-
+/* Style par défaut (grand écran) */
+#Temperature, 
+#Humidity, 
+#Pressure, 
+#vittessevent {
+    width: 55vw;  
+    max-width: 700px; 
+    height: auto;
+    margin: 10px auto;
+    padding: 10px;
+    box-sizing: border-box;
 }
 
-#Humidity{
-
-  width: 35vw;
-  height: 100%;
-  margin: 0%;
-
+/* Pour les écrans moyens (tablettes, écrans < 1024px) */
+@media (max-width: 1024px) {
+    #Temperature, 
+    #Humidity, 
+    #Pressure, 
+    #vittessevent {
+        width: 45vw; /* Plus large pour mieux s'afficher */
+        max-width: 350px;
+    }
 }
 
-#Pressure{
-
-  width: 35vw;
-  height: 100%;
-  margin: 0%;
-
+/* Pour les écrans petits (mobiles) */
+@media (max-width: 768px) {
+    #Temperature, 
+    #Humidity, 
+    #Pressure, 
+    #vittessevent {
+        width: 90%; /* Prend presque toute la largeur */
+        max-width: none;
+    }
 }
 
-#vittessevent{
-
-  width: 100%;
-  height: 100%;
-  margin: 0%;
- 
-}
 
 .de{
   display: flex;
@@ -183,3 +304,287 @@ a {
 
 
 
+@media (max-width: 600px) {
+  #tout {
+    flex-direction: column; 
+  }
+}
+
+
+
+
+
+/* Header */
+.header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.header h1 {
+  font-size: 24px;
+  font-weight: bold;
+  color: #222; /* Texte sombre pour contraste */
+  margin: 0;
+}
+
+/* Container for the information */
+.info-container {
+  display: grid;
+  grid-template-areas:
+    "nom nom id"
+    "geo dept region"
+    "libgeo libgeo epci"
+    "altitude longitude longitude"; /* Place Altitude and Longitude at the bottom */
+  grid-template-columns: 1fr 1fr 1fr; /* 3 colonnes égales */
+  gap: 20px; /* Espacement entre les blocs */
+  padding: 20px;
+}
+
+/* Styles des divs */
+.info-block {
+  background: rgba(
+    255,
+    255,
+    255,
+    0.8
+  ); /* Fond plus opaque pour un meilleur contraste */
+  border-radius: 15px;
+  padding: 20px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); /* Ombre douce */
+  text-align: center;
+  transition: transform 0.2s ease-in-out;
+}
+
+.info-title {
+  font-size: 18px;
+  color: #333; /* Couleur sombre pour contraste */
+  margin-bottom: 10px;
+}
+
+.info-value {
+  font-size: 16px;
+  color: #555; /* Couleur intermédiaire pour une meilleure lisibilité */
+  margin: 0;
+}
+
+/* Zones spécifiques pour varier les tailles */
+.info-block:nth-child(1) {
+  grid-area: nom;
+}
+.info-block:nth-child(2) {
+  grid-area: id;
+}
+.info-block:nth-child(3) {
+  grid-area: geo;
+}
+.info-block:nth-child(4) {
+  grid-area: dept;
+}
+.info-block:nth-child(5) {
+  grid-area: region;
+}
+.info-block:nth-child(6) {
+  grid-area: libgeo;
+}
+.info-block:nth-child(7) {
+  grid-area: epci;
+}
+.info-block:nth-child(8) {
+  grid-area: altitude;
+}
+.info-block:nth-child(9) {
+  grid-area: longitude;
+}
+
+/* Données importantes prennent plus de place */
+.nom,
+.libgeo .epci {
+  grid-column: span 2; /* Ces blocs occupent deux colonnes */
+  font-size: 20px;
+  font-weight: bold;
+  color: #222; /* Texte encore plus sombre pour ces blocs */
+}
+
+/* Responsiveness pour écrans mobiles */
+@media (max-width: 768px) {
+  .info-container {
+    grid-template-areas:
+      "nom"
+      "id"
+      "geo"
+      "dept"
+      "region"
+      "libgeo"
+      "epci"
+      "altitude"
+      "longitude"; /* Ensure the grid remains logical */
+    grid-template-columns: 1fr; /* Une seule colonne */
+  }
+
+  .info-block {
+    grid-column: span 1; /* Divs reprennent leur taille normale */
+  }
+}
+
+
+
+
+
+
+
+.graphes {
+  width: 80%; 
+  height: 275px; 
+  max-width: 600px;
+  margin: auto;
+
+}
+
+.forecast-block {
+  background-color: #333;
+
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  width: 45%;
+  text-align: center;
+}
+
+/* Titre du bloc */
+.forecast-title {
+  font-size: 1rem;
+  color: #3498db;
+  margin-bottom: 10px;
+}
+
+/* Liste des jours */
+.forecast-list {
+  list-style-type: none;
+  padding: 0;
+  margin-top: 10px;
+}
+
+/* Item de la liste */
+.forecast-item {
+  font-size: 0.9rem;
+  margin: 5px 0;
+}
+
+/* Valeur de la prévision */
+.forecast-value {
+  font-size: 12px; /* Ajustez la taille du texte ici */
+  color: #e74c3c;
+  font-weight: bold;
+}
+
+
+
+
+
+
+
+#toutdashboard{
+  display: flex;
+  flex-direction: row;
+  margin: 0%;
+
+}
+
+.da{ 
+
+  display: flex;
+  flex-direction: column;
+  width: 35%;
+}
+
+.db{ 
+
+  display: flex;
+  flex-direction: column;
+  width: 35%;
+}
+
+.type{
+  display: flex;
+  justify-content: space-evenly;
+}
+
+#cartedash{
+  display: flex;
+  height: 75vh;
+}
+
+.cartedate{
+  display: flex;
+  flex-direction: column ;
+  justify-content: space-evenly;
+  height: 100%;
+}
+
+
+
+.date-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #555;
+  border-radius: 10px;
+  width: 50%;
+  padding: 3%;
+}
+
+.date-form label {
+  font-size: 10px;
+  font-weight: bold;
+  margin-bottom: 8px;
+  color: #fff;
+}
+
+
+.date-form input[type="date"] {
+  width: 100%;
+  padding: 10px;
+  border: 2px solid #555;
+  border-radius: 5px;
+  font-size: 14px;
+  transition: border-color 0.3s ease;
+}
+
+/* Effet sur l'input au focus */
+.date-form input[type="date"]:focus {
+  border-color: #fff;
+  outline: none;
+}
+
+/* Style du bouton */
+.date-form button {
+  margin-top: 12px;
+  padding: 10px 15px;
+  background: #fff;
+  color: #555;
+  font-size: 16px;
+  font-weight: bold;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+/* Effet au survol du bouton */
+.date-form button:hover {
+  background: #b37400;
+}
+
+/* Responsive pour petits écrans */
+@media (max-width: 400px) {
+  .date-form {
+      width: 90%;
+  }
+}
+
+
+#ladatedash{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}

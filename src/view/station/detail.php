@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Informations sur la Station</title>
-    <link rel="stylesheet" href="../web/assets/css/details.css">
+    <link rel="stylesheet" href="../web/assets/css/list.css">
 </head>
 <body>
 <div class="container">

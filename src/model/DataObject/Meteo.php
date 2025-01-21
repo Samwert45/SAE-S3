@@ -17,6 +17,7 @@ class Meteo {
     private $variationpressionen3h;
     private $typetendancebarometrique;
     private $tempsPresent;
+    private $date;
 
     public function __construct($data) {
         $this->setTemperature(isset($data['temperature']) ? round($data['temperature'] - 273.15, 1) : null);
@@ -31,10 +32,14 @@ class Meteo {
         $this->setpressionstation($data['pression_station']);
         $this->setvariationpression3h($data['variation_pression_3h'] );
         $this->settypetendancebarometrique($data['type_tendance_barometrique']);
-
-
-
         $this->setTempsPresent($data['temps_present'] ?? null);
+        $this->setdate($data['date'] ?? null);
+    }
+    public function getdate(){
+        return $this->date;
+    }
+    public function setdate($date){
+        $this->date=$date;
     }
 
     public function getTemperature() {
@@ -117,20 +122,76 @@ class Meteo {
     public function setvariationpression3h($variationpressionen3h){
         $this->variationpressionen3h=$variationpressionen3h;
     }
-    public function gettypetendancebarometrique(){
-        return $this->typetendancebarometrique;
+    public function getTypeTendanceBarometrique() {
+        return $this->convertirTendanceBarometrique($this->typetendancebarometrique);
     }
+
     public function settypetendancebarometrique($typetendancebarometrique){
         $this->typetendancebarometrique=$typetendancebarometrique;
     }
 
 
     public function getTempsPresent() {
-        return $this->tempsPresent;
+        return $this->convertirTempsPresent($this->tempsPresent);
     }
 
     public function setTempsPresent($tempsPresent) {
         $this->tempsPresent = $tempsPresent;
     }
+
+    private function convertirTempsPresent($code) {
+        if ($code === null) return "Données non disponibles";
+        
+        // Formatage du code sur 2 chiffres
+        $code = str_pad($code, 2, '0', STR_PAD_LEFT);
+        
+        // Chemin vers le fichier phrase_temps
+        $fichier = dirname(__DIR__, 3) . '/txt/phrase_temps';
+        
+        try {
+            $lignes = file($fichier, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+            if ($lignes === false) {
+                return "Erreur : impossible de lire le fichier";
+            }
+            
+            foreach ($lignes as $ligne) {
+                if (strpos($ligne, $code) === 0) {
+                    return trim(substr($ligne, 5));
+                }
+            }
+            
+            return "Code temps inconnu ($code)";
+            
+        } catch (\Exception $e) {
+            return "Erreur lors de la lecture des descriptions météo";
+        }
+    }
+
+    private function convertirTendanceBarometrique($code) {
+        if ($code === null) return "Données non disponibles";
+        
+        // Chemin vers le fichier phrase_barometrique
+        $fichier = dirname(__DIR__, 3) . '/txt/phrase_barometrique';
+        
+        try {
+            $lignes = file($fichier, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+            if ($lignes === false) {
+                return "Erreur : impossible de lire le fichier";
+            }
+            
+            foreach ($lignes as $ligne) {
+                if (strpos($ligne, $code) === 0) {
+                    return trim(substr($ligne, 4));
+                }
+            }
+            
+            return "Code barométrique inconnu ($code)";
+            
+        } catch (\Exception $e) {
+            return "Erreur lors de la lecture des descriptions barométriques";
+        }
+    }
+
+
 
 }
