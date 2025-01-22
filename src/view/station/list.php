@@ -462,8 +462,8 @@
             data: {
                 labels: labels5,
                 datasets: [{
-                    label: 'Vitesse de Vent (Klm/h)',
-                    data: data4,
+                    label: 'Vitesse de Vent (m/s)',
+                    data: data5,
                     fill: false,
                     borderColor: 'rgb(140, 39, 160)',
                     tension: 0.3,
@@ -499,8 +499,8 @@
                             display: true,
                             text: 'Vitesse du vent (m/s)'
                         },
-                        min: Math.min(...data4) - 1,
-                        max: Math.max(...data4) + 1,
+                        min: Math.min(...data5) - 1,
+                        max: Math.max(...data5) + 1,
                         stepSize: 1,
                         beginAtZero: false
                     }

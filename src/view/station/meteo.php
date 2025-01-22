@@ -8,7 +8,7 @@ if ($meteo){
         'Température' => $meteo->getTemperature() . "°C",
         'Humidité' => $meteo->getHumidite() . "%",
         'Pression' => $meteo->getPression() . " hPa",
-        'Vitesse du vent' => $meteo->getVitesseVent() . " km/h",
+        'Vitesse du vent' => $meteo->getVitesseVent() . " m/s",
         'Direction du vent' => $meteo->getDirectionVent() . "°",
         'Type de nuage' => $meteo->getTypeNuage(),
 
