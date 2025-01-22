@@ -451,7 +451,7 @@
         $stationpardate[6][0]->getVitesseVent(),
         $stationpardate[7][0]->getVitesseVent()
     ];
-
+    
     ?>
     <script>
         const labels5 = <?php echo json_encode($labels4); ?>;
@@ -497,7 +497,7 @@
                     y: {
                         title: {
                             display: true,
-                            text: 'Pression (Pascal)'
+                            text: 'Vitesse du vent (m/s)'
                         },
                         min: Math.min(...data4) - 1,
                         max: Math.max(...data4) + 1,
