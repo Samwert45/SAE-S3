@@ -33,12 +33,12 @@ class Meteo {
         $this->setvariationpression3h($data['variation_pression_3h'] );
         $this->settypetendancebarometrique($data['type_tendance_barometrique']);
         $this->setTempsPresent($data['temps_present'] ?? null);
-        $this->setdate($data['date'] ?? null);
+        $this->setDate($data['date'] ?? null);
     }
-    public function getdate(){
+    public function getDate(){
         return $this->date;
     }
-    public function setdate($date){
+    public function setDate($date){
         $this->date=$date;
     }
 

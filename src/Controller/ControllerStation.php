@@ -5,7 +5,7 @@ namespace App\SAE3\Controller;
 use App\SAE3\model\Repository\StationRepository;
 use App\SAE3\model\Repository\MeteoRepository;
 
-class ControllerStation {
+class ControllerStation extends GenericController {
 
     public static function readAll() {
         $stationpardate = [];
@@ -88,28 +88,33 @@ class ControllerStation {
 
     }
 
+    public static function semaine(){
+        if (isset($_GET["semaine"]) && isset($_GET["annee"])){
+            $NumSemaineChoisi = $_GET["semaine"];
+            $AnneeChoisi = $_GET["annee"];
+            $dateChoisi = new \DateTime();
+            $dateChoisi->setISODate($AnneeChoisi, $NumSemaineChoisi);
+            for ($i=0; $i < 7; $i++) {
+                $jour = clone $dateChoisi;
+                $jour->modify("+$i day");
+                $DataJour = (new MeteoRepository())->fetchMeteoDataDate("78897",$jour->format('Y-m-d'));
+                $DataMeteoSemaine[$i] = $DataJour;
+            }
+            self::afficheVue('station/semaine.php', ['DataMeteoSemaine' => $DataMeteoSemaine], 'Liste des stations');
+        } else {
 
-
-
-
-
-
-
-
-
-
-
-    public static function error(string $errorMessage){
-        self::afficheVue('station/error.php', ['error' => $errorMessage], 'Erreur');
+        }
     }
 
-    private static function afficheVue(string $cheminVueBody, array $parametres = [], string $pagetitle = ''): void {
-        $parametres['cheminVueBody'] = $cheminVueBody;
-        $parametres['pagetitle'] = $pagetitle;
-    
-        extract($parametres);
-        require __DIR__ . "/../view/view.php";
-    }
+
+
+
+
+
+
+
+
+
     
 }
 
