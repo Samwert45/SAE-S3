@@ -23,6 +23,8 @@
         <input type="password" placeholder="Votre mot de passe" name="mdp" id="mdp_id" required />
 
         <button type="submit">Se connecter</button>
+        <br>
+        <br>
         <p>Pas de compte ? <a href="../web/frontController.php?action=create&controller=utilisateur">S'inscrire</a></p>
     </form>
 </body>
