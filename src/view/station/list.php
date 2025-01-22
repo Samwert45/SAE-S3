@@ -28,7 +28,7 @@
                 $stationUrl = rawurlencode($station->getId_station());
                 $stationHtmlId = htmlspecialchars($station->getId_station(), ENT_QUOTES, 'UTF-8'); 
                 $stationHtmlName = htmlspecialchars($station->getNom(), ENT_QUOTES, 'UTF-8'); 
-                $stationHtmldeptcode = htmlspecialchars($station->getCode_dept(), ENT_QUOTES, 'UTF-8');
+                $stationHtmldeptcode = htmlspecialchars($station->getNom_dept(), ENT_QUOTES, 'UTF-8');
                 $stationHtmlnomreg = htmlspecialchars($station->getNom_reg(), ENT_QUOTES, 'UTF-8');
                 if ($stationHtmldeptcode == NULL) {
                     $stationHtmldeptcode = 'salut';
@@ -451,7 +451,7 @@
         $stationpardate[6][0]->getVitesseVent(),
         $stationpardate[7][0]->getVitesseVent()
     ];
-    
+
     ?>
     <script>
         const labels5 = <?php echo json_encode($labels4); ?>;
