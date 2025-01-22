@@ -1,12 +1,29 @@
-<form method="post" action="../web/frontController.php?action=connecter&controller=utilisateur">
-    <p class="InputAddOn">
-        <label class="InputAddOn-item" for="login_id">Login&#42;</label>
-        <input class="InputAddOn-field" type="text" name="login" id="login_id" placeholder="Votre login" required>
-    </p>
-    <p class="InputAddOn">
-        <label class="InputAddOn-item" for="mdp_id">Mot de passe&#42;</label>
-        <input class="InputAddOn-field" type="password" name="mdp" id="mdp_id" placeholder="Votre mot de passe" required>
-    </p>
-    <button type="submit">Se connecter</button>
-</form>
-<p>Pas de compte ? <a href="../web/frontController.php?action=create&controller=utilisateur">S'inscrire</a></p>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulaire Glassmorphism</title>
+    <link rel="stylesheet" href="../web/assets/css/connex.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+    <div class="background">
+        <div class="shape"></div>
+        <div class="shape"></div>
+    </div>
+    <form method="post" action="../web/frontController.php?action=connecter&controller=utilisateur">
+        <h3>Se connecter</h3>
+
+        <label for="login_id">Login</label>
+        <input type="text" placeholder="Votre login" name="login" id="login_id" required />
+
+        <label for="mdp_id">Mot de passe</label>
+        <input type="password" placeholder="Votre mot de passe" name="mdp" id="mdp_id" required />
+
+        <button type="submit">Se connecter</button>
+        <p>Pas de compte ? <a href="../web/frontController.php?action=create&controller=utilisateur">S'inscrire</a></p>
+    </form>
+</body>
+</html>
