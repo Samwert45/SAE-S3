@@ -263,6 +263,81 @@ a {
 }
 
 
+@media (max-width: 480px) {
+  body {
+    font-size: 12px;
+  }
+
+  #tout{
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    justify-content: space-evenly;
+  }
+
+  .station-card {
+    border-radius: 20px;
+    height: 180px;
+    width: 250px;
+
+  }
+
+  a{
+    font-size: 10px;
+  }
+
+  #carte{
+    margin: 5%;
+    width: 80vw;
+  }
+
+  #graphiques{
+    display: flex;
+    flex-direction: column;
+  }
+
+  #humidityChart{
+    width: 0px !important;
+    height: 0px;
+  }
+
+  #temperatureChart{
+    width: 0px !important;
+    height: 0px;
+  }
+}
+
+
+@media (max-width: 915px) {
+  body {
+    font-size: 15px;
+  }
+
+
+  
+  #humidityChart{
+    width: 95% !important;
+
+  }
+
+  #temperatureChart{
+    width: 95% !important;
+  }
+}
+
+
+/*Recherche station */
+
+
+.station-form{
+  display: flex;
+  width: 200px;
+}
+
+
+
+
+
 
 
 
