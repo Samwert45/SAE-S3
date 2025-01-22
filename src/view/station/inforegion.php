@@ -1,4 +1,3 @@
-<link rel="stylesheet" href="../web/assets/css/inforegion.css">
 <?php
 
 usort($departements, function($a, $b) {
@@ -12,13 +11,11 @@ foreach($departements as $departement) {
         
         if ($departementActuel !== $departement->getNom_dept()) {
             $departementActuel = $departement->getNom_dept();
-            echo "<h3>\nDépartement $departementActuel :\n</h3>";
+            echo "<h3 id='letitrer'>\nDépartement $departementActuel :\n</h3>";
         }
 
         echo '<p>
-            station 
-            <a href="../web/frontController.php?action=readStationDash&controller=station&station_id=' . $departementUrl . '">'
-            . $departementHtml . '</a>
+            station <a href="../web/frontController.php?action=readStationDash&controller=station&station_id=' . $departementUrl . '">' . $departementHtml . '</a>
             </p>';
     }
 ?>

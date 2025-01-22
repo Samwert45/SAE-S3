@@ -242,13 +242,11 @@ a {
 }
 
 
-
-#graphiques {
+#graphiques{
   display: flex;
-  flex-direction: row;
-  margin: 0%;
-  justify-content: space-around;
 }
+
+
 
 
 /* Style par défaut (grand écran) */
@@ -262,52 +260,6 @@ a {
     margin: 10px auto;
     padding: 10px;
     box-sizing: border-box;
-}
-
-/* Pour les écrans moyens (tablettes, écrans < 1024px) */
-@media (max-width: 1024px) {
-    #Temperature, 
-    #Humidity, 
-    #Pressure, 
-    #vittessevent {
-        width: 45vw; /* Plus large pour mieux s'afficher */
-        max-width: 350px;
-    }
-}
-
-/* Pour les écrans petits (mobiles) */
-@media (max-width: 768px) {
-    #Temperature, 
-    #Humidity, 
-    #Pressure, 
-    #vittessevent {
-        width: 90%; /* Prend presque toute la largeur */
-        max-width: none;
-    }
-}
-
-
-.de{
-  display: flex;
-  flex-direction: column;
-
-  margin-bottom: 2%;
-}
-
-
-.dd{
-  margin-bottom: 2%;
-  display: flex;
-  flex-direction: column;
-
-}
-
-
-
-@media (max-width: 600px) {
-  #tout {
-    flex-direction: column; 
-  }
 }
 
 
@@ -586,5 +538,17 @@ a {
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
+}
+
+
+
+/* inforegion */
+
+#letitrer{
+  display: flex;
+  margin: 0%;
+  align-items: center;
+  text-align: center;
   justify-content: center;
 }
