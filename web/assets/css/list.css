@@ -262,13 +262,14 @@ a {
     box-sizing: border-box;
 }
 
-
+/* Pour les petits écrans (max-width: 480px) */
 @media (max-width: 480px) {
   body {
     font-size: 12px;
   }
 
-  #tout{
+  #tout {
+    border: solid 1px wheat;
     display: flex;
     flex-direction: column;
     text-align: center;
@@ -279,49 +280,47 @@ a {
     border-radius: 20px;
     height: 180px;
     width: 250px;
-
   }
 
-  a{
+  a {
     font-size: 10px;
   }
 
-  #carte{
+  #carte {
     margin: 5%;
-    width: 80vw;
+    width: 80%;  /* Remplacé 80vw par 80% */
   }
 
-  #graphiques{
+  #graphiques {
     display: flex;
     flex-direction: column;
   }
 
-  #humidityChart{
-    width: 0px !important;
-    height: 0px;
+  #humidityChart {
+    width: 0% !important; /* Modifié de 0px à 100% */
+    height: 0px !important; /* Exemple pour donner une taille spécifique */
   }
 
-  #temperatureChart{
-    width: 0px !important;
-    height: 0px;
+  #temperatureChart {
+    width: 0% !important; /* Modifié de 0px à 100% */
+    height: 0px !important; /* Exemple pour donner une taille spécifique */
   }
 }
 
-
-@media (max-width: 915px) {
+/* Pour les écrans de taille moyenne (max-width: 915px) */
+@media (max-width: 950px) {
   body {
     font-size: 15px;
   }
 
-
-  
-  #humidityChart{
-    width: 95% !important;
-
+  #humidityChart {
+    max-width: 400px !important;
+    width: 100%;
   }
 
-  #temperatureChart{
-    width: 95% !important;
+  #temperatureChart {
+    max-width: 400px !important;
+    width: 100%;
   }
 }
 
@@ -329,15 +328,383 @@ a {
 /*Recherche station */
 
 
-.station-form{
+#station-form {
+  align-items: center;
+  justify-content: space-evenly;
+  flex-direction: column;
+  width: 100%;
+  max-width: 400px;
+  background-color: rgba(255, 255, 255, 0.13);
+  padding: 20px;
+  border-radius: 10px;
+  margin: 50px auto;
+
+  backdrop-filter: blur(10px);
+}
+
+.form-container {
+  border: none;
+  padding: 20px;
+}
+
+.form-title {
+  font-size: 24px;
+  font-weight: 500;
+  color: #ffffff;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-label {
+  font-size: 16px;
+  font-weight: 500;
+  color: #ffffff;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.form-input {
+  width: 100%;
+  padding: 10px;
+  background-color: rgba(255, 255, 255, 0.07);
+  border-radius: 5px;
+  border: none;
+  color: #e5e5e5;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+.form-input::placeholder {
+  color: #e5e5e5;
+}
+
+.form-submit {
+  width: 100%;
+  padding: 15px;
+  background-color: #ffffff;
+  color: #2e2e30;
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.form-submit:hover {
+  background-color: #f0f0f0;
+}
+
+/* Media Queries pour la responsivité */
+
+/* Petit écran */
+@media (max-width: 768px) {
+  #station-form {
+      padding: 20px 15px;
+      width: 90%;
+  }
+
+  .form-title {
+      font-size: 20px;
+  }
+
+  .form-label {
+      font-size: 14px;
+  }
+
+  .form-input {
+      font-size: 16px;
+      padding: 12px;
+  }
+
+  .form-submit {
+      font-size: 14px;
+      padding: 12px;
+  }
+}
+
+/* Très petit écran, mobile portrait */
+@media (max-width: 480px) {
+  #station-form {
+      padding: 15px 10px;
+      width: 90%;
+  }
+
+  .form-title {
+      font-size: 18px;
+  }
+
+  .form-label {
+      font-size: 12px;
+  }
+
+  .form-input {
+      font-size: 14px;
+      padding: 10px;
+  }
+
+  .form-submit {
+      font-size: 14px;
+      padding: 10px;
+  }
+}
+
+
+
+/* inforegion */
+
+
+.separation {
+  max-width: 700px;
+  margin: 40px auto;
+  background-color: #ffffff;
+  padding: 30px;
+  border-radius: 10px;
+}
+
+#letitrer {
+  font-size: 24px;
+  font-weight: 600;
+  color: #555;
+  text-align: center;
+  margin-bottom: 20px;
+  border-bottom: 2px solid #e4e7f0;
+  padding-bottom: 10px;
+}
+
+.text5 {
+  font-size: 18px;
+  line-height: 1.6;
+  color: #555;
+  margin: 10px 0;
+}
+
+.text5 a {
+  color: #23a2f6;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+
+/* Responsive adjustments for smaller screens */
+@media (max-width: 768px) {
+  .separation {
+      padding: 20px;
+  }
+
+  #letitrer {
+      font-size: 20px;
+  }
+
+  .text5 {
+      font-size: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .separation {
+      padding: 15px;
+  }
+
+  #letitrer {
+      font-size: 18px;
+  }
+
+  .text5 {
+      font-size: 14px;
+  }
+}
+
+
+/* Dashboard */
+
+
+
+#toutdashboard{
   display: flex;
-  width: 200px;
+  flex-direction: row;
+  margin: 0%;
+
+}
+
+
+.graphes {
+  width: 100%; 
+  height: 275px; 
+  max-width: 600px;
+  margin: auto;
+
+}
+
+.da{ 
+
+  display: flex;
+  flex-direction: column;
+  width: 35%;
+}
+
+.db{ 
+  display: flex;
+  flex-direction: column;
+  width: 35%;
+}
+
+.type{
+  display: flex;
+  justify-content: space-evenly;
+}
+
+#cartedash{
+  display: flex;
+  height: 75vh;
+}
+
+.cartedate{
+  display: flex;
+  flex-direction: column ;
+  justify-content: space-evenly;
+  height: 100%;
+}
+
+
+
+.date-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #555;
+  border-radius: 10px;
+  width: 50%;
+  padding: 3%;
+}
+
+.date-form label {
+  font-size: 10px;
+  font-weight: bold;
+  margin-bottom: 8px;
+  color: #fff;
+}
+
+
+.date-form input[type="date"] {
+  width: 100%;
+  padding: 10px;
+  border: 2px solid #555;
+  border-radius: 5px;
+  font-size: 14px;
+  transition: border-color 0.3s ease;
+}
+
+/* Effet sur l'input au focus */
+.date-form input[type="date"]:focus {
+  border-color: #fff;
+  outline: none;
+}
+
+/* Style du bouton */
+.date-form button {
+  margin-top: 12px;
+  padding: 10px 15px;
+  background: #fff;
+  color: #555;
+  font-size: 16px;
+  font-weight: bold;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+/* Effet au survol du bouton */
+.date-form button:hover {
+  background: #b37400;
+}
+
+
+#ladatedash{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+
+
+
+.forecast-block {
+  background-color: #333;
+
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  width: 45%;
+  text-align: center;
+}
+
+/* Titre du bloc */
+.forecast-title {
+  font-size: 1rem;
+  color: #3498db;
+  margin-bottom: 10px;
+}
+
+/* Liste des jours */
+.forecast-list {
+  list-style-type: none;
+  padding: 0;
+  margin-top: 10px;
+}
+
+/* Item de la liste */
+.forecast-item {
+  font-size: 0.9rem;
+  margin: 5px 0;
+}
+
+/* Valeur de la prévision */
+.forecast-value {
+  font-size: 12px; /* Ajustez la taille du texte ici */
+  color: #e74c3c;
+  font-weight: bold;
 }
 
 
 
 
 
+
+@media (max-width: 800px) {
+#toutdashboard {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px; /* Ajoute un espace de 20px entre les éléments */
+}
+
+
+  .graphes {
+    max-width: 400px;
+    width: 100%; 
+    margin: auto;
+  }
+
+  .forecast-item{
+    font-size: 0.5rem;
+  }
+
+  .da{
+    max-width: 400px;
+    width: 100%; 
+  }
+
+  .db{
+    max-width: 400px;
+    width: 100%; 
+  }
+}
 
 
 
@@ -459,171 +826,8 @@ a {
 
 
 
-.graphes {
-  width: 80%; 
-  height: 275px; 
-  max-width: 600px;
-  margin: auto;
-
-}
-
-.forecast-block {
-  background-color: #333;
-
-  border-radius: 8px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-  width: 45%;
-  text-align: center;
-}
-
-/* Titre du bloc */
-.forecast-title {
-  font-size: 1rem;
-  color: #3498db;
-  margin-bottom: 10px;
-}
-
-/* Liste des jours */
-.forecast-list {
-  list-style-type: none;
-  padding: 0;
-  margin-top: 10px;
-}
-
-/* Item de la liste */
-.forecast-item {
-  font-size: 0.9rem;
-  margin: 5px 0;
-}
-
-/* Valeur de la prévision */
-.forecast-value {
-  font-size: 12px; /* Ajustez la taille du texte ici */
-  color: #e74c3c;
-  font-weight: bold;
-}
 
 
 
 
 
-
-
-#toutdashboard{
-  display: flex;
-  flex-direction: row;
-  margin: 0%;
-
-}
-
-.da{ 
-
-  display: flex;
-  flex-direction: column;
-  width: 35%;
-}
-
-.db{ 
-
-  display: flex;
-  flex-direction: column;
-  width: 35%;
-}
-
-.type{
-  display: flex;
-  justify-content: space-evenly;
-}
-
-#cartedash{
-  display: flex;
-  height: 75vh;
-}
-
-.cartedate{
-  display: flex;
-  flex-direction: column ;
-  justify-content: space-evenly;
-  height: 100%;
-}
-
-
-
-.date-form {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  background: #555;
-  border-radius: 10px;
-  width: 50%;
-  padding: 3%;
-}
-
-.date-form label {
-  font-size: 10px;
-  font-weight: bold;
-  margin-bottom: 8px;
-  color: #fff;
-}
-
-
-.date-form input[type="date"] {
-  width: 100%;
-  padding: 10px;
-  border: 2px solid #555;
-  border-radius: 5px;
-  font-size: 14px;
-  transition: border-color 0.3s ease;
-}
-
-/* Effet sur l'input au focus */
-.date-form input[type="date"]:focus {
-  border-color: #fff;
-  outline: none;
-}
-
-/* Style du bouton */
-.date-form button {
-  margin-top: 12px;
-  padding: 10px 15px;
-  background: #fff;
-  color: #555;
-  font-size: 16px;
-  font-weight: bold;
-  border: none;
-  border-radius: 5px;
-  cursor: pointer;
-  transition: background 0.3s ease;
-}
-
-/* Effet au survol du bouton */
-.date-form button:hover {
-  background: #b37400;
-}
-
-/* Responsive pour petits écrans */
-@media (max-width: 400px) {
-  .date-form {
-      width: 90%;
-  }
-}
-
-
-#ladatedash{
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-}
-
-
-
-/* inforegion */
-
-#letitrer{
-  display: flex;
-  margin: 0%;
-  align-items: center;
-  text-align: center;
-  justify-content: center;
-}

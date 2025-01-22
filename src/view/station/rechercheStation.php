@@ -2,7 +2,7 @@
     <fieldset class="form-container">
         <legend class="form-title">Mon formulaire :</legend>
         <p class="form-group">
-            <label for="station_id" class="form-label">ID Station</label> :
+            <label for="station_id" class="form-label">ID Station</label>
             <input type="text" placeholder="id station" name="station_id" id="station_id" class="form-input" required />
         </p>
         <p class="form-group">

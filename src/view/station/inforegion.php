@@ -1,5 +1,5 @@
+<div class="separation">
 <?php
-
 usort($departements, function($a, $b) {
     return $a->getCode_dept() <=> $b->getCode_dept();
 });
@@ -14,8 +14,9 @@ foreach($departements as $departement) {
             echo "<h3 id='letitrer'>\nDépartement $departementActuel :\n</h3>";
         }
 
-        echo '<p>
-            station <a href="../web/frontController.php?action=readStationDash&controller=station&station_id=' . $departementUrl . '">' . $departementHtml . '</a>
+        echo '<p class="text5">
+            station : <a href="../web/frontController.php?action=readStationDash&controller=station&station_id=' . $departementUrl . '">' . $departementHtml . '</a>
             </p>';
     }
 ?>
+</div>

@@ -1,11 +1,12 @@
 /* Style global */
 body {
-    background-color: #080710;
+    background-color: rgb(33, 33, 36);
     font-family: 'Poppins', sans-serif;
     margin: 0;
     padding: 0;
 }
 
+/* Style pour l'arrière-plan */
 .background {
     width: 430px;
     height: 520px;
@@ -36,7 +37,7 @@ body {
 
 /* Style du formulaire */
 form {
-    height: 520px;
+    height: auto;
     width: 400px;
     background-color: rgba(255, 255, 255, 0.13);
     position: absolute;
@@ -49,6 +50,7 @@ form {
     box-shadow: 0 0 40px rgba(8, 7, 16, 0.6);
     padding: 50px 35px;
     text-align: center;
+    box-sizing: border-box;
 }
 
 form h3 {
@@ -119,4 +121,101 @@ p a {
 
 p a:hover {
     text-decoration: underline;
+}
+
+
+/* Media Queries pour la responsivité */
+
+/* Petit écran */
+@media screen and (max-width: 768px) {
+    .background {
+        width: 350px;
+        height: 450px;
+    }
+
+    .shape:first-child {
+        left: -60px;
+        top: -60px;
+    }
+
+    .shape:last-child {
+        right: -20px;
+        bottom: -60px;
+    }
+
+    form {
+        width: 80%;
+        padding: 40px 25px;
+    }
+
+    form h3 {
+        font-size: 28px;
+        margin-bottom: 15px;
+    }
+
+    label {
+        font-size: 14px;
+    }
+
+    input[type="text"],
+    input[type="password"] {
+        font-size: 16px;
+        padding: 10px;
+    }
+
+    button {
+        font-size: 16px;
+        padding: 12px 0;
+    }
+
+    p {
+        font-size: 12px;
+    }
+}
+
+/* Très petit écran, mobile portrait */
+@media screen and (max-width: 480px) {
+    .background {
+        width: 300px;
+        height: 380px;
+    }
+
+    .shape:first-child {
+        left: -50px;
+        top: -50px;
+    }
+
+    .shape:last-child {
+        right: -10px;
+        bottom: -50px;
+    }
+
+    form {
+        width: 90%;
+        padding: 30px 20px;
+    }
+
+    form h3 {
+        font-size: 24px;
+        margin-bottom: 10px;
+    }
+
+    label {
+        font-size: 12px;
+    }
+
+    input[type="text"],
+    input[type="password"] {
+        font-size: 14px;
+        padding: 8px;
+    }
+
+    button {
+        font-size: 14px;
+        padding: 10px 0;
+    }
+
+    p {
+        font-size: 10px;
+    }
 }

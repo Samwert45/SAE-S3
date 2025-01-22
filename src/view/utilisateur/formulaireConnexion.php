@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
 </head>
 <body>
+    <div id="connexion">
     <div class="background">
         <div class="shape"></div>
         <div class="shape"></div>
@@ -25,5 +26,6 @@
         <button type="submit">Se connecter</button>
         <p>Pas de compte ? <a href="../web/frontController.php?action=create&controller=utilisateur">S'inscrire</a></p>
     </form>
+</div>
 </body>
 </html>
