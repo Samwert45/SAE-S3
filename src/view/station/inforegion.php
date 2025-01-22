@@ -1,4 +1,4 @@
-<link rel="stylesheet" href="../web/assets/css/list.css">
+<link rel="stylesheet" href="../web/assets/css/inforegion.css">
 <?php
 
 usort($departements, function($a, $b) {
