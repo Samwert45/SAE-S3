@@ -269,7 +269,6 @@ a {
   }
 
   #tout {
-    border: solid 1px wheat;
     display: flex;
     flex-direction: column;
     text-align: center;
