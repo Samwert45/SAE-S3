@@ -85,7 +85,11 @@ class Station extends AbstractDataObject {
     }
 
     public function getNom_dept(): string {
-        return $this->nom_dept;
+        if ($this->nom_dept == NULL) {
+            return 'il y a rien';
+        }else {
+            return $this->nom_dept;   
+        }
     }
 
     public function getCode_reg(): string {

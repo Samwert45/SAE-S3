@@ -28,7 +28,7 @@
                 $stationUrl = rawurlencode($station->getId_station());
                 $stationHtmlId = htmlspecialchars($station->getId_station(), ENT_QUOTES, 'UTF-8'); 
                 $stationHtmlName = htmlspecialchars($station->getNom(), ENT_QUOTES, 'UTF-8'); 
-                $stationHtmldeptcode = htmlspecialchars($station->getCode_dept(), ENT_QUOTES, 'UTF-8');
+                $stationHtmldeptcode = htmlspecialchars($station->getNom_dept(), ENT_QUOTES, 'UTF-8');
                 $stationHtmlnomreg = htmlspecialchars($station->getNom_reg(), ENT_QUOTES, 'UTF-8');
                 if ($stationHtmldeptcode == NULL) {
                     $stationHtmldeptcode = 'salut';
@@ -141,7 +141,7 @@
 
 
     $labels2 = [$jourEnAnglais,$jourEnAnglais2,$jourEnAnglais3,$jourEnAnglais4,$jourEnAnglais5, $jourEnAnglais6, $jourEnAnglais7];
-    /*$values2 = [
+    $values2 = [
         $stationpardate[1][0]->getHumidite(),
         $stationpardate[2][0]->getHumidite(),
         $stationpardate[3][0]->getHumidite(),
@@ -149,12 +149,12 @@
         $stationpardate[5][0]->getHumidite(),
         $stationpardate[6][0]->getHumidite(),
         $stationpardate[7][0]->getHumidite()
-    ];*/
+    ];
     $values8 = [5,7,3,5,6,4,7];
     ?>
     <script>
         const labels3 = <?php echo json_encode($labels2); ?>;
-        const data3 = <?php echo json_encode($values8); ?>;
+        const data3 = <?php echo json_encode($values2); ?>;
 
         const config3 = {
             type: 'line',
@@ -240,7 +240,7 @@
 
 
     $labels1 = [$jourEnAnglais,$jourEnAnglais2,$jourEnAnglais3,$jourEnAnglais4,$jourEnAnglais5, $jourEnAnglais6, $jourEnAnglais7];
-    /*$values1 = [
+    $values2 = [
         $stationpardate[1][0]->getTemperature(),
         $stationpardate[2][0]->getTemperature(),
         $stationpardate[3][0]->getTemperature(),
@@ -248,12 +248,12 @@
         $stationpardate[5][0]->getTemperature(),
         $stationpardate[6][0]->getTemperature(),
         $stationpardate[7][0]->getTemperature()
-    ];*/
-    $values8 = [5,7,3,5,6,4,7];
+    ];
+
     ?>
     <script>
         const labels1 = <?php echo json_encode($labels1); ?>;
-        const data1 = <?php echo json_encode($values8); ?>;
+        const data1 = <?php echo json_encode($values2); ?>;
 
         const config1 = {
             type: 'line',
@@ -342,7 +342,7 @@
 
 
     $labels3 = [$jourEnAnglais,$jourEnAnglais2,$jourEnAnglais3,$jourEnAnglais4,$jourEnAnglais5, $jourEnAnglais6, $jourEnAnglais7];
-    /*$values3 = [
+    $values3 = [
         $stationpardate[1][0]->getPression(),
         $stationpardate[2][0]->getPression(),
         $stationpardate[3][0]->getPression(),
@@ -350,12 +350,12 @@
         $stationpardate[5][0]->getPression(),
         $stationpardate[6][0]->getPression(),
         $stationpardate[7][0]->getPression()
-    ];*/
-    $values8 = [5,7,3,5,6,4,7];
+    ];
+
     ?>
     <script>
         const labels4 = <?php echo json_encode($labels3); ?>;
-        const data4 = <?php echo json_encode($values8); ?>;
+        const data4 = <?php echo json_encode($values3); ?>;
 
         const config4 = {
             type: 'line',
@@ -442,7 +442,7 @@
 
 
     $labels4 = [$jourEnAnglais,$jourEnAnglais2,$jourEnAnglais3,$jourEnAnglais4,$jourEnAnglais5, $jourEnAnglais6, $jourEnAnglais7];
-    /*$values4 = [
+    $values4 = [
         $stationpardate[1][0]->getVitesseVent(),
         $stationpardate[2][0]->getVitesseVent(),
         $stationpardate[3][0]->getVitesseVent(),
@@ -450,20 +450,20 @@
         $stationpardate[5][0]->getVitesseVent(),
         $stationpardate[6][0]->getVitesseVent(),
         $stationpardate[7][0]->getVitesseVent()
-    ];*/
-    $values8 = [5,7,3,5,6,4,7];
+    ];
+
     ?>
     <script>
         const labels5 = <?php echo json_encode($labels4); ?>;
-        const data5 = <?php echo json_encode($values8); ?>;
+        const data5 = <?php echo json_encode($values4); ?>;
 
         const config5 = {
             type: 'line',
             data: {
                 labels: labels5,
                 datasets: [{
-                    label: 'Vitesse de Vent (Klm/h)',
-                    data: data4,
+                    label: 'Vitesse de Vent (m/s)',
+                    data: data5,
                     fill: false,
                     borderColor: 'rgb(140, 39, 160)',
                     tension: 0.3,
@@ -497,10 +497,10 @@
                     y: {
                         title: {
                             display: true,
-                            text: 'Pression (Pascal)'
+                            text: 'Vitesse du vent (m/s)'
                         },
-                        min: Math.min(...data4) - 1,
-                        max: Math.max(...data4) + 1,
+                        min: Math.min(...data5) - 1,
+                        max: Math.max(...data5) + 1,
                         stepSize: 1,
                         beginAtZero: false
                     }
