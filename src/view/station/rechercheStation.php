@@ -1,3 +1,4 @@
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <form method="post" action="../web/frontController.php?action=dataMeteo&controller=station" id="station-form">
     <fieldset class="form-container">
         <legend class="form-title">Mon formulaire :</legend>

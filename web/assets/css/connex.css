@@ -219,3 +219,16 @@ p a:hover {
         font-size: 10px;
     }
 }
+
+@media screen and (max-height: 822px) {
+    .background {
+        height: 400px; /* Gardez une hauteur proportionnelle */
+    }
+    form {
+        padding: 30px 20px;
+    }
+    form h3 {
+        font-size: 28px;
+        margin-bottom: 15px;
+    }
+}
