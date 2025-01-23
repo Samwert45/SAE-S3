@@ -8,6 +8,8 @@ use App\SAE3\Model\Repository\UtilisateurRepository;
 use App\SAE3\Model\DataObject\Utilisateur;
 use App\SAE3\Controller\GenericController;
 use App\SAE3\Model\HTTP\Session;
+use App\SAE3\model\DataObject\Meteotheque;
+use App\SAE3\model\Repository\MeteothequeRepository;
 
 class ControllerUtilisateur extends GenericController{
     
@@ -17,7 +19,8 @@ class ControllerUtilisateur extends GenericController{
         if ($login) {
             $utilisateur = (new UtilisateurRepository())->select($login);
             if (is_object($utilisateur)) {
-                self::afficheVue('utilisateur/detail.php', ['utilisateur' => $utilisateur], 'Détail utilisateur');
+                $MeteothequeUser = (new MeteothequeRepository())->selectAllWhere("utilisateur",$login) ;
+                self::afficheVue('utilisateur/detail.php', ['utilisateur' => $utilisateur,'MeteothequeUser'=>$MeteothequeUser], 'Détail utilisateur');
             } else {
                 self::rediriger("../web/frontController.php?action=readAll&controller=station", "warning", "L'utilisateur n'existe pas !");
             }
@@ -161,7 +164,7 @@ class ControllerUtilisateur extends GenericController{
         $login = $_GET['login'] ?? null;
         if ($login){
             ConnexionUtilisateur::deconnecter();
-            self::rediriger("../web/frontController.php?action=readAll&controller=utilisateur", "success", "L'utilisateur a été déconnecter !");
+            self::rediriger("../web/frontController.php?action=readAll&controller=station", "success", "L'utilisateur a été déconnecter !");
         }
     }
 

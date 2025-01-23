@@ -8,7 +8,7 @@ class Meteotheque extends AbstractDataObject{
     private string $date_debut;
     private string $date_fin;
     private string $utilisateur;
-    private bool $prive;
+    private int $prive;
     private ?string $type_localisation;
 
     public function __construct(
