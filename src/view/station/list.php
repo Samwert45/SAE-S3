@@ -11,47 +11,44 @@
 <body>
 <div id="tout">
     <div id="lesdeux">
-    <div id="text">
-        
-    <h1>Bienvenue sur [Nom du Site] !</h1>
-        <p>Nous sommes ravis de vous accueillir sur notre plateforme innovante dédiée à la fourniture de données fiables et actualisées grâce à la puissance des API.</p>
-        <p>Que vous cherchiez des informations spécifiques, des statistiques en temps réel, ou des outils pour analyser des données, notre site est conçu pour répondre à vos besoins. Grâce à des intégrations avec des API performantes, nous collectons et affichons des données dans des formats simples, clairs et accessibles à tous.</p>
-    <h1>Pourquoi choisir [Nom du Site] ?</h1>
-    <p>Fiabilité : Les données sont constamment mises à jour pour garantir leur précision.</p>
-    <p>Simplicité : Une interface intuitive pour une navigation fluide et agréable.</p>
+        <div id="text">
+            <h1>Bienvenue sur [Nom du Site] !</h1>
+            <p>Nous sommes ravis de vous accueillir sur notre plateforme innovante dédiée à la fourniture de données fiables et actualisées grâce à la puissance des API.</p>
+            <p>Que vous cherchiez des informations spécifiques, des statistiques en temps réel, ou des outils pour analyser des données, notre site est conçu pour répondre à vos besoins.</p>
+            <h1>Pourquoi choisir [Nom du Site] ?</h1>
+            <p>Fiabilité : Les données sont constamment mises à jour pour garantir leur précision.</p>
+            <p>Simplicité : Une interface intuitive pour une navigation fluide et agréable.</p>
+        </div>
+        <div id="stations">
+            <div class="dashboard-container">
+                <div class="carousel">
+                    <?php
+                    foreach($stations as $station) {  
+                        $stationUrl = rawurlencode($station->getId_station());
+                        $stationHtmlId = htmlspecialchars($station->getId_station(), ENT_QUOTES, 'UTF-8'); 
+                        $stationHtmlName = htmlspecialchars($station->getNom(), ENT_QUOTES, 'UTF-8'); 
+                        $stationHtmldeptcode = htmlspecialchars($station->getNom_dept(), ENT_QUOTES, 'UTF-8');
+                        $stationHtmlnomreg = htmlspecialchars($station->getNom_reg(), ENT_QUOTES, 'UTF-8');
+                        if ($stationHtmldeptcode == NULL) {
+                            $stationHtmldeptcode = 'salut';
+                        }
+                        echo '<div class="station-card slide">';
+                        echo '<h3>' . $stationHtmlName . '</h3>';
+                        echo '<p>Région : ' . $stationHtmlnomreg . '</p>';
+                        echo '<p>Département : ' . $stationHtmldeptcode . '</p>';
+                        echo '<p>ID Station : ' . $stationHtmlId . '</p>';
+                        echo '<a href="../web/frontController.php?action=read&controller=station&numer_sta=' . $stationUrl . '" class="btn">Voir Plus</a>';
+                        echo '</div>';
+                    }
+                    ?>
+                </div>
+                <div id="boutton">
+                    <button id="prev">←</button>
+                    <button id="next">→</button>
+                </div>
+            </div>
+        </div>
     </div>
-<div id="stations">
-    <div class="dashboard-container">
-        <div class="carousel">
-            <?php
-            foreach($stations as $station) {  
-                $stationUrl = rawurlencode($station->getId_station());
-                $stationHtmlId = htmlspecialchars($station->getId_station(), ENT_QUOTES, 'UTF-8'); 
-                $stationHtmlName = htmlspecialchars($station->getNom(), ENT_QUOTES, 'UTF-8'); 
-                $stationHtmldeptcode = htmlspecialchars($station->getNom_dept(), ENT_QUOTES, 'UTF-8');
-                $stationHtmlnomreg = htmlspecialchars($station->getNom_reg(), ENT_QUOTES, 'UTF-8');
-                if ($stationHtmldeptcode == NULL) {
-                    $stationHtmldeptcode = 'salut';
-                }
-                echo '<div class="station-card slide">';
-                echo '        <h3>' . $stationHtmlName . '</h3>';
-                echo '        <p>Région : ' . $stationHtmlnomreg . '</p>';
-                echo '        <p>Département : ' . $stationHtmldeptcode . '</p>';
-                echo '        <p>ID Station : ' . $stationHtmlId . '</p>';
-                echo '        <a href="../web/frontController.php?action=read&controller=station&numer_sta=' . $stationUrl . '" class="btn">Voir Plus</a>';
-                echo '</div>';
-            }
-            
-        ?>
-    </div>
-    <div id="boutton">
-        <button id="prev">←</button>
-        <button id="next">→</button>
-    </div>
-    </div>
-</div>
-
-</div>
 <div id="carte">
     <svg version="1.1" xmlns="http://www.w3.org/2000/svg" x="0" y="0" viewBox="0 -14 844 1198" xml:space="preserve">
         <a  title="CORSE"   href="frontController.php?action=regionCarte&controller=station&region=Corse">
@@ -142,8 +139,8 @@
         $labels2 = [$jourEnAnglais7, $jourEnAnglais6, $jourEnAnglais5, $jourEnAnglais4, $jourEnAnglais3, $jourEnAnglais2, $jourEnAnglais];
         $values2 = [
             isset($stationpardate[7][0]) ? 
-                ($stationpardate[7][0]->getHumidite() ?? 1) : 
-                1,
+                ($stationpardate[7][0]->getHumidite() ?? 0) : 
+                0,
             isset($stationpardate[6][0]) ? 
                 ($stationpardate[6][0]->getHumidite() ?? 0) : 
                 0,
