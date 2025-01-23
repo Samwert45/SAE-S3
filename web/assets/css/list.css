@@ -124,31 +124,81 @@ header ul li img:hover {
   transform: rotate(360deg); /* Ajoute un effet de rotation au survol des icônes */
 }
 
-.carousel {
+..carousel {
   position: relative;
   width: 100%;
   overflow: hidden;
+  display: flex;
+  justify-content: center;
   align-items: center;
 }
+#prev {
+  left: 10px;
+}
+#next {
+  right: 10px;
+}
+
+.carousel-control {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 2rem;
+  color: white;
+  background-color: rgba(0, 0, 0, 0.5);
+  padding: 0.5rem;
+  cursor: pointer;
+  z-index: 1000;
+}
+
+
 
 .slide {
   display: none;
   width: 100%;
+  text-align: center;
+  background-color: rgba(255, 255, 255, 0.1);
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, opacity 0.3s ease;
 }
 
 .slide.active {
   display: block;
+  opacity: 1;
+  transform: scale(1.05);
+}
+.slides-container {
+  display: flex;
+  transition: transform 0.5s ease-in-out; 
+  width: 100%;
 }
 
 .station-card {
-  display: flexbox;
-  text-align: center;
-  justify-items: center;
-  background-color: rgba(255, 255, 255, 0.5);
-  border-radius: 20px;
-  height: 250px;
-  width: 300px;
+  background-color: rgba(255, 255, 255, 0.15);
   color: #fff;
+  border-radius: 10px;
+  padding: 15px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease;
+}
+.station-card:hover {
+  transform: scale(1.05);
+}
+.station-card .btn:hover {
+  background-color: #ffcc00; /* Jaune légèrement plus foncé */
+  transform: scale(1.1);
+}
+.station-card .btn {
+  display: inline-block;
+  padding: 10px 15px;
+  background-color: #ffd700; /* Jaune doré */
+  color: #333; /* Couleur de texte sombre pour contraste */
+  font-weight: bold;
+  text-decoration: none;
+  border-radius: 5px;
+  transition: background-color 0.3s ease, transform 0.3s ease;
 }
 
 #stations {
@@ -173,13 +223,43 @@ a {
 
 #boutton {
   display: flex;
-  flex-direction: row;
-
+  justify-content: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+#boutton button {
+  background-color: rgba(255, 255, 255, 0.2);
+  color: #fff;
+  border: none;
+  padding: 10px 15px;
+  font-size: 18px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.3s ease;
 }
 
 
+.carousel-indicators button {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: none;
+  background-color: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+.carousel-indicators button.active {
+  background-color: white;
+}
 
-
+.carousel-indicators {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+}
 
 #lesdeux{ 
 
