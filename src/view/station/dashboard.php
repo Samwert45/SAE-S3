@@ -1,7 +1,8 @@
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <div id="toutdashboard">
 <div class="da">
 <div class="graphes">
-    <canvas id="humidityChart"></canvas>
+    <canvas id="humidityChart2"></canvas>
     <?php
     $labels2 = [];
     $values2 = [];
@@ -57,7 +58,7 @@
             }
         };
 
-        new Chart(document.getElementById('humidityChart'), config2);
+        new Chart(document.getElementById('humidityChart2'), config2);
     </script>
 </div>
 
