@@ -165,7 +165,7 @@ namespace App\SAE3\Controller;
 use App\SAE3\model\Repository\StationRepository;
 use App\SAE3\model\Repository\MeteoRepository;
 use App\SAE3\Controller\GenericController;
-
+/*
 class ControllerStation extends GenericController {
 
     public static function readAll() {

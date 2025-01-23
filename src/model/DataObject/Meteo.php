@@ -3,24 +3,24 @@
 namespace App\SAE3\model\DataObject;
 
 class Meteo {
-    private $temperature;
-    private $humidite;
-    private $pression;
-    private $vitesseVent;
-    private $directionVent;
-    private $typeNuage;
+    private ?float $temperature;
+    private ?float $humidite;
+    private ?float $pression;
+    private ?float $vitesseVent;
+    private ?float $directionVent;
+    private ?string $typeNuage;
 
-    private $nebulositetotal;
-    private $hauteurbasnuage;
-    private $visibilitehorizontale;
-    private $pressionstation;   
-    private $variationpressionen3h;
-    private $typetendancebarometrique;
-    private $tempsPresent;
-    private $date;
+    private ?float $nebulositetotal;
+    private ?float $hauteurbasnuage;
+    private ?float $visibilitehorizontale;
+    private ?float $pressionstation;
+    private ?float $variationpressionen3h;
+    private ?string $typetendancebarometrique;
+    private ?string $tempsPresent;
+    private ?string $date;
 
     public function __construct($data) {
-        $this->setTemperature(isset($data['temperature']) ? round($data['temperature'] - 273.15, 1) : null);
+        $this->setTemperature($data['temperature']);
         $this->setHumidite($data['humidite'] ?? null);
         $this->setPression($data['pression_station'] ?? null);
         $this->setVitesseVent($data['vitesse_vent'] ?? null);

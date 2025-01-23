@@ -87,7 +87,7 @@ class ControllerStation extends GenericController {
         }
 
     }
-
+/*
     public static function semaine(){
         if (isset($_GET["semaine"]) && isset($_GET["annee"])){
             $NumSemaineChoisi = $_GET["semaine"];
@@ -106,15 +106,7 @@ class ControllerStation extends GenericController {
         }
     }
 
-
-
-
-
-
-
-
-
-
+*/
     
 }
 

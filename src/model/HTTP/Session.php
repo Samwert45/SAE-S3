@@ -11,7 +11,7 @@ class Session
      * @throws Exception
      */
 
-    private const DELAI_EXPIRATION = 1800;
+    private const DELAI_EXPIRATION = 3600;
     private function __construct()
     {
         if (session_start() === false) {

@@ -21,6 +21,7 @@ if (isset($_GET['controller'])){
         $controllerClassName::$action();
     } else {
         GenericController::error("Methode non reconnu");
+        var_dump($controllerClassName);
     }
     }else{
         GenericController::error("Veuillez mettre une action");
