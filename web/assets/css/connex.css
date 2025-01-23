@@ -1,12 +1,12 @@
 /* Style global */
 body {
-    background-color: rgb(33, 33, 36);
+    background-color: #080710;
     font-family: 'Poppins', sans-serif;
     margin: 0;
     padding: 0;
+   
 }
 
-/* Style pour l'arrière-plan */
 .background {
     width: 430px;
     height: 520px;
@@ -22,7 +22,7 @@ body {
     position: absolute;
     border-radius: 50%;
 }
-
+/* Rond en fond decran */
 .shape:first-child {
     background: linear-gradient(#1845ad, #23a2f6);
     left: -80px;
@@ -37,8 +37,8 @@ body {
 
 /* Style du formulaire */
 form {
-    height: auto;
     width: 400px;
+    height: auto;
     background-color: rgba(255, 255, 255, 0.13);
     position: absolute;
     transform: translate(-50%, -50%);
@@ -50,7 +50,6 @@ form {
     box-shadow: 0 0 40px rgba(8, 7, 16, 0.6);
     padding: 50px 35px;
     text-align: center;
-    box-sizing: border-box;
 }
 
 form h3 {
@@ -89,7 +88,7 @@ input::placeholder {
 }
 
 button {
-    margin-top: 50px;
+    margin-top: 30px;
     width: 100%;
     background-color: #ffffff;
     color: #080710;
@@ -106,129 +105,43 @@ button:hover {
     background-color: #f0f0f0;
 }
 
-/* Style pour le lien d'inscription */
-p {
-    margin-top: 20px;
-    color: #e5e5e5;
-    font-size: 14px;
+/* Style des options sociales */
+.social {
+    margin-top: 30px;
+    display: flex;
+    justify-content: space-between;
 }
 
-p a {
-    color: #23a2f6;
-    text-decoration: none;
-    font-weight: 500;
+.social div {
+    background: red;
+    width: 150px;
+    border-radius: 3px;
+    padding: 5px 10px;
+    background-color: rgba(255, 255, 255, 0.27);
+    color: #eaf0fb;
+    text-align: center;
+    cursor: pointer;
 }
 
-p a:hover {
-    text-decoration: underline;
+.social div:hover {
+    background-color: rgba(255, 255, 255, 0.47);
 }
 
-
-/* Media Queries pour la responsivité */
-
-/* Petit écran */
-@media screen and (max-width: 768px) {
-    .background {
-        width: 350px;
-        height: 450px;
-    }
-
-    .shape:first-child {
-        left: -60px;
-        top: -60px;
-    }
-
-    .shape:last-child {
-        right: -20px;
-        bottom: -60px;
-    }
-
-    form {
-        width: 80%;
-        padding: 40px 25px;
-    }
-
-    form h3 {
-        font-size: 28px;
-        margin-bottom: 15px;
-    }
-
-    label {
-        font-size: 14px;
-    }
-
-    input[type="text"],
-    input[type="password"] {
-        font-size: 16px;
-        padding: 10px;
-    }
-
-    button {
-        font-size: 16px;
-        padding: 12px 0;
-    }
-
-    p {
-        font-size: 12px;
-    }
+.social i {
+    margin-right: 8px;
 }
 
-/* Très petit écran, mobile portrait */
-@media screen and (max-width: 480px) {
-    .background {
-        width: 300px;
-        height: 380px;
-    }
-
-    .shape:first-child {
-        left: -50px;
-        top: -50px;
-    }
-
-    .shape:last-child {
-        right: -10px;
-        bottom: -50px;
-    }
-
-    form {
-        width: 90%;
-        padding: 30px 20px;
-    }
-
-    form h3 {
-        font-size: 24px;
-        margin-bottom: 10px;
-    }
-
-    label {
-        font-size: 12px;
-    }
-
-    input[type="text"],
-    input[type="password"] {
-        font-size: 14px;
-        padding: 8px;
-    }
-
-    button {
-        font-size: 14px;
-        padding: 10px 0;
-    }
-
-    p {
-        font-size: 10px;
-    }
+/* Style pour la checkbox */
+.checkbox-group {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    margin-top: 10px;
+    color: #ffffff;
 }
 
-@media screen and (max-height: 822px) {
-    .background {
-        height: 400px; /* Gardez une hauteur proportionnelle */
-    }
-    form {
-        padding: 30px 20px;
-    }
-    form h3 {
-        font-size: 28px;
-        margin-bottom: 15px;
-    }
+.checkbox-group label {
+    margin-left: 8px;
+    font-size: 16px;
+    font-weight: 400;
 }
