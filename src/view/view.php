@@ -13,6 +13,7 @@
                 <ul>
                     <li><a href="../web/frontController.php?action=readAll&controller=station">Accueil des stations</a></li>
                     <li><a href="../web/frontController.php?action=rechercheStation&controller=station">Recherche station</a></li>
+                    <li><a href="../web/frontController.php?action=readAll&controller=meteotheque">Meteotheques</a></li>
                     <?php 
                         use App\SAE3\Lib\ConnexionUtilisateur;
                         if (!ConnexionUtilisateur::estConnecte()){
