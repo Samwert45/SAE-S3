@@ -140,15 +140,29 @@
 
 
         $labels2 = [$jourEnAnglais7, $jourEnAnglais6, $jourEnAnglais5, $jourEnAnglais4, $jourEnAnglais3, $jourEnAnglais2, $jourEnAnglais];
-    $values2 = [
-    $stationpardate[7][0]->getHumidite() ?? 1,
-    $stationpardate[6][0]->getHumidite() ?? 0,
-    $stationpardate[5][0]->getHumidite() ?? 0,
-    $stationpardate[4][0]->getHumidite() ?? 0,
-    $stationpardate[3][0]->getHumidite() ?? 0,
-    $stationpardate[2][0]->getHumidite() ?? 0,
-    $stationpardate[1][0]->getHumidite() ?? 0
-    ];
+        $values2 = [
+            isset($stationpardate[7][0]) ? 
+                ($stationpardate[7][0]->getHumidite() ?? 1) : 
+                1,
+            isset($stationpardate[6][0]) ? 
+                ($stationpardate[6][0]->getHumidite() ?? 0) : 
+                0,
+            isset($stationpardate[5][0]) ? 
+                ($stationpardate[5][0]->getHumidite() ?? 0) : 
+                0,
+            isset($stationpardate[4][0]) ? 
+                ($stationpardate[4][0]->getHumidite() ?? 0) : 
+                0,
+            isset($stationpardate[3][0]) ? 
+                ($stationpardate[3][0]->getHumidite() ?? 0) : 
+                0,
+            isset($stationpardate[2][0]) ? 
+                ($stationpardate[2][0]->getHumidite() ?? 0) : 
+                0,
+            isset($stationpardate[1][0]) ? 
+                ($stationpardate[1][0]->getHumidite() ?? 0) : 
+                0
+         ];
     $values8 = [5,7,3,5,6,4,7];
     ?>
     <script>
@@ -241,15 +255,14 @@
 
     $labels1 = [$jourEnAnglais,$jourEnAnglais2,$jourEnAnglais3,$jourEnAnglais4,$jourEnAnglais5, $jourEnAnglais6, $jourEnAnglais7];
     $values2 = [
-        $stationpardate[1][0]->getTemperature()?? 1,
-        $stationpardate[2][0]->getTemperature(),
-        $stationpardate[3][0]->getTemperature(),
-        $stationpardate[4][0]->getTemperature(),
-        $stationpardate[5][0]->getTemperature(),
-        $stationpardate[6][0]->getTemperature(),
-        $stationpardate[7][0]->getTemperature()
-    ];
-
+        isset($stationpardate[1][0]) ? $stationpardate[1][0]->getTemperature() ?? 0 : 0,
+        isset($stationpardate[2][0]) ? $stationpardate[2][0]->getTemperature() ?? 0 : 0,
+        isset($stationpardate[3][0]) ? $stationpardate[3][0]->getTemperature() ?? 0 : 0,
+        isset($stationpardate[4][0]) ? $stationpardate[4][0]->getTemperature() ?? 0: 0,
+        isset($stationpardate[5][0]) ? $stationpardate[5][0]->getTemperature() ?? 0 : 0,
+        isset($stationpardate[6][0]) ? $stationpardate[6][0]->getTemperature() ?? 0 : 0,
+        isset($stationpardate[7][0]) ? $stationpardate[7][0]->getTemperature() ?? 0 : 0
+     ];
     ?>
     <script>
         const labels1 = <?php echo json_encode($labels1); ?>;
