@@ -23,7 +23,8 @@
             <div class="dashboard-container">
                 <div class="carousel">
                     <?php
-                    foreach($stations as $station) {  
+                    $isFirstSlide = true;
+                    foreach ($stations as $station) {  
                         $stationUrl = rawurlencode($station->getId_station());
                         $stationHtmlId = htmlspecialchars($station->getId_station(), ENT_QUOTES, 'UTF-8'); 
                         $stationHtmlName = htmlspecialchars($station->getNom(), ENT_QUOTES, 'UTF-8'); 
@@ -32,7 +33,11 @@
                         if ($stationHtmldeptcode == NULL) {
                             $stationHtmldeptcode = 'salut';
                         }
-                        echo '<div class="station-card slide">';
+                    
+                        $activeClass = $isFirstSlide ? 'active' : ''; // Active seulement pour la première diapositive
+                        $isFirstSlide = false;
+                    
+                        echo '<div class="station-card slide ' . $activeClass . '">';
                         echo '<h3>' . $stationHtmlName . '</h3>';
                         echo '<p>Région : ' . $stationHtmlnomreg . '</p>';
                         echo '<p>Département : ' . $stationHtmldeptcode . '</p>';
