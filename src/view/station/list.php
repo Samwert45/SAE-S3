@@ -139,15 +139,15 @@
     $jourEnAnglais7 = date("l", $timestamp7);
 
 
-    $labels2 = [$jourEnAnglais,$jourEnAnglais2,$jourEnAnglais3,$jourEnAnglais4,$jourEnAnglais5, $jourEnAnglais6, $jourEnAnglais7];
+        $labels2 = [$jourEnAnglais7, $jourEnAnglais6, $jourEnAnglais5, $jourEnAnglais4, $jourEnAnglais3, $jourEnAnglais2, $jourEnAnglais];
     $values2 = [
-        $stationpardate[1][0]->getHumidite(),
-        $stationpardate[2][0]->getHumidite(),
-        $stationpardate[3][0]->getHumidite(),
-        $stationpardate[4][0]->getHumidite(),
-        $stationpardate[5][0]->getHumidite(),
-        $stationpardate[6][0]->getHumidite(),
-        $stationpardate[7][0]->getHumidite()
+    $stationpardate[7][0]->getHumidite() ?? 1,
+    $stationpardate[6][0]->getHumidite() ?? 0,
+    $stationpardate[5][0]->getHumidite() ?? 0,
+    $stationpardate[4][0]->getHumidite() ?? 0,
+    $stationpardate[3][0]->getHumidite() ?? 0,
+    $stationpardate[2][0]->getHumidite() ?? 0,
+    $stationpardate[1][0]->getHumidite() ?? 0
     ];
     $values8 = [5,7,3,5,6,4,7];
     ?>
@@ -241,7 +241,7 @@
 
     $labels1 = [$jourEnAnglais,$jourEnAnglais2,$jourEnAnglais3,$jourEnAnglais4,$jourEnAnglais5, $jourEnAnglais6, $jourEnAnglais7];
     $values2 = [
-        $stationpardate[1][0]->getTemperature(),
+        $stationpardate[1][0]->getTemperature()?? 1,
         $stationpardate[2][0]->getTemperature(),
         $stationpardate[3][0]->getTemperature(),
         $stationpardate[4][0]->getTemperature(),
