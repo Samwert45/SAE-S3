@@ -10,8 +10,8 @@ class Meteo {
     private ?float $directionVent;
     private ?string $typeNuage;
 
-    private ?float $nebulositetotal;
-    private ?float $hauteurbasnuage;
+    private $nebulositetotal;
+    private $hauteurbasnuage;
     private ?float $visibilitehorizontale;
     private ?float $pressionstation;
     private ?float $variationpressionen3h;

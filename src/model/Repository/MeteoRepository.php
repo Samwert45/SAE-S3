@@ -19,7 +19,6 @@ class MeteoRepository {
                    'order_by' => 'date DESC',
                    'limit' => 1
                ]);
-        echo "$url";
 
         $options = [
             "http" => [
