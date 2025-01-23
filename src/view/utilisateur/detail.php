@@ -1,6 +1,6 @@
 <?php
     use App\SAE3\Lib\ConnexionUtilisateur;
-    echo htmlspecialchars("Profil de " . $utilisateur->getLogin());
+    echo "<h1>".htmlspecialchars("Profil de " . $utilisateur->getLogin())."</h1>";
     echo "</br>";
     if (ConnexionUtilisateur::estUtilisateur($utilisateur->getLogin())||ConnexionUtilisateur::estAdministrateur()){
         $utilisateurUrl = rawurlencode($utilisateur->getLogin()); // Pour les URLs
