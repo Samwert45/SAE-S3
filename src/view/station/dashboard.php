@@ -1,127 +1,176 @@
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<div id="toutdashboard">
-<div class="da">
-<div class="graphes">
-    <canvas id="humidityChart2"></canvas>
-    <?php
-    $labels2 = [];
-    $values2 = [];
-    for ($i = 1; $i <= 7; $i++) {
-        $timestamp = strtotime($stationpardate[$i][1]);
-        $labels2[] = date("l", $timestamp);
-        $values2[] = $stationpardate[$i][0]->getHumidite();
-    }
-    ?>
-    <script>
-        const labels2 = <?php echo json_encode($labels2); ?>;
-        const data2 = <?php echo json_encode($values2); ?>;
-
-        const config2 = {
-            type: 'line',
-            data: {
-                labels: labels2,
-                datasets: [{
-                    label: 'Humidité (%)',
-                    data: data2,
-                    fill: false,
-                    borderColor: 'rgb(173, 88, 19)',
-                    tension: 0.3,
-                    pointBackgroundColor: 'rgb(173, 88, 19)',
-                    pointBorderColor: '#000',
-                    pointRadius: 5
-                }]
-            },
-            options: {
-                responsive: true,
-                plugins: {
-                    legend: {
-                        display: true,
-                        position: 'top',
-                        labels: {
-                            color: 'white',
-                            font: {
-                                size: 18,
-                                weight: 'bold'
-                            }
-                        }
-                    }
-                },
-                scales: {
-                    x: { title: { display: true, text: 'Mois' } },
-                    y: {
-                        title: { display: true, text: 'Humidité (%)' },
-                        min: Math.min(...data2) - 1,
-                        max: Math.max(...data2) + 1,
-                        beginAtZero: false
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            background-color: #121212;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+        .da {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+        .graphes {
+            width: 45%;
+            min-width: 300px;
+        }
+        canvas {
+            background-color: #1e1e1e;
+            padding: 10px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div id="toutdashboard">
+        <div class="da">
+            <!-- Graph for Humidity -->
+            <div class="graphes">
+                <canvas id="humidityChart2"></canvas>
+                <?php
+                $labels2 = [];
+                $values2 = [];
+                // Extracting data for humidity
+                for ($i = 1; $i <= 7; $i++) {
+                    if (isset($stationpardate[$i][0]) && isset($stationpardate[$i][1])) {
+                        $timestamp = strtotime($stationpardate[$i][1]);
+                        $labels2[] = date("l", $timestamp);
+                        $values2[] = $stationpardate[$i][0]->getHumidite() ?? 0; // Default: 0
+                    } else {
+                        $labels2[] = "Unknown";
+                        $values2[] = 0; // Default: 0
                     }
                 }
-            }
-        };
+                ?>
+                <script>
+                    const labels2 = <?php echo json_encode($labels2); ?>;
+                    const data2 = <?php echo json_encode($values2); ?>;
 
-        new Chart(document.getElementById('humidityChart2'), config2);
-    </script>
-</div>
-
-<div class="graphes">
-    <canvas id="getTemperature"></canvas>
-    <?php
-    $labels3 = [];
-    $values3 = [];
-    for ($i = 1; $i <= 7; $i++) {
-        $timestamp = strtotime($stationpardate[$i][1]);
-        $labels3[] = date("l", $timestamp);
-        $values3[] = $stationpardate[$i][0]->getTemperature();
-    }
-    ?>
-    <script>
-        const labels3 = <?php echo json_encode($labels3); ?>;
-        const data3 = <?php echo json_encode($values3); ?>;
-
-        const config3 = {
-            type: 'line',
-            data: {
-                labels: labels3,
-                datasets: [{
-                    label: 'Température (C°)',
-                    data: data3,
-                    fill: false,
-                    borderColor: 'rgb(173, 19, 19)',
-                    tension: 0.3,
-                    pointBackgroundColor: 'rgb(173, 19, 19)',
-                    pointBorderColor: '#000',
-                    pointRadius: 5
-                }]
-            },
-            options: {
-                responsive: true,
-                plugins: {
-                    legend: {
-                        display: true,
-                        position: 'top',
-                        labels: {
-                            color: 'white',
-                            font: {
-                                size: 18,
-                                weight: 'bold'
+                    const config2 = {
+                        type: 'line',
+                        data: {
+                            labels: labels2,
+                            datasets: [{
+                                label: 'Humidité (%)',
+                                data: data2,
+                                fill: false,
+                                borderColor: 'rgb(173, 88, 19)',
+                                tension: 0.3,
+                                pointBackgroundColor: 'rgb(173, 88, 19)',
+                                pointBorderColor: '#000',
+                                pointRadius: 5
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            plugins: {
+                                legend: {
+                                    display: true,
+                                    position: 'top',
+                                    labels: {
+                                        color: 'white',
+                                        font: {
+                                            size: 18,
+                                            weight: 'bold'
+                                        }
+                                    }
+                                }
+                            },
+                            scales: {
+                                x: { title: { display: true, text: 'Jours' } },
+                                y: {
+                                    title: { display: true, text: 'Humidité (%)' },
+                                    min: Math.min(...data2) - 1,
+                                    max: Math.max(...data2) + 1,
+                                    beginAtZero: false
+                                }
                             }
                         }
-                    }
-                },
-                scales: {
-                    x: { title: { display: true, text: 'Mois' } },
-                    y: {
-                        title: { display: true, text: 'Humidité (%)' },
-                        min: Math.min(...data3) - 1,
-                        max: Math.max(...data3) + 1,
-                        beginAtZero: false
+                    };
+
+                    new Chart(document.getElementById('humidityChart2'), config2);
+                </script>
+            </div>
+
+            <!-- Graph for Temperature -->
+            <div class="graphes">
+                <canvas id="getTemperature"></canvas>
+                <?php
+                $labels3 = [];
+                $values3 = [];
+                // Extracting data for temperature
+                for ($i = 1; $i <= 7; $i++) {
+                    if (isset($stationpardate[$i][0]) && isset($stationpardate[$i][1])) {
+                        $timestamp = strtotime($stationpardate[$i][1]);
+                        $labels3[] = date("l", $timestamp);
+                        $values3[] = $stationpardate[$i][0]->getTemperature() ?? 0; // Default: 0
+                    } else {
+                        $labels3[] = "Unknown";
+                        $values3[] = 0; // Default: 0
                     }
                 }
-            }
-        };
+                ?>
+                <script>
+                    const labels3 = <?php echo json_encode($labels3); ?>;
+                    const data3 = <?php echo json_encode($values3); ?>;
 
-        new Chart(document.getElementById('getTemperature'), config3);
-    </script>
-</div>
+                    const config3 = {
+                        type: 'line',
+                        data: {
+                            labels: labels3,
+                            datasets: [{
+                                label: 'Température (°C)',
+                                data: data3,
+                                fill: false,
+                                borderColor: 'rgb(173, 19, 19)',
+                                tension: 0.3,
+                                pointBackgroundColor: 'rgb(173, 19, 19)',
+                                pointBorderColor: '#000',
+                                pointRadius: 5
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            plugins: {
+                                legend: {
+                                    display: true,
+                                    position: 'top',
+                                    labels: {
+                                        color: 'white',
+                                        font: {
+                                            size: 18,
+                                            weight: 'bold'
+                                        }
+                                    }
+                                }
+                            },
+                            scales: {
+                                x: { title: { display: true, text: 'Jours' } },
+                                y: {
+                                    title: { display: true, text: 'Température (°C)' },
+                                    min: Math.min(...data3) - 1,
+                                    max: Math.max(...data3) + 1,
+                                    beginAtZero: false
+                                }
+                            }
+                        }
+                    };
+
+                    new Chart(document.getElementById('getTemperature'), config3);
+                </script>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+
 
 <div class="graphes">
     <canvas id="getPression"></canvas>
