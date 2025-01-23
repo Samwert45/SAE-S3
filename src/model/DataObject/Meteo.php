@@ -35,8 +35,8 @@ class Meteo {
         $this->setTempsPresent($data['temps_present'] ?? null);
         $this->setDate($data['date'] ?? null);
         
-        private function valeurParDefaut($message = "Pas de données disponibles") {
-            return $message;
+        public  function valeurParDefaut() {
+            return "Donnée non disponible";
         }
         
         public function getDate() {
@@ -380,4 +380,5 @@ class Meteo {
             return "Erreur lors de la lecture des descriptions barométriques";
         }
     }
+}
 }
