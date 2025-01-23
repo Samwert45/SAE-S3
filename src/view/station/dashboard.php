@@ -9,7 +9,11 @@
     for ($i = 1; $i <= 7; $i++) {
         $timestamp = strtotime($stationpardate[$i][1]);
         $labels2[] = date("l", $timestamp);
-        $values2[] = $stationpardate[$i][0]->getHumidite();
+        if (isset($stationpardate[$i][0])) {
+   $values2[] = $stationpardate[$i][0]->getHumidite() ?? 0;
+} else {
+   $values2[] = 0;
+}
     }
     ?>
     <script>
@@ -70,7 +74,11 @@
     for ($i = 1; $i <= 7; $i++) {
         $timestamp = strtotime($stationpardate[$i][1]);
         $labels3[] = date("l", $timestamp);
-        $values3[] = $stationpardate[$i][0]->getTemperature();
+        if(isset($stationpardate[$i][0])){
+        $values3[] = $stationpardate[$i][0]->getTemperature()??0;
+    }else{
+        $values3[] = 0;
+    }
     }
     ?>
     <script>
@@ -131,8 +139,12 @@
     for ($i = 1; $i <= 7; $i++) {
         $timestamp = strtotime($stationpardate[$i][1]);
         $labels4[] = date("l", $timestamp);
+        if(isset($stationpardate[$i][0])){
         $values4[] = $stationpardate[$i][0]->getPression();
+    }else{
+        $values4[] = 0;
     }
+    }   
     ?>
     <script>
         const labels4 = <?php echo json_encode($labels4); ?>;
@@ -190,26 +202,55 @@
 <div class="forecast-block">
         <h2 class="forecast-title">Type de nuage</h2>
         <ul class="forecast-list">
-            <li class="forecast-item"><?php $timestamp = strtotime($stationpardate[1][1]); $jourEnAnglais = date("l", $timestamp); echo $jourEnAnglais?> : <span class="forecast-value"><?php echo $stationpardate[1][0]->getTypeNuage() ?></span></li>
-            <li class="forecast-item"><?php $timestamp = strtotime($stationpardate[2][1]); $jourEnAnglais = date("l", $timestamp); echo $jourEnAnglais?> : <span class="forecast-value"><?php echo $stationpardate[2][0]->getTypeNuage() ?></span></li>
-            <li class="forecast-item"><?php $timestamp = strtotime($stationpardate[3][1]); $jourEnAnglais = date("l", $timestamp); echo $jourEnAnglais?> : <span class="forecast-value"><?php echo $stationpardate[3][0]->getTypeNuage() ?></span></li>
-            <li class="forecast-item"><?php $timestamp = strtotime($stationpardate[4][1]); $jourEnAnglais = date("l", $timestamp); echo $jourEnAnglais?> : <span class="forecast-value"><?php echo $stationpardate[4][0]->getTypeNuage() ?></span></li>
-            <li class="forecast-item"><?php $timestamp = strtotime($stationpardate[5][1]); $jourEnAnglais = date("l", $timestamp); echo $jourEnAnglais?> : <span class="forecast-value"><?php echo $stationpardate[5][0]->getTypeNuage() ?></span></li>
-            <li class="forecast-item"><?php $timestamp = strtotime($stationpardate[6][1]); $jourEnAnglais = date("l", $timestamp); echo $jourEnAnglais?> : <span class="forecast-value"><?php echo $stationpardate[6][0]->getTypeNuage() ?></span></li>
-            <li class="forecast-item"><?php $timestamp = strtotime($stationpardate[7][1]); $jourEnAnglais = date("l", $timestamp); echo $jourEnAnglais?> : <span class="forecast-value"><?php echo $stationpardate[7][0]->getTypeNuage() ?></span></li>
-        </ul>
+    <?php
+    for ($i = 1; $i <= 7; $i++) {
+        // Check if the necessary data exists to avoid errors
+        if (isset($stationpardate[$i][1])) {
+            $timestamp = strtotime($stationpardate[$i][1]);
+            $jourEnAnglais = date("l", $timestamp);
+        } else {
+            $jourEnAnglais = "Unknown"; // Default label if the date is missing
+        }
+
+        if (isset($stationpardate[$i][0])) {
+            $forecastValue = $stationpardate[$i][0]->getTypeNuage() ?? "No data"; // Use "No data" as default
+        } else {
+            $forecastValue = "No data";
+        }
+        ?>
+        <li class="forecast-item">
+            <?php echo $jourEnAnglais; ?> : <span class="forecast-value"><?php echo $forecastValue; ?></span>
+        </li>
+    <?php } ?>
+</ul>
+
     </div>
 <div class="forecast-block">
     <h2 class="forecast-title">Type de nébulosité</h2>
     <ul class="forecast-list">
-        <li class="forecast-item"><?php $timestamp = strtotime($stationpardate[1][1]); $jourEnAnglais = date("l", $timestamp); echo $jourEnAnglais?> : <span class="forecast-value"><?php echo $stationpardate[1][0]->getnebulositetotal() ?></span></li>
-        <li class="forecast-item"><?php $timestamp = strtotime($stationpardate[2][1]); $jourEnAnglais = date("l", $timestamp); echo $jourEnAnglais?> : <span class="forecast-value"><?php echo $stationpardate[2][0]->getnebulositetotal() ?></span></li>
-        <li class="forecast-item"><?php $timestamp = strtotime($stationpardate[3][1]); $jourEnAnglais = date("l", $timestamp); echo $jourEnAnglais?> : <span class="forecast-value"><?php echo $stationpardate[3][0]->getnebulositetotal() ?></span></li>
-        <li class="forecast-item"><?php $timestamp = strtotime($stationpardate[4][1]); $jourEnAnglais = date("l", $timestamp); echo $jourEnAnglais?> : <span class="forecast-value"><?php echo $stationpardate[4][0]->getnebulositetotal() ?></span></li>
-        <li class="forecast-item"><?php $timestamp = strtotime($stationpardate[5][1]); $jourEnAnglais = date("l", $timestamp); echo $jourEnAnglais?> : <span class="forecast-value"><?php echo $stationpardate[5][0]->getnebulositetotal() ?></span></li>
-        <li class="forecast-item"><?php $timestamp = strtotime($stationpardate[6][1]); $jourEnAnglais = date("l", $timestamp); echo $jourEnAnglais?> : <span class="forecast-value"><?php echo $stationpardate[6][0]->getnebulositetotal() ?></span></li>
-        <li class="forecast-item"><?php $timestamp = strtotime($stationpardate[7][1]); $jourEnAnglais = date("l", $timestamp); echo $jourEnAnglais?> : <span class="forecast-value"><?php echo $stationpardate[7][0]->getnebulositetotal() ?></span></li>
-    </ul>
+    <?php
+    for ($i = 1; $i <= 7; $i++) {
+        // Initialize default values
+        $jourEnAnglais = "Unknown";
+        $forecastValue = "No data";
+
+        // Check if the date exists and process it
+        if (isset($stationpardate[$i][1])) {
+            $timestamp = strtotime($stationpardate[$i][1]);
+            $jourEnAnglais = date("l", $timestamp);
+        }
+
+        // Check if the object exists and get the value
+        if (isset($stationpardate[$i][0])) {
+            $forecastValue = $stationpardate[$i][0]->getnebulositetotal() ?? "No data";
+        }
+        ?>
+        <li class="forecast-item">
+            <?php echo $jourEnAnglais; ?> : <span class="forecast-value"><?php echo $forecastValue; ?></span>
+        </li>
+    <?php } ?>
+</ul>
+
 </div>
 </div>
 <div class="graphes">
@@ -238,15 +279,14 @@
 
     // Inversion des tableaux
     $labels5 = [$jourEnAnglais7, $jourEnAnglais6, $jourEnAnglais5, $jourEnAnglais4, $jourEnAnglais3, $jourEnAnglais2, $jourEnAnglais];
-    $values5 = [
-        $stationpardate[7][0]->getVitesseVent(),
-        $stationpardate[6][0]->getVitesseVent(),
-        $stationpardate[5][0]->getVitesseVent(),
-        $stationpardate[4][0]->getVitesseVent(),
-        $stationpardate[3][0]->getVitesseVent(),
-        $stationpardate[2][0]->getVitesseVent(),
-        $stationpardate[1][0]->getVitesseVent()
-    ];
+    $values5 = [];
+for ($i = 7; $i >= 1; $i--) {
+    if (isset($stationpardate[$i][0])) {
+        $values5[] = $stationpardate[$i][0]->getVitesseVent() ?? 0;
+    } else {
+        $values5[] = 0;
+    }
+}
     ?>
     <script>
         const labels5 = <?php echo json_encode($labels5); ?>;
@@ -313,20 +353,35 @@
 <div class="forecast-block">
     <h2 class="forecast-title">Visibilite horizontale</h2>
     <ul class="forecast-list">
-        <li class="forecast-item"><?php $timestamp = strtotime($stationpardate[1][1]); $jourEnAnglais = date("l", $timestamp); echo $jourEnAnglais?> : <span class="forecast-value"><?php echo $stationpardate[1][0]->getvisibilitehorizontale() ?> unité</span></li>
-        <li class="forecast-item"><?php $timestamp = strtotime($stationpardate[2][1]); $jourEnAnglais = date("l", $timestamp); echo $jourEnAnglais?> : <span class="forecast-value"><?php echo $stationpardate[2][0]->getvisibilitehorizontale() ?> unité</span></li>
-        <li class="forecast-item"><?php $timestamp = strtotime($stationpardate[3][1]); $jourEnAnglais = date("l", $timestamp); echo $jourEnAnglais?> : <span class="forecast-value"><?php echo $stationpardate[3][0]->getvisibilitehorizontale() ?> unité</span></li>
-        <li class="forecast-item"><?php $timestamp = strtotime($stationpardate[4][1]); $jourEnAnglais = date("l", $timestamp); echo $jourEnAnglais?> : <span class="forecast-value"><?php echo $stationpardate[4][0]->getvisibilitehorizontale() ?> unité</span></li>
-        <li class="forecast-item"><?php $timestamp = strtotime($stationpardate[5][1]); $jourEnAnglais = date("l", $timestamp); echo $jourEnAnglais?> : <span class="forecast-value"><?php echo $stationpardate[5][0]->getvisibilitehorizontale() ?> unité</span></li>
-        <li class="forecast-item"><?php $timestamp = strtotime($stationpardate[6][1]); $jourEnAnglais = date("l", $timestamp); echo $jourEnAnglais?> : <span class="forecast-value"><?php echo $stationpardate[6][0]->getvisibilitehorizontale() ?> unité</span></li>
-        <li class="forecast-item"><?php $timestamp = strtotime($stationpardate[7][1]); $jourEnAnglais = date("l", $timestamp); echo $jourEnAnglais?> : <span class="forecast-value"><?php echo $stationpardate[7][0]->getvisibilitehorizontale() ?> unité</span></li>
-    </ul>
+    <?php
+    for ($i = 1; $i <= 7; $i++) {
+        $timestamp = isset($stationpardate[$i][1]) ? strtotime($stationpardate[$i][1]) : null;
+        $jourEnAnglais = $timestamp ? date("l", $timestamp) : "N/A";
+        $visibilite = isset($stationpardate[$i][0]) ? ($stationpardate[$i][0]->getvisibilitehorizontale() ?? 0) : 0;
+    ?>
+        <li class="forecast-item">
+            <?php echo $jourEnAnglais; ?> :
+            <span class="forecast-value"><?php echo $visibilite; ?> unité</span>
+        </li>
+    <?php } ?>
+</ul>
 </div>
 <div class="forecast-block">
     <h2 class="forecast-title">Type tendance barometrique</h2>
     <ul class="forecast-list">
-        <li class="forecast-item"><?php $timestamp = strtotime($stationpardate[1][1]); $jourEnAnglais = date("l", $timestamp); echo $jourEnAnglais?> : <span class="forecast-value"><?php echo $stationpardate[1][0]->gettypetendancebarometrique() ?> unité</span></li>
-    </ul>
+    <?php
+    for ($i = 1; $i <= 1; $i++) { 
+        $timestamp = isset($stationpardate[$i][1]) ? strtotime($stationpardate[$i][1]) : null;
+        $jourEnAnglais = $timestamp ? date("l", $timestamp) : "N/A";
+        $tendanceBarometrique = isset($stationpardate[$i][0]) ? ($stationpardate[$i][0]->gettypetendancebarometrique() ?? 0) : 0;
+    ?>
+        <li class="forecast-item">
+            <?php echo $jourEnAnglais; ?> :
+            <span class="forecast-value"><?php echo $tendanceBarometrique; ?> unité</span>
+        </li>
+    <?php } ?>
+</ul>
+
 </div>
 </div>
 </div>

@@ -51,12 +51,7 @@ class Meteo {
     }
 
     public function getHumidite() {
-        try {
-            if ($this->humidite === null) {
-                return 1;
-            }
-            return $this->humidite;;
-        }
+        return $this->humidite ?? 1;
     }
 
     public function setHumidite($humidite) {
