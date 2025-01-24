@@ -59,6 +59,25 @@ class ControllerMeteotheque extends GenericController {
         }
     }
 
+    public static function delete(){
+        if($_GET['id_meteotheque']){
+            $id_meteotheque = $_GET['id_meteotheque'];
+            $MeteothequeSelected = (new MeteothequeRepository())->select($id_meteotheque);
+
+            if ($MeteothequeSelected instanceof Meteotheque){
+                if(ConnexionUtilisateur::estUtilisateur($MeteothequeSelected->getUtilisateur()) || ConnexionUtilisateur::estAdministrateur()){
+                    (new MeteothequeRepository())->Supprimer($id_meteotheque);
+                    self::rediriger("../web/frontController.php?action=readAll&controller=meteotheque", "success", "Meteotheque supprimer !");
+                } else {
+                    self::rediriger("../web/frontController.php?action=readAll&controller=meteotheque", "warning", "Vous n'avez pas les permissions.");
+                }
+            }
+            
+        }
+    }
+
+    
+
     public static function test(){
         $testData = (new MeteoRepository())->fetchMeteoDataMeteotheque("Corse","2018-01-16","region");
         self::afficheVue('meteotheque/test.php', ['testData' => $testData], 'Formulaire meteotheque');

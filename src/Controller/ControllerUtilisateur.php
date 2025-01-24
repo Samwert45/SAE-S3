@@ -110,29 +110,6 @@ class ControllerUtilisateur extends GenericController{
         }
     }
 
-    public static function testSession()
-    {
-        $session = Session::getInstance();
-
-        $session->enregistrer('chaine', 'Ceci est une chaîne de caractères');
-        $session->enregistrer('tableau', ['clé1' => 'valeur1', 'clé2' => 'valeur2']);
-        $session->enregistrer('objet', (object)['prop1' => 'val1', 'prop2' => 'val2']);
-        echo "<p>Variables enregistrées dans la session : </p>";
-
-        echo "<p>Chaine : " . $session->lire('chaine') . "</p>";
-        echo "<p>Tableau : " . json_encode($session->lire('tableau')) . "</p>";
-        echo "<p>Objet : " . json_encode($session->lire('objet')) . "</p>";
-
-        $session->supprimer('chaine');
-        echo "<p>La variable 'chaine' a été supprimée.</p>";
-
-        echo "<p>Chaine après suppression : " . $session->lire('chaine') . "</p>";
-
-
-        $session->detruire();
-        echo "<p>Session détruite.</p>";
-    }
-
     public static function formulaireConnexion(){
         self::afficheVue('utilisateur/formulaireConnexion.php', [], 'Connexion utilisateur');
     }
