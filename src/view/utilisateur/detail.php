@@ -1,18 +1,22 @@
+<body class='detailmetheoteque-body'>
 <?php
     use App\SAE3\Lib\ConnexionUtilisateur;
-    echo "<h1>".htmlspecialchars("Profil de " . $utilisateur->getLogin())."</h1>";
+    echo "<h1 class='titremeteo'>".htmlspecialchars("Profil de " . $utilisateur->getLogin())."</h1>";
     echo "</br>";
     if (ConnexionUtilisateur::estUtilisateur($utilisateur->getLogin())||ConnexionUtilisateur::estAdministrateur()){
         $utilisateurUrl = rawurlencode($utilisateur->getLogin()); // Pour les URLs
         $utilisateurHtml = htmlspecialchars($utilisateur->getLogin(), ENT_QUOTES, 'UTF-8'); // Pour le HTML
-        echo'<a href="../web/frontController.php?action=delete&controller=utilisateur&login=' . $utilisateurUrl . '">
-            Supprimer ' . $utilisateurHtml . '</a>.
-            <a href="../web/frontController.php?action=update&controller=utilisateur&login=' . $utilisateurUrl . '">
-            Mettre à jour ' . $utilisateurHtml . '</a>.
-            </p>';
+        echo '<div class="profile-actions">
+        <a class="adetailmediatheque" href="../web/frontController.php?action=delete&controller=utilisateur&login=' . $utilisateurUrl . '">
+            Supprimer ' . $utilisateurHtml . '
+        </a>
+        <a class="adetailmediatheque" href="../web/frontController.php?action=update&controller=utilisateur&login=' . $utilisateurUrl . '">
+            Mettre à jour ' . $utilisateurHtml . '
+        </a>
+     </div>';
     }
     if (ConnexionUtilisateur::estUtilisateur($utilisateur->getLogin()) && $MeteothequeUser){
-        echo '<h2>Mes meteotheques</h2>';
+        echo '<h2 class="titremeteo">Mes météotheques</h2>';
     } else if($MeteothequeUser){
         echo "<h2>Meteotheques de ". htmlspecialchars($utilisateur->getLogin())."</h2>";
     } else {
@@ -21,23 +25,21 @@
     foreach($MeteothequeUser as $meteotheque){
         $UrlID = rawurlencode($meteotheque->getIdMeteotheque());
         $estPrive = $meteotheque->getPrive();
-        var_dump($estPrive);
-        if ($estPrive && ConnexionUtilisateur::estUtilisateur($utilisateur->getLogin())||ConnexionUtilisateur::estAdministrateur()){
+        
+        // Simplified logic for displaying meteotheques
+        $peutAfficher = (!$estPrive || 
+            ConnexionUtilisateur::estUtilisateur($utilisateur->getLogin()) || 
+            ConnexionUtilisateur::estAdministrateur()
+        );
+        
+        if ($peutAfficher) {
             echo '<div class="meteotheque">
                 <h3>'.htmlspecialchars($meteotheque->getTitre()).'</h3>
                 <p>Localisation : '.htmlspecialchars($meteotheque->getLocalisation()).'</p>
                 <p>Date debut : '.htmlspecialchars($meteotheque->getDateDebut()).'</p>
                 <p>Date fin : '.htmlspecialchars($meteotheque->getDateFin()).'</p>
                 <a href="../web/frontController.php?action=read&controller=meteotheque&id_meteotheque=' . $UrlID . '">consulter</a>
-            <div>';
-        } else if (!$estPrive){
-            echo '<div class="meteotheque">
-                <h3>'.htmlspecialchars($meteotheque->getTitre()).'</h3>
-                <p>Localisation : '.htmlspecialchars($meteotheque->getLocalisation()).'</p>
-                <p>Date debut : '.htmlspecialchars($meteotheque->getDateDebut()).'</p>
-                <p>Date fin : '.htmlspecialchars($meteotheque->getDateFin()).'</p>
-                <a href="../web/frontController.php?action=read&controller=meteotheque&id_meteotheque=' . $UrlID . '">consulter</a>
-            <div>';
+            </div>';
         }
     }
-?>
+?></body>

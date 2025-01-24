@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="../web/assets/css/list.css">
 </head>
 <body>
-<div class="container">
+<div class="containerr">
     <div class="info-container">
     <?php
     $fields = [

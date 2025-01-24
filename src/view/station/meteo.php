@@ -1,7 +1,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <?php 
 require __DIR__ . '/rechercheStation.php';
-echo "<h1>$statut</h1>";
+echo "<h1 class='legrostitre'>$statut</h1>";
 
 if ($meteo){
     $infosMeteo = [
@@ -27,7 +27,7 @@ if ($meteo){
     ];
     
     foreach ($infosMeteo as $label => $valeur) {
-        echo "<p><strong>{$label}:</strong> {$valeur}</p>";
+        echo "<p class='donnees'><strong>{$label}:</strong> {$valeur}</p>";
 }
 }
 ?>

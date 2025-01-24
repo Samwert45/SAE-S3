@@ -1,2 +1,2 @@
 <?php
-echo "<h1>$error</h1>";
+echo "<h1 id='erreur'>$error</h1>";

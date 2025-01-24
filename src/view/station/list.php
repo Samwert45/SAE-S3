@@ -8,7 +8,7 @@
     <script src="../web/assets/js/carousel.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
-<body>
+<body class="page-list">
 <div id="tout">
     <div id="lesdeux">
         <div id="text">
