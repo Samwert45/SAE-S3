@@ -59,7 +59,7 @@ class ControllerUtilisateur extends GenericController{
     public static function update(){
         $login = $_GET['login'] ?? null;
         if ($login){
-            if (ConnexionUtilisateur::estUtilisateur($login)){
+            if (ConnexionUtilisateur::estUtilisateur($login)||ConnexionUtilisateur::estAdministrateur()){
                 self::afficheVue('utilisateur/update.php', ['loginUpdate'=>$login], 'Mettre à jour un utilisateur');
             } else {
                 self::rediriger("../web/frontController.php?action=readAll&controller=station", "danger", "Ce compte ne vous appartient pas !");
