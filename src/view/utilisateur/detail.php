@@ -18,28 +18,36 @@
     if (ConnexionUtilisateur::estUtilisateur($utilisateur->getLogin()) && $MeteothequeUser){
         echo '<h2 class="titremeteo">Mes météotheques</h2>';
     } else if($MeteothequeUser){
-        echo "<h2>Meteotheques de ". htmlspecialchars($utilisateur->getLogin())."</h2>";
+        echo "<h2 class='titremeteo'>Meteotheques de ". htmlspecialchars($utilisateur->getLogin())."</h2>";
     } else {
         echo "<h2>L'utilisateur n'a pas créer de meteotheque.</h2>";
     }
     foreach($MeteothequeUser as $meteotheque){
-        $UrlID = rawurlencode($meteotheque->getIdMeteotheque());
-        $estPrive = $meteotheque->getPrive();
-        
-        // Simplified logic for displaying meteotheques
-        $peutAfficher = (!$estPrive || 
-            ConnexionUtilisateur::estUtilisateur($utilisateur->getLogin()) || 
-            ConnexionUtilisateur::estAdministrateur()
-        );
-        
-        if ($peutAfficher) {
-            echo '<div class="meteotheque">
-                <h3>'.htmlspecialchars($meteotheque->getTitre()).'</h3>
-                <p>Localisation : '.htmlspecialchars($meteotheque->getLocalisation()).'</p>
-                <p>Date debut : '.htmlspecialchars($meteotheque->getDateDebut()).'</p>
-                <p>Date fin : '.htmlspecialchars($meteotheque->getDateFin()).'</p>
-                <a href="../web/frontController.php?action=read&controller=meteotheque&id_meteotheque=' . $UrlID . '">consulter</a>
-            </div>';
+        $titre = htmlspecialchars($meteotheque->getTitre());
+    $UrlID = rawurlencode($meteotheque->getId_meteotheque());
+    $estPrive = $meteotheque->getPrive();
+    if ($estPrive && ConnexionUtilisateur::estUtilisateur($meteotheque->getUtilisateur()) || ConnexionUtilisateur::estAdministrateur()){
+        echo '<div class="meteotheque">
+        <h3 class="h3metheoteque">'.$titre.'</h3>
+        <p class="pmetheoteque">Localisation : '.htmlspecialchars($meteotheque->getLocalisation()).'</p>
+        <p class="pmetheoteque">Date debut : '.htmlspecialchars($meteotheque->getDateDebut()).'</p>
+        <p class="pmetheoteque">Date fin : '.htmlspecialchars($meteotheque->getDateFin()).'</p>
+        <a class="ametheoteque" href="../web/frontController.php?action=read&controller=meteotheque&id_meteotheque=' . $UrlID . '">consulter</a>
+        <a class="ametheoteque" href="../web/frontController.php?action=delete&controller=meteotheque&id_meteotheque=' . $UrlID . '">Supprimer</a>
+        <a class="ametheoteque" href="../web/frontController.php?action=update&controller=meteotheque&id_meteotheque=' . $UrlID . '">Mettre à jour</a>
+        </div>';
+    } else if (!$estPrive){
+        echo '<div class="meteotheque">
+        <h3 class="h3metheoteque">'.$titre.'</h3>
+        <p class="pmetheoteque">Localisation : '.htmlspecialchars($meteotheque->getLocalisation()).'</p>
+        <p class="pmetheoteque">Date debut : '.htmlspecialchars($meteotheque->getDateDebut()).'</p>
+        <p class="pmetheoteque">Date fin : '.htmlspecialchars($meteotheque->getDateFin()).'</p>
+        <a class="ametheoteque" href="../web/frontController.php?action=read&controller=meteotheque&id_meteotheque=' . $UrlID . '">consulter</a>';
+        if (ConnexionUtilisateur::estUtilisateur($meteotheque->getUtilisateur()) || ConnexionUtilisateur::estAdministrateur()){
+            echo '<a class="ametheoteque" href="../web/frontController.php?action=delete&controller=meteotheque&id_meteotheque=' . $UrlID . '">Supprimer</a>
+        <a class="ametheoteque" href="../web/frontController.php?action=update&controller=meteotheque&id_meteotheque=' . $UrlID . '">Mettre à jour</a>';
         }
+        echo '</div>';
+    }
     }
 ?></body>

@@ -93,6 +93,11 @@ public function update(AbstractDataObject $object): void {
     }
 
     $setClause = implode(", ", $setParts);
+
+    if (!isset($params["{$nomClePrimaire}Tag"])) {
+        $params["{$nomClePrimaire}Tag"] = $object->{"get" . ucfirst($nomClePrimaire)}();
+    }
+
     $query = "UPDATE $nomTable SET $setClause WHERE $nomClePrimaire = :{$nomClePrimaire}Tag";
     $params["{$nomClePrimaire}Tag"] = $object->{"get" . ucfirst($nomClePrimaire)}();
 

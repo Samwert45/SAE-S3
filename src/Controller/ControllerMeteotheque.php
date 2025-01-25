@@ -82,9 +82,25 @@ class ControllerMeteotheque extends GenericController {
             $MeteothequeSelected = (new MeteothequeRepository())->select($id_meteotheque);
             if($MeteothequeSelected instanceof Meteotheque){
                 if (ConnexionUtilisateur::estUtilisateur($MeteothequeSelected->getUtilisateur())||ConnexionUtilisateur::estAdministrateur()){
-                    self::afficheVue('meteotheque/update.php', ['Meteotheque'=>$MeteothequeSelected], 'Mettre à jour une meteotheque');
+                    $stations = (new StationRepository())->selectAll();
+                    self::afficheVue('meteotheque/update.php', ['meteotheque'=>$MeteothequeSelected,'stations'=>$stations], 'Mettre à jour une meteotheque');
                 } else {
-                    self::rediriger("../web/frontController.php?action=readAll&controller=meteotheque", "danger", "Ce compte ne vous appartient pas !");
+                    self::rediriger("../web/frontController.php?action=readAll&controller=meteotheque", "warning", "Vous n'avez pas les permissions.");
+                }
+            }
+        }
+    }
+
+    public static function updated(){
+        if($_POST){
+            $MeteothequeSelected = (new MeteothequeRepository())->select($_POST['id_meteotheque']);
+            if($MeteothequeSelected instanceof Meteotheque){
+                if(ConnexionUtilisateur::estUtilisateur($MeteothequeSelected->getUtilisateur()) || ConnexionUtilisateur::estAdministrateur()){
+                    $meteotheque = new Meteotheque($_POST['titre'], $_POST['localisation'], $_POST['date_debut'], $_POST['date_fin'], $MeteothequeSelected->getUtilisateur(), isset($_POST['prive']) ? 1 : 0, $_POST['type_localisation'] ?? null, $_POST['id_meteotheque']);
+                    (new MeteothequeRepository)->update($meteotheque);
+                    self::rediriger("../web/frontController.php?action=readAll&controller=meteotheque", "success", "Meteotheque mis à jour !");
+                } else {
+                    self::rediriger("../web/frontController.php?action=readAll&controller=meteotheque", "danger", "Vous n'êtes pas supposer pouvoir modifier.");
                 }
             }
         }

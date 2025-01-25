@@ -31,7 +31,7 @@ class Meteotheque extends AbstractDataObject{
         $this->type_localisation = $type_localisation ?? null;
     }
 
-    public function getIdMeteotheque(): ?int {
+    public function getId_meteotheque(): ?int {
         return $this->id_meteotheque;
     }
 
@@ -114,5 +114,5 @@ class Meteotheque extends AbstractDataObject{
     
         return new Meteotheque($titre, $localisation, $dateDebut, $dateFin, $utilisateur, $prive,$typeLocalisation);
     }
-    
+
 }
