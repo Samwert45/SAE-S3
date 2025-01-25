@@ -399,37 +399,61 @@ for ($i = 7; $i >= 1; $i--) {
 </form>
     </div>
 
-    <div class="meteo-actuelle">
-    <h2>Données météorologiques actuelles</h2>
+  
+</div>
+<div class="station-infos">
+    <h2>Informations sur la station</h2>
     <?php
-    if (isset($stationpardate[1][0])) {
-        $meteo = $stationpardate[1][0];
-        $infosMeteo = [
-            'Date' => $meteo->getDate(),
-            'Température' => $meteo->getTemperature() . "°C",
-            'Humidité' => $meteo->getHumidite() . "%",
-            'Pression' => $meteo->getPression() . " hPa",
-            'Vitesse du vent' => $meteo->getVitesseVent() . " m/s",
-            'Direction du vent' => $meteo->getDirectionVent() . "°",
-            'Type de nuage' => $meteo->getTypeNuage(),
-            'Nébulosité totale' => $meteo->getnebulositetotal() . "%",
-            'Visibilité horizontale' => $meteo->getvisibilitehorizontale() . " m",
-            'Hauteur de base des nuages' => $meteo->gethauteurbasenuage() . " m",
-            'Pression station' => $meteo->getpressionstation() . " hPa",
-            'Variation pression en 3h' => $meteo->getvariationpressionen3h() . " hPa",
-            'Type de la tendance barométrique' => $meteo->gettypetendancebarometrique(),
-            'Temps présent' => $meteo->getTempsPresent()
-        ];
-        
-        echo '<div class="meteo-grid">';
-        foreach ($infosMeteo as $label => $valeur) {
-            if ($valeur && $valeur != "0" && $valeur != "0°" && $valeur != "0%" && $valeur != "0 hPa" && $valeur != "0 m/s" && $valeur != "0 m") {
-                echo "<div class='meteo-item'><span class='meteo-label'>{$label}:</span> <span class='meteo-value'>{$valeur}</span></div>";
+    // Vérifier si la station est définie
+    if (isset($stations)) {
+        // Récupérer l'ID de la station depuis l'URL
+        $stationId = htmlspecialchars($_GET['station_id'] ?? '');
+
+        // Trouver la station correspondante
+        $station = null;
+        foreach ($stations as $s) {
+            if ($s->getId_station() === $stationId) {
+                $station = $s;
+                break;
             }
         }
-        echo '</div>';
+
+        if ($station) {
+            // Préparer les informations de la station
+            $infosStation = [
+                'Nom de la Station' => $station->getNom(),
+                'ID Station' => $station->getId_station(),
+                'Latitude' => $station->getLatitude() . "°",
+                'Longitude' => $station->getLongitude() . "°",
+                'Altitude' => $station->getAltitude() . " mètres",
+                'Code Géographique' => $station->getCode_geo(),
+                'Libellé Géographique' => $station->getLib_geo(),
+                'Code Postal' => $station->getCode_dept(),
+                'Nom Département' => $station->getNom_dept(),
+                'Numéro de la Région' => $station->getCode_reg(),
+                'Nom de la Région' => $station->getNom_reg(),
+                'Code EPCI' => $station->getCode_epci(),
+                'Nom EPCI' => $station->getNom_epci()
+            ];
+
+            // Afficher les informations sous forme de grille
+            echo '<div class="station-grid">';
+            foreach ($infosStation as $label => $valeur) {
+                if (!empty($valeur)) {
+                    echo "<div class='station-item'><span class='station-label'>{$label}:</span> <span class='station-value'>{$valeur}</span></div>";
+                }
+            }
+            echo '</div>';
+        } else {
+            echo "<p>Aucune station trouvée avec l'ID : $stationId</p>";
+        }
+    } else {
+        echo "<p>Les données des stations ne sont pas disponibles.</p>";
     }
+    
     ?>
+
+    
 </div>
 
 
