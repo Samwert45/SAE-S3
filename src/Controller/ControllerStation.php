@@ -87,6 +87,11 @@ class ControllerStation extends GenericController {
         }
 
     }
+
+    public static function choix(){
+        $stations = (new StationRepository())->selectAll();
+        self::afficheVue('station/choix.php', ['stations' => $stations], 'Formulaire meteotheque');
+    }
 /*
     public static function semaine(){
         if (isset($_GET["semaine"]) && isset($_GET["annee"])){

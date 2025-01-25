@@ -6,7 +6,7 @@
     <title>Formulaire Météothèque</title>
 
   <!-- style a deplacer jsp ou css -->
-    <style>
+  <style>
         .date-inputs {
             display: none;
         }
@@ -21,6 +21,7 @@
             margin: 5px 0;
         }
     </style>
+
     <script>
         function RegOuDept() {
             const regionSelect = document.getElementById('region');
@@ -132,16 +133,16 @@
     </script>
 </head>
 <body>
-    <h1>Formulaire Météothèque</h1>
-    <form action="../web/frontController.php?action=CreationMeteotheque&controller=meteotheque" method="post">
-        <div class="form-group">
-            <label for="titre">Titre :</label>
-            <input type="text" id="titre" name="titre" maxlength="64" required>
+    <h1 class="meteo-form-title">Formulaire Météothèque</h1>
+    <form class="meteo-form" action="../web/frontController.php?action=CreationMeteotheque&controller=meteotheque" method="post">
+        <div class="meteo-form-group">
+            <label for="titre" class="meteo-label">Titre :</label>
+            <input type="text" id="titre" name="titre" maxlength="64" class="meteo-input" required>
         </div>
 
-        <div class="form-group">
-            <label for="region">Région :</label>
-            <select id="region" name="localisation" onchange="RegOuDept()">
+        <div class="meteo-form-group">
+            <label for="region" class="meteo-label">Région :</label>
+            <select id="region" name="localisation" class="meteo-select" onchange="RegOuDept()">
                 <option value="">-- Sélectionnez une région --</option>
                 <?php
                     $regionsAffichees = [];
@@ -156,9 +157,9 @@
             </select>
         </div>
 
-        <div class="form-group">
-            <label for="departement">Département :</label>
-            <select id="departement" name="localisation" onchange="RegOuDept()">
+        <div class="meteo-form-group">
+            <label for="departement" class="meteo-label">Département :</label>
+            <select id="departement" name="localisation" class="meteo-select" onchange="RegOuDept()">
                 <option value="">-- Sélectionnez un département --</option>
                 <?php
                     $departementsAffichees = [];
@@ -174,10 +175,10 @@
         </div>
 
         <input type="hidden" id="type_localisation" name="type_localisation" value="">
-        
-        <div class="form-group">
-            <label for="interval-type">Type d'intervalle :</label>
-            <select id="interval-type" onchange="updateDateInputs()">
+
+        <div class="meteo-form-group">
+            <label for="interval-type" class="meteo-label">Type d'intervalle :</label>
+            <select id="interval-type" class="meteo-select" onchange="updateDateInputs()">
                 <option value="">Personnalisé</option>
                 <option value="semaine">Semaine</option>
                 <option value="mois">Mois</option>
@@ -187,21 +188,21 @@
         </div>
 
         <!-- Sélection de semaine -->
-        <div id="semaine-inputs" class="date-inputs form-group">
-            <label for="semaine">Sélectionner une semaine :</label>
-            <input type="week" id="semaine" onchange="calculerDates()">
+        <div id="semaine-inputs" class="date-inputs meteo-form-group">
+            <label for="semaine" class="meteo-label">Sélectionner une semaine :</label>
+            <input type="week" id="semaine" class="meteo-input" onchange="calculerDates()">
         </div>
 
         <!-- Sélection de mois -->
-        <div id="mois-inputs" class="date-inputs form-group">
-            <label for="mois">Sélectionner un mois :</label>
-            <input type="month" id="mois" onchange="calculerDates()">
+        <div id="mois-inputs" class="date-inputs meteo-form-group">
+            <label for="mois" class="meteo-label">Sélectionner un mois :</label>
+            <input type="month" id="mois" class="meteo-input" onchange="calculerDates()">
         </div>
 
         <!-- Sélection de saison -->
-        <div id="saison-inputs" class="date-inputs form-group">
-            <label for="saison">Sélectionner une saison :</label>
-            <select id="saison" onchange="calculerDates()">
+        <div id="saison-inputs" class="date-inputs meteo-form-group">
+            <label for="saison" class="meteo-label">Sélectionner une saison :</label>
+            <select id="saison" class="meteo-select" onchange="calculerDates()">
                 <?php
                 $anneeActuelle = date('Y');
                 for ($annee = $anneeActuelle - 5; $annee <= $anneeActuelle + 5; $annee++) {
@@ -217,9 +218,9 @@
         </div>
 
         <!-- Sélection d'année -->
-        <div id="annee-inputs" class="date-inputs form-group">
-            <label for="annee">Sélectionner une année :</label>
-            <select id="annee" onchange="calculerDates()">
+        <div id="annee-inputs" class="date-inputs meteo-form-group">
+            <label for="annee" class="meteo-label">Sélectionner une année :</label>
+            <select id="annee" class="meteo-select" onchange="calculerDates()">
                 <?php
                 for ($annee = $anneeActuelle - 5; $annee <= $anneeActuelle + 5; $annee++) {
                     echo "<option value='$annee'>$annee</option>";
@@ -229,20 +230,20 @@
         </div>
 
         <!-- Dates personnalisées -->
-        <div id="custom-inputs" class="date-inputs form-group">
-            <label for="date_debut">Date de début :</label>
-            <input type="date" id="date_debut" name="date_debut" pattern="\d{4}-\d{2}-\d{2}" required>
+        <div id="custom-inputs" class="date-inputs meteo-form-group">
+            <label for="date_debut" class="meteo-label">Date de début :</label>
+            <input type="date" id="date_debut" class="meteo-input" name="date_debut" pattern="\d{4}-\d{2}-\d{2}" required>
 
-            <label for="date_fin">Date de fin :</label>
-            <input type="date" id="date_fin" name="date_fin" pattern="\d{4}-\d{2}-\d{2}" required>
+            <label for="date_fin" class="meteo-label">Date de fin :</label>
+            <input type="date" id="date_fin" class="meteo-input" name="date_fin" pattern="\d{4}-\d{2}-\d{2}" required>
         </div>
 
-        <div class="form-group">
-            <label for="prive">Privé :</label>
-            <input type="checkbox" id="prive" name="prive" value="1">
+        <div class="meteo-form-group">
+            <label for="prive" class="meteo-label">Privé :</label>
+            <input type="checkbox" id="prive" class="meteo-checkbox" name="prive" value="1">
         </div>
 
-        <button type="submit">Créer la météothèque</button>
+        <button type="submit" class="meteo-button">Créer la météothèque</button>
     </form>
 </body>
 </html>

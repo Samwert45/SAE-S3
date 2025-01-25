@@ -1,4 +1,5 @@
 <body class='detailmetheoteque-body'>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <?php
     use App\SAE3\Lib\ConnexionUtilisateur;
     echo "<h1 class='titremeteo'>".htmlspecialchars("Profil de " . $utilisateur->getLogin())."</h1>";
@@ -9,6 +10,9 @@
         echo '<div class="profile-actions">
         <a class="adetailmediatheque" href="../web/frontController.php?action=delete&controller=utilisateur&login=' . $utilisateurUrl . '">
             Supprimer ' . $utilisateurHtml . '
+        </a>
+        <a class="adetailmediatheque" href="../web/frontController.php?action=FormulaireMeteotheque&controller=meteotheque">
+            Créer une méteotheque
         </a>
         <a class="adetailmediatheque" href="../web/frontController.php?action=update&controller=utilisateur&login=' . $utilisateurUrl . '">
             Mettre à jour ' . $utilisateurHtml . '
