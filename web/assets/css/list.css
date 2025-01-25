@@ -214,14 +214,14 @@ header ul li img:hover {
   transform: scale(1.05);
 }
 .station-card .btn:hover {
-  background-color: #ffcc00; /* Jaune légèrement plus foncé */
+  background-color: #da8f04; /* Jaune légèrement plus foncé */
   transform: scale(1.1);
 }
 .station-card .btn {
   display: inline-block;
   padding: 10px 15px;
-  background-color: #ffd700; /* Jaune doré */
-  color: #333; /* Couleur de texte sombre pour contraste */
+  background-color: #b47500; /* Jaune doré */
+  color: #fff; /* Couleur de texte sombre pour contraste */
   font-weight: bold;
   text-decoration: none;
   border-radius: 5px;
@@ -305,6 +305,32 @@ a {
   justify-content: space-evenly;
   align-items: center;
 }
+.updatemetheoteque-body{
+  background-image: url('http://localhost/S3/Projet-perso/web/assets/img/9.jpg');
+  background-size: cover;  /* L'image couvre toute la surface disponible */
+  background-position: top center;  /* L'image commence en haut et est centrée horizontalement */
+  background-attachment: fixed;  /* Optionnel : pour que l'image reste fixe lors du scroll */
+  height: 100vh;  /* Assure que l'élément occupe toute la hauteur de l'écran */
+  margin: 0;  /* Enlève les marges par défaut du body */
+}
+
+.creationmetheoteque-body{
+  background-image: url('http://localhost/S3/Projet-perso/web/assets/img/8.jpg');
+  background-size: cover;  /* L'image couvre toute la surface disponible */
+  background-position: top center;  /* L'image commence en haut et est centrée horizontalement */
+  background-attachment: fixed;  /* Optionnel : pour que l'image reste fixe lors du scroll */
+  height: 100vh;  /* Assure que l'élément occupe toute la hauteur de l'écran */
+  margin: 0;  /* Enlève les marges par défaut du body */
+}
+
+.update-body{
+  background-image: url('http://localhost/S3/Projet-perso/web/assets/img/6.jpg');
+  background-size: cover;  /* L'image couvre toute la surface disponible */
+  background-position: top center;  /* L'image commence en haut et est centrée horizontalement */
+  background-attachment: fixed;  /* Optionnel : pour que l'image reste fixe lors du scroll */
+  height: 100vh;  /* Assure que l'élément occupe toute la hauteur de l'écran */
+  margin: 0;  /* Enlève les marges par défaut du body */
+}
 
 .mediatheque-body{
   background-image: url('http://localhost/S3/Projet-perso/web/assets/img/1.jpg');
@@ -349,6 +375,7 @@ margin: 0;  /* Enlève les marges par défaut du body */
   background-attachment: fixed;  /* Optionnel : pour que l'image reste fixe lors du scroll */
   height: 100vh;  /* Assure que l'élément occupe toute la hauteur de l'écran */
   margin: 0;  /* Enlève les marges par défaut du body */
+  overflow: hidden;
 }
 
 .recherche-body{
@@ -1077,6 +1104,7 @@ margin: 0;  /* Enlève les marges par défaut du body */
   display: inline-block;
   margin-top: 10px;
   padding: 10px 15px;
+  margin-left: 5px;
   font-size: 1em;
   text-decoration: none;
   color: #fff;
@@ -1181,6 +1209,13 @@ margin: 0;  /* Enlève les marges par défaut du body */
 
 @media (max-width: 768px) {
 
+  .titremeteo{
+    width: 92%;
+    margin: 0%;
+    padding: 0%;
+    font-size: 30px;
+  }
+
   .profile-actions{
     font-size: 20px;
   }
@@ -1191,3 +1226,319 @@ margin: 0;  /* Enlève les marges par défaut du body */
 
 /* Mise à jour profil */ 
 
+/* Style spécifique pour la page de modification */
+.leforumee {
+  border-radius: 8px;
+  background-color: rgba(0, 0, 0, 0.5); /* Fond semi-transparent */
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  margin: 20px auto;
+  padding: 15px;
+  max-width: 600px;
+}
+
+.leforumee fieldset {
+  border: none;
+  padding: 0;
+}
+
+.leforumee legend {
+  font-size: 1.5em;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.leforumee p {
+  margin-bottom: 15px;
+}
+
+.leforumee input[type="text"],
+.leforumee input[type="password"] {
+  width: 90%;
+  padding: 10px;
+  font-size: 1em;
+  margin-top: 5px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  background-color: rgba(255, 255, 255, 0.8); /* Légèrement opaque pour la lisibilité */
+}
+
+.leforumee .InputAddOn {
+  margin-bottom: 15px;
+}
+
+.leforumee .InputAddOn-itemee {
+  font-weight: bold;
+  font-size: 1em;
+  display: block;
+}
+
+.leforumee .InputAddOn-fieldee {
+  width: 100%;
+  padding: 8px;
+  font-size: 1em;
+  margin-top: 5px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  background-color: rgba(255, 255, 255, 0.8); /* Légèrement opaque pour la lisibilité */
+}
+
+.leforumee .submitee {
+  background-color: #da8f04;
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 5px;
+  font-size: 1.1em;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.leforumee .submitee:hover {
+  background-color: #b37400;
+}
+
+/* Pour les champs d'administrateur */
+.leforumee .InputAddOnee {
+  margin-top: 10px;
+}
+
+.leforumee .InputAddOnee input {
+  margin-left: 10px;
+}
+
+.leforumee input[type="checkbox"] {
+  margin-left: 5px;
+}
+
+/* Styles spécifiques au formulaire uniquement */
+#login_id {
+  background-color: #e9ecef;
+  cursor: not-allowed;
+}
+
+#mdp_id,
+#mdp2_id {
+  background-color: rgba(255, 255, 255, 0.8); /* Légèrement opaque pour la lisibilité */
+}
+
+
+
+
+/* En cas d'utilisation sur mobile */
+@media screen and (max-width: 768px) {
+  .leforumee {
+      width: 70%;
+      padding: 0%;
+      margin: 0%;
+      align-items: center;
+      width: 100%;
+      align-items: center;
+  }
+
+  .leforumee .submitee {
+      width: 100%;
+  }
+}
+
+
+
+/*Formulaire de la meteotheque*/
+
+.formulairemétéothéque{
+  text-align: center;
+}
+
+.creationforum {
+  width: 80%;
+  max-width: 600px;
+  margin: 20px auto;
+  padding: 20px;
+  background-color: rgba(0, 0, 0, 0.5); /* Fond semi-transparent */
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  border-radius: 10px;
+}
+
+/* Labels des champs de formulaire */
+.titrecreation {
+  font-weight: bold;
+  font-size: 1.1em;
+  margin-bottom: 5px;
+  display: block;
+}
+
+/* Champs de texte */
+.remplire, .datechoix, .localisation {
+  width: 80%;
+  padding: 10px;
+  margin: 5px 0 20px 0;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 1em;
+}
+
+.remplire:focus, .datechoix:focus, .localisation:focus {
+  border-color: #6c7ae0;
+  outline: none;
+}
+
+/* Sélecteurs Région et Département */
+.localisation {
+  background-color: #f9f9f9;
+}
+
+.optioncreation {
+  padding: 10px;
+}
+
+/* Sélecteur de région et département */
+#region, #departement {
+  margin-bottom: 20px;
+}
+
+/* Champ caché */
+#type_localisation {
+  display: none;
+}
+
+/* Checkbox */
+.lachex {
+  margin-right: 10px;
+}
+
+/* Bouton d'envoi */
+.ledeuxiemeboutton {
+  padding: 12px 20px;
+  background-color: #da8f04;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 1.1em;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.ledeuxiemeboutton:hover {
+  background-color: #b37400;
+}
+
+/* Style responsive (pour petites résolutions) */
+@media screen and (max-width: 600px) {
+  .creationforum {
+      width: 95%;
+      padding: 10px;
+  }
+
+  .titrecreation {
+      font-size: 1em;
+  }
+
+  .remplire, .datechoix, .localisation, .ledeuxiemeboutton {
+      font-size: 1em;
+  }
+}
+
+
+
+
+/*Modification du formulaire */
+
+.meteo-form-title {
+  text-align: center;
+  font-size: 2.5em;
+  margin-top: 20px;
+  color: #fff;
+}
+
+/* Form container styling */
+.meteo-form {
+  background-color: rgba(0, 0, 0, 0.5); /* Fond semi-transparent */
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  border-radius: 10px;
+  width: 80%;
+  max-width: 600px;
+  margin: 30px auto;
+  padding: 25px;
+
+}
+
+/* Label styling */
+.meteo-label {
+  display: block;
+  font-size: 1.1em;
+  font-weight: 600;
+  margin: 12px 0 5px;
+  color: #fff;
+}
+
+/* Input and select field styling */
+.meteo-input, .meteo-select, .meteo-date {
+  width: 80%;
+  padding: 12px;
+  margin: 8px 0 20px 0;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 1em;
+  background-color: #fafafa;
+  color: #000;
+  transition: border-color 0.3s ease;
+}
+
+/* Input and select focus state */
+.meteo-input:focus, .meteo-select:focus, .meteo-date:focus {
+  border-color: #6c7ae0;
+  outline: none;
+}
+
+/* Checkbox styling */
+input[type="checkbox"] {
+  margin-right: 10px;
+  vertical-align: middle;
+}
+
+/* Submit button styling */
+.meteo-button {
+  background-color: #da8f04;
+  color: white;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 5px;
+  font-size: 1.2em;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  width: 100%;
+}
+
+.meteo-button:hover {
+  background-color: #b37400;
+}
+
+.selection{
+  color: #000;
+}
+
+/* Small screen responsiveness */
+@media (max-width: 768px) {
+  .meteo-form {
+      width: 95%;
+      padding: 20px;
+  }
+
+  .meteo-form-title {
+      font-size: 2em;
+  }
+
+  .meteo-input, .meteo-select, .meteo-date, .meteo-button {
+      font-size: 1em;
+  }
+}
+
+
+.region {
+  transition: fill 0.3s ease, stroke 0.3s ease;
+}
+
+.region:hover {
+  fill: #ffcc00; /* Couleur de survol /
+  stroke: #333333; / Optionnel : couleur du contour lors du survol /
+  stroke-width: 2; / Augmente l'épaisseur du contour lors du survol */
+}

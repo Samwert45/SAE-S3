@@ -1,4 +1,5 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<body class='update-body'>
 <form class='leforumee' method="post" action="../web/frontController.php?action=updated&controller=utilisateur">
         <fieldset>
             <legend>Modification :</legend>
@@ -38,3 +39,4 @@
             </p>
         </fieldset>
     </form>
+            </body>
