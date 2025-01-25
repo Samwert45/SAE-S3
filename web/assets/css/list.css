@@ -370,6 +370,15 @@ margin: 0;  /* Enlève les marges par défaut du body */
   height: 100%;
   width: 100%;
 }
+.region {
+  transition: fill 0.3s ease, stroke 0.3s ease;
+}
+
+.region:hover {
+  fill: #ffcc00; /* Couleur de survol */
+  stroke: #333333; /* Optionnel : couleur du contour lors du survol */
+  stroke-width: 2; /* Augmente l'épaisseur du contour lors du survol */
+}
 
 
 #btn{
