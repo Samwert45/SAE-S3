@@ -399,6 +399,39 @@ for ($i = 7; $i >= 1; $i--) {
 </form>
     </div>
 
+    <div class="meteo-actuelle">
+    <h2>Données météorologiques actuelles</h2>
+    <?php
+    if (isset($stationpardate[1][0])) {
+        $meteo = $stationpardate[1][0];
+        $infosMeteo = [
+            'Date' => $meteo->getDate(),
+            'Température' => $meteo->getTemperature() . "°C",
+            'Humidité' => $meteo->getHumidite() . "%",
+            'Pression' => $meteo->getPression() . " hPa",
+            'Vitesse du vent' => $meteo->getVitesseVent() . " m/s",
+            'Direction du vent' => $meteo->getDirectionVent() . "°",
+            'Type de nuage' => $meteo->getTypeNuage(),
+            'Nébulosité totale' => $meteo->getnebulositetotal() . "%",
+            'Visibilité horizontale' => $meteo->getvisibilitehorizontale() . " m",
+            'Hauteur de base des nuages' => $meteo->gethauteurbasenuage() . " m",
+            'Pression station' => $meteo->getpressionstation() . " hPa",
+            'Variation pression en 3h' => $meteo->getvariationpressionen3h() . " hPa",
+            'Type de la tendance barométrique' => $meteo->gettypetendancebarometrique(),
+            'Temps présent' => $meteo->getTempsPresent()
+        ];
+        
+        echo '<div class="meteo-grid">';
+        foreach ($infosMeteo as $label => $valeur) {
+            if ($valeur && $valeur != "0" && $valeur != "0°" && $valeur != "0%" && $valeur != "0 hPa" && $valeur != "0 m/s" && $valeur != "0 m") {
+                echo "<div class='meteo-item'><span class='meteo-label'>{$label}:</span> <span class='meteo-value'>{$valeur}</span></div>";
+            }
+        }
+        echo '</div>';
+    }
+    ?>
+</div>
+
 
 <div id="cartedash">
     <svg version="1.1" xmlns="http://www.w3.org/2000/svg" x="0" y="0" viewBox="0 -14 844 1198" xml:space="preserve">
