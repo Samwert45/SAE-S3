@@ -49,6 +49,9 @@ abstract class AbstractRepository{
         $pdoStatement->execute(['valeurClePrimaire' => $valeurClePrimaire]);
 
         $objetFormatTableau = $pdoStatement->fetch(PDO::FETCH_ASSOC);
+        if ($objetFormatTableau === false) {
+            return null;
+        }
 
         return $this->construire($objetFormatTableau);
     }
