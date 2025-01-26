@@ -1,6 +1,47 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</div>
+<div class="station-info-container">
+    <h2 class="station-info-title">Informations sur la station</h2>
+    <?php
+    // Vérifier si la station est définie
+    if (isset($stations)) {
+        // Récupérer l'ID de la station depuis l'URL
+        $stationId = htmlspecialchars($_GET['station_id'] ?? '');
+
+        // Trouver la station correspondante
+        $station = null;
+        foreach ($stations as $s) {
+            if ($s->getId_station() === $stationId) {
+                $station = $s;
+                break;
+            }
+        }
+
+        if ($station) {
+            // Construire les données de la station
+            echo "<ul class='station-info-list'>";
+            echo "<li><span class='info-label'>Nom de la station:</span> <span class='info-value'>" . htmlspecialchars($station->getNom()) . "</span></li>";
+            echo "<li><span class='info-label'>Code Station:</span> <span class='info-value'>" . htmlspecialchars($station->getId_station()) . "</span></li>";
+            echo "<li><span class='info-label'>Altitude:</span> <span class='info-value'>" . htmlspecialchars($station->getAltitude()) . " mètres</span></li>";
+            echo "<li><span class='info-label'>Latitude:</span> <span class='info-value'>" . htmlspecialchars($station->getLatitude()) . "°</span></li>";
+            echo "<li><span class='info-label'>Longitude:</span> <span class='info-value'>" . htmlspecialchars($station->getLongitude()) . "°</span></li>";
+            echo "<li><span class='info-label'>Région:</span> <span class='info-value'>" . htmlspecialchars($station->getNom_reg()) . "</span></li>";
+            echo "<li><span class='info-label'>Département:</span> <span class='info-value'>" . htmlspecialchars($station->getNom_dept()) . " (Code postal: " . htmlspecialchars($station->getCode_dept()) . ")</span></li>";
+            echo "<li><span class='info-label'>EPCI:</span> <span class='info-value'>" . htmlspecialchars($station->getNom_epci()) . " (Code EPCI: " . htmlspecialchars($station->getCode_epci()) . ")</span></li>";
+            echo "<li><span class='info-label'>Code géographique:</span> <span class='info-value'>" . htmlspecialchars($station->getCode_geo()) . "</span></li>";
+            echo "</ul>";
+        } else {
+            echo "<div class='station-error'>⚠️ Aucune station trouvée avec l'ID : $stationId</div>";
+        }
+    } else {
+        echo "<div class='station-error'>⚠️ Les données des stations ne sont pas disponibles.</div>";
+    }
+    ?>
+</div>
+
 
 <div id="toutdashboard">
+    
 <div class="da">
 <div class="graphes">
     <canvas id="humidityChart2"></canvas>
@@ -402,61 +443,6 @@ for ($i = 7; $i >= 1; $i--) {
 
   
 </div>
-<div class="station-infos">
-    <h2>Informations sur la station</h2>
-    <?php
-    // Vérifier si la station est définie
-    if (isset($stations)) {
-        // Récupérer l'ID de la station depuis l'URL
-        $stationId = htmlspecialchars($_GET['station_id'] ?? '');
-
-        // Trouver la station correspondante
-        $station = null;
-        foreach ($stations as $s) {
-            if ($s->getId_station() === $stationId) {
-                $station = $s;
-                break;
-            }
-        }
-
-        if ($station) {
-            // Préparer les informations de la station
-            $infosStation = [
-                'Nom de la Station' => $station->getNom(),
-                'ID Station' => $station->getId_station(),
-                'Latitude' => $station->getLatitude() . "°",
-                'Longitude' => $station->getLongitude() . "°",
-                'Altitude' => $station->getAltitude() . " mètres",
-                'Code Géographique' => $station->getCode_geo(),
-                'Libellé Géographique' => $station->getLib_geo(),
-                'Code Postal' => $station->getCode_dept(),
-                'Nom Département' => $station->getNom_dept(),
-                'Numéro de la Région' => $station->getCode_reg(),
-                'Nom de la Région' => $station->getNom_reg(),
-                'Code EPCI' => $station->getCode_epci(),
-                'Nom EPCI' => $station->getNom_epci()
-            ];
-
-            // Afficher les informations sous forme de grille
-            echo '<div class="station-grid">';
-            foreach ($infosStation as $label => $valeur) {
-                if (!empty($valeur)) {
-                    echo "<div class='station-item'><span class='station-label'>{$label}:</span> <span class='station-value'>{$valeur}</span></div>";
-                }
-            }
-            echo '</div>';
-        } else {
-            echo "<p>Aucune station trouvée avec l'ID : $stationId</p>";
-        }
-    } else {
-        echo "<p>Les données des stations ne sont pas disponibles.</p>";
-    }
-    
-    ?>
-
-    
-</div>
-
 
 <div id="cartedash">
     <svg version="1.1" xmlns="http://www.w3.org/2000/svg" x="0" y="0" viewBox="0 -14 844 1198" xml:space="preserve">
