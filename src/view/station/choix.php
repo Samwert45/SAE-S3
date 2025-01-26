@@ -3,95 +3,90 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Choix Dynamiques</title>
+    <title>Formulaire Météothèque</title>
     <style>
-        /* Style de base */
-        label {
-            margin-top: 10px;
-            display: block;
-        }
-
-        select {
-            padding: 5px;
-            margin-top: 5px;
-        }
-
-        .sub-category {
-            display: none; /* Masquer les sous-catégories initialement */
-        }
-
-        .active {
-            display: block; /* Afficher les sous-catégories lorsque sélectionnées */
+        .date-inputs {
+            display: none;
         }
     </style>
-</head>
-<body>
-
-    <h1>Choisir plusieurs options avec interactivité</h1>
-    
-    <form id="form">
-        <!-- Choix de catégorie -->
-        <label for="category">Choisissez une catégorie :</label>
-        <select id="category" name="category" onchange="updateSubCategories()">
-            <option value="">-- Choisissez une catégorie --</option>
-            <?php
-                    foreach ($stations as $station) {
-                        echo "<option value='$station'>$station</option>";
-                    }
-                ?>
-        </select>
-
-        <!-- Choix des sous-catégories -->
-        <div id="fruits" class="sub-category">
-            <label for="fruits-select">Choisissez un fruit :</label>
-            <select id="fruits-select" name="fruits">
-                <option value="">-- Sélectionnez un fruit --</option>
-                <option value="pomme">Pomme</option>
-                <option value="banane">Banane</option>
-                <option value="orange">Orange</option>
-            </select>
-        </div>
-
-        <div id="legumes" class="sub-category">
-            <label for="legumes-select">Choisissez un légume :</label>
-            <select id="legumes-select" name="legumes">
-                <option value="">-- Sélectionnez un légume --</option>
-                <option value="carotte">Carotte</option>
-                <option value="tomate">Tomate</option>
-                <option value="courgette">Courgette</option>
-            </select>
-        </div>
-
-        <div id="animaux" class="sub-category">
-            <label for="animaux-select">Choisissez un animal :</label>
-            <select id="animaux-select" name="animaux">
-                <option value="">-- Sélectionnez un animal --</option>
-                <option value="chien">Chien</option>
-                <option value="chat">Chat</option>
-                <option value="oiseau">Oiseau</option>
-            </select>
-        </div>
-
-        <button type="submit">Soumettre</button>
-    </form>
-
     <script>
-        function updateSubCategories() {
-            // Récupérer la catégorie sélectionnée
-            const selectedCategory = document.getElementById('category').value;
+        function updateDateInputs() {
+            // Masquer tous les champs de date
+            document.querySelectorAll('.date-inputs').forEach(el => el.style.display = 'none');
 
-            // Masquer toutes les sous-catégories
-            const subCategories = document.querySelectorAll('.sub-category');
-            subCategories.forEach(subCategory => {
-                subCategory.classList.remove('active');
-            });
+            // Récupérer la sélection
+            const intervalType = document.getElementById('interval-type').value;
 
-            // Afficher la sous-catégorie en fonction de la catégorie sélectionnée
-            if (selectedCategory) {
-                document.getElementById(selectedCategory).classList.add('active');
+            // Afficher la section correspondante
+            if (intervalType) {
+                document.getElementById(`${intervalType}-inputs`).style.display = 'block';
             }
         }
     </script>
+</head>
+<body>
+    <h1 class="meteo-form-title">Formulaire Météothèque</h1>
+    <form class="meteo-form" action="../web/frontController.php" method="get">
 
+        <!-- Champ caché pour stocker le type -->
+        <input type="hidden" id="controller" name="controller" value="station">
+        <input type="hidden" id="action" name="action" value="choixx">
+
+        <!-- Sélection du type d'intervalle -->
+        <div class="meteo-form-group">
+            <label for="interval-type" class="meteo-label">Type d'intervalle :</label>
+            <select id="interval-type" class="meteo-select" name="type" onchange="updateDateInputs()">
+                <option value="">Personnalisé</option>
+                <option value="semaine">Semaine</option>
+                <option value="mois">Mois</option>
+                <option value="saison">Saison</option>
+                <option value="annee">Année</option>
+            </select>
+        </div>
+
+        <!-- Sélection de semaine -->
+        <div id="semaine-inputs" class="date-inputs meteo-form-group">
+            <label for="semaine" class="meteo-label">Sélectionner une semaine :</label>
+            <input type="week" id="semaine" name="semaine" class="meteo-input">
+        </div>
+
+        <!-- Sélection de mois -->
+        <div id="mois-inputs" class="date-inputs meteo-form-group">
+            <label for="mois" class="meteo-label">Sélectionner un mois :</label>
+            <input type="month" id="mois" name="mois" class="meteo-input">
+        </div>
+
+        <!-- Sélection de saison -->
+        <div id="saison-inputs" class="date-inputs meteo-form-group">
+            <label for="saison" class="meteo-label">Sélectionner une saison :</label>
+            <select id="saison" name="saison" class="meteo-select">
+                <?php
+                $anneeActuelle = date('Y');
+                for ($annee = $anneeActuelle - 5; $annee <= $anneeActuelle + 5; $annee++) {
+                    echo "<optgroup label='$annee'>";
+                    echo "<option value='$annee-printemps'>Printemps $annee</option>";
+                    echo "<option value='$annee-ete'>Été $annee</option>";
+                    echo "<option value='$annee-automne'>Automne $annee</option>";
+                    echo "<option value='$annee-hiver'>Hiver $annee</option>";
+                    echo "</optgroup>";
+                }
+                ?>
+            </select>
+        </div>
+
+        <!-- Sélection d'année -->
+        <div id="annee-inputs" class="date-inputs meteo-form-group">
+            <label for="annee" class="meteo-label">Sélectionner une année :</label>
+            <select id="annee" name="annee" class="meteo-select">
+                <?php
+                for ($annee = $anneeActuelle - 5; $annee <= $anneeActuelle + 5; $annee++) {
+                    echo "<option value='$annee'>$annee</option>";
+                }
+                ?>
+            </select>
+        </div>
+
+        <button type="submit" class="meteo-button">Créer la météothèque</button>
+    </form>
 </body>
 </html>

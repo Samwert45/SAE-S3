@@ -92,6 +92,55 @@ class ControllerStation extends GenericController {
         $stations = (new StationRepository())->selectAll();
         self::afficheVue('station/choix.php', ['stations' => $stations], 'Formulaire meteotheque');
     }
+
+    public static function choixx(){
+        $stations = (new StationRepository())->selectAll();
+        self::afficheVue('station/choixx.php', ['stations' => $stations], 'Formulaire meteotheque');
+    }
+
+    public static function test(){
+        $queryString = $_GET['de'];
+        parse_str($queryString, $queryArray);
+        $temporalite = $queryArray['type'];
+        $typee = $_GET['type'];
+        switch ($typee) {
+            case 'station':
+                $valeur_lieu = "%27" . $_GET['valeur1'] . "%27";
+                break;
+            case 'departement':
+                $valeur_lieu = "%27" . $_GET['valeur2'] . "%27";
+                break;
+            case 'region':
+                $valeur_lieu = "%27" . $_GET['valeur3'] . "%27";
+                break;
+            default:
+                $valeur_lieu = 'null';
+        }
+
+        /*    */
+        $queryString = trim($_GET['valeur-date'], ',');
+
+        $values = explode(',', $queryString);
+
+        switch ($temporalite) {
+            case 'semaine':
+                $valeur_date = $values[1];
+                break;
+            case 'mois':
+                $valeur_date = $values[0];
+                break;
+            case 'saison':
+                $valeur_date = $values[2];
+                break;
+            default:
+            $valeur_date = 'null';
+        }
+
+        $annee = $_GET['annee-type'];
+        $valeurs= (new MeteoRepository())->fetchMeteoDataSemaine($annee,$temporalite,$typee,$valeur_lieu,$valeur_date);
+        $stations = (new StationRepository())->selectAll();
+        self::afficheVue('station/test.php', ['stations' => $stations], 'Formulaire meteotheque');
+    }
 /*
     public static function semaine(){
         if (isset($_GET["semaine"]) && isset($_GET["annee"])){
