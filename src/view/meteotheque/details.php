@@ -26,8 +26,8 @@ var_dump($DataMeteotheque);
                     $timestamp = strtotime($meteotheque->getDateDebut());
                     $timestamp = strtotime("+$index days", $timestamp);
                     $labels[] = date("l", $timestamp);
-                    $tempValues[] = $donnee->getTemperature() ?? 0;
-                    $humValues[] = $donnee->getHumidite() ?? 0;
+                    $tempValues[] = $donnee['temperature'] ?? 0; 
+                    $humValues[] = $donnee['humidite'] ?? 0;     
                 }
             }
             ?>
