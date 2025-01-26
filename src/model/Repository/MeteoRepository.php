@@ -82,13 +82,13 @@ class MeteoRepository {
         return null;
     }
 
-    public function fetchMeteoDataMeteotheque(string $region,string $date,string $type_localisation){
+    public function fetchMeteoDataMeteotheque(string $localisation,string $dateDebut,string $dateFin,string $type_localisation){
         if ($type_localisation == "region"){
             $nomCond="nom_reg";
         } else {
             $nomCond="nom_dept";
         }
-        $url = "https://public.opendatasoft.com/api/explore/v2.1/catalog/datasets/donnees-synop-essentielles-omm/records?select=numer_sta%2C%20%20%20%20%20date%2C%20%20%20%20%20AVG(tend)%20AS%20variation_pression_3h%2C%20%20%20%20%20cod_tend%20AS%20type_tendance_barometrique%2C%20%20%20%20%20AVG(dd)%20AS%20direction_vent%2C%20%20%20%20%20AVG(ff)%20AS%20vitesse_vent%2C%20%20%20%20%20AVG(tc)%20AS%20temperature%2C%20%20%20%20%20AVG(u)%20AS%20humidite%2C%20%20%20%20%20AVG(vv)%20AS%20visibilite_horizontale%2C%20%20%20%20%20AVG(n)%20AS%20nebulosite_totale%2C%20%20%20%20%20cl%20AS%20type_nuage_etage_inferieur%2C%20%20%20%20%20cm%20AS%20type_nuage_etage_moyen%2C%20%20%20%20%20ch%20AS%20type_nuage_etage_superieur%2C%20%20%20%20%20AVG(hbas)%20AS%20hauteur_base_nuages_inferieur%2C%20%20%20%20%20AVG(pres)%20AS%20pression_station%2C%20%20%20%20%20niv_bar%20AS%20niveau_barometrique&where=$nomCond%20%3D%20%27$region%27%20AND%20date_format(date%2C%20%27yyyy-MM-dd%27)%20%3D%27$date%27&limit=1&refine=nom_reg%3A'$region'";
+        $url = "https://public.opendatasoft.com/api/explore/v2.1/catalog/datasets/donnees-synop-essentielles-omm/records?select=numer_sta%2C%20date%2C%20AVG(tend)%20AS%20variation_pression_3h%2C%20cod_tend%20AS%20type_tendance_barometrique%2C%20AVG(dd)%20AS%20direction_vent%2C%20AVG(ff)%20AS%20vitesse_vent%2C%20AVG(tc)%20AS%20temperature%2C%20AVG(u)%20AS%20humidite%2C%20AVG(vv)%20AS%20visibilite_horizontale%2C%20AVG(n)%20AS%20nebulosite_totale%2C%20cl%20AS%20type_nuage_etage_inferieur%2C%20cm%20AS%20type_nuage_etage_moyen%2C%20ch%20AS%20type_nuage_etage_superieur%2C%20AVG(hbas)%20AS%20hauteur_base_nuages_inferieur%2C%20AVG(pres)%20AS%20pression_station%2C%20niv_bar%20AS%20niveau_barometrique&where=date%20%3E%3D%20%22$dateDebut%22%20%20%20%20AND%20date%20%3C%3D%20%22$dateFin%22%20AND%20$nomCond%20%3D%20'$localisation'&group_by=date&o";
 
         $options = [
             "http" => [
@@ -112,8 +112,12 @@ class MeteoRepository {
             return null;
         }
 
-        if (isset($data['results'][0])) {
-            return new Meteo($data['results'][0]);
+        if (isset($data['results']) && is_array($data['results'])) {
+            $result = [];
+            foreach ($data['results'] as $DonneDate) {
+                $result[] = $DonneDate;
+            }
+            return $result;
         }
 
         return null;
