@@ -306,7 +306,7 @@ a {
   align-items: center;
 }
 .updatemetheoteque-body{
-  background-image: url('http://localhost/S3/Projet-perso/web/assets/img/9.jpg');
+  background-image: url('../../assets/img/.jpg');
   background-size: cover;  /* L'image couvre toute la surface disponible */
   background-position: top center;  /* L'image commence en haut et est centrée horizontalement */
   background-attachment: fixed;  /* Optionnel : pour que l'image reste fixe lors du scroll */
@@ -315,7 +315,7 @@ a {
 }
 
 .creationmetheoteque-body{
-  background-image: url('http://localhost/S3/Projet-perso/web/assets/img/8.jpg');
+  background-image: url('../assets/img/8.jpg');
   background-size: cover;  /* L'image couvre toute la surface disponible */
   background-position: top center;  /* L'image commence en haut et est centrée horizontalement */
   background-attachment: fixed;  /* Optionnel : pour que l'image reste fixe lors du scroll */
@@ -324,7 +324,7 @@ a {
 }
 
 .update-body{
-  background-image: url('http://localhost/S3/Projet-perso/web/assets/img/6.jpg');
+  background-image: url('../../assets/img/6.jpg');
   background-size: cover;  /* L'image couvre toute la surface disponible */
   background-position: top center;  /* L'image commence en haut et est centrée horizontalement */
   background-attachment: fixed;  /* Optionnel : pour que l'image reste fixe lors du scroll */
@@ -333,7 +333,7 @@ a {
 }
 
 .mediatheque-body{
-  background-image: url('http://localhost/S3/Projet-perso/web/assets/img/1.jpg');
+  background-image: url('../assets/img/1.jpg');
   background-size: cover;  /* L'image couvre toute la surface disponible */
   background-position: top center;  /* L'image commence en haut et est centrée horizontalement */
   background-attachment: fixed;  /* Optionnel : pour que l'image reste fixe lors du scroll */
@@ -342,7 +342,7 @@ a {
 }
 
 .detailmetheoteque-body{
-background-image: url('http://localhost/S3/Projet-perso/web/assets/img/5.png');
+background-image: url('../../assets/img/5.png');
 background-size: cover;  /* L'image couvre toute la surface disponible */
 background-position: top center;  /* L'image commence en haut et est centrée horizontalement */
 background-attachment: fixed;  /* Optionnel : pour que l'image reste fixe lors du scroll */
@@ -351,7 +351,7 @@ margin: 0;  /* Enlève les marges par défaut du body */
 }
 
 .body-connexion{
-  background-image: url('http://localhost/S3/Projet-perso/web/assets/img/1.jpg');
+  background-image: url('../../assets/img/1.jpg');
   background-size: cover;  /* L'image couvre toute la surface disponible */
   background-position: top center;  /* L'image commence en haut et est centrée horizontalement */
   background-attachment: fixed;  /* Optionnel : pour que l'image reste fixe lors du scroll */
@@ -360,7 +360,7 @@ margin: 0;  /* Enlève les marges par défaut du body */
 }
 
 .body-create{
-  background-image: url('http://localhost/S3/Projet-perso/web/assets/img/2.jpg');
+  background-image: url('../../assets/img//2.jpg');
   background-size: cover;  /* L'image couvre toute la surface disponible */
   background-position: top center;  /* L'image commence en haut et est centrée horizontalement */
   background-attachment: fixed;  /* Optionnel : pour que l'image reste fixe lors du scroll */
@@ -369,7 +369,7 @@ margin: 0;  /* Enlève les marges par défaut du body */
 }
 
 .page-list{
-  background-image: url('http://localhost/S3/Projet-perso/web/assets/img/3.jpg');
+  background-image: url('../../assets/img/3.jpg');
   background-size: cover;  /* L'image couvre toute la surface disponible */
   background-position: top center;  /* L'image commence en haut et est centrée horizontalement */
   background-attachment: fixed;  /* Optionnel : pour que l'image reste fixe lors du scroll */
@@ -379,7 +379,7 @@ margin: 0;  /* Enlève les marges par défaut du body */
 }
 
 .recherche-body{
-  background-image: url('http://localhost/S3/Projet-perso/web/assets/img/4.jpg');
+  background-image: url('../../assets/img/4.jpg');
   background-size: cover;  /* L'image couvre toute la surface disponible */
   background-position: top center;  /* L'image commence en haut et est centrée horizontalement */
   background-attachment: fixed;  /* Optionnel : pour que l'image reste fixe lors du scroll */
