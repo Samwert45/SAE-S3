@@ -308,7 +308,7 @@ a {
 .updatemetheoteque-body{
   background-image: url('../../assets/img/.jpg');
   background-size: cover;  /* L'image couvre toute la surface disponible */
-  background-position: top center;  /* L'image commence en haut et est centrée horizontalement */
+  background-position:  center;  /* L'image commence en haut et est centrée horizontalement */
   background-attachment: fixed;  /* Optionnel : pour que l'image reste fixe lors du scroll */
   height: 100vh;  /* Assure que l'élément occupe toute la hauteur de l'écran */
   margin: 0;  /* Enlève les marges par défaut du body */
@@ -317,7 +317,7 @@ a {
 .creationmetheoteque-body{
   background-image: url('../assets/img/8.jpg');
   background-size: cover;  /* L'image couvre toute la surface disponible */
-  background-position: top center;  /* L'image commence en haut et est centrée horizontalement */
+  background-position:  center;  /* L'image commence en haut et est centrée horizontalement */
   background-attachment: fixed;  /* Optionnel : pour que l'image reste fixe lors du scroll */
   height: 100vh;  /* Assure que l'élément occupe toute la hauteur de l'écran */
   margin: 0;  /* Enlève les marges par défaut du body */
@@ -326,7 +326,7 @@ a {
 .update-body{
   background-image: url('../../assets/img/6.jpg');
   background-size: cover;  /* L'image couvre toute la surface disponible */
-  background-position: top center;  /* L'image commence en haut et est centrée horizontalement */
+  background-position:  center;  /* L'image commence en haut et est centrée horizontalement */
   background-attachment: fixed;  /* Optionnel : pour que l'image reste fixe lors du scroll */
   height: 100vh;  /* Assure que l'élément occupe toute la hauteur de l'écran */
   margin: 0;  /* Enlève les marges par défaut du body */
@@ -344,7 +344,7 @@ a {
 .detailmetheoteque-body{
 background-image: url('../../assets/img/5.png');
 background-size: cover;  /* L'image couvre toute la surface disponible */
-background-position: top center;  /* L'image commence en haut et est centrée horizontalement */
+background-position:  center;  /* L'image commence en haut et est centrée horizontalement */
 background-attachment: fixed;  /* Optionnel : pour que l'image reste fixe lors du scroll */
 height: 100vh;  /* Assure que l'élément occupe toute la hauteur de l'écran */
 margin: 0;  /* Enlève les marges par défaut du body */
@@ -353,7 +353,7 @@ margin: 0;  /* Enlève les marges par défaut du body */
 .body-connexion{
   background-image: url('../../assets/img/1.jpg');
   background-size: cover;  /* L'image couvre toute la surface disponible */
-  background-position: top center;  /* L'image commence en haut et est centrée horizontalement */
+  background-position:  center;  /* L'image commence en haut et est centrée horizontalement */
   background-attachment: fixed;  /* Optionnel : pour que l'image reste fixe lors du scroll */
   height: 100vh;  /* Assure que l'élément occupe toute la hauteur de l'écran */
   margin: 0;  /* Enlève les marges par défaut du body */
@@ -362,7 +362,7 @@ margin: 0;  /* Enlève les marges par défaut du body */
 .body-create{
   background-image: url('../../assets/img//2.jpg');
   background-size: cover;  /* L'image couvre toute la surface disponible */
-  background-position: top center;  /* L'image commence en haut et est centrée horizontalement */
+  background-position:  center;  /* L'image commence en haut et est centrée horizontalement */
   background-attachment: fixed;  /* Optionnel : pour que l'image reste fixe lors du scroll */
   height: 100vh;  /* Assure que l'élément occupe toute la hauteur de l'écran */
   margin: 0;  /* Enlève les marges par défaut du body */
@@ -371,7 +371,7 @@ margin: 0;  /* Enlève les marges par défaut du body */
 .page-list{
   background-image: url('../../assets/img/3.jpg');
   background-size: cover;  /* L'image couvre toute la surface disponible */
-  background-position: top center;  /* L'image commence en haut et est centrée horizontalement */
+  background-position:  center;  /* L'image commence en haut et est centrée horizontalement */
   background-attachment: fixed;  /* Optionnel : pour que l'image reste fixe lors du scroll */
   height: 100vh;  /* Assure que l'élément occupe toute la hauteur de l'écran */
   margin: 0;  /* Enlève les marges par défaut du body */
@@ -381,7 +381,7 @@ margin: 0;  /* Enlève les marges par défaut du body */
 .recherche-body{
   background-image: url('../../assets/img/4.jpg');
   background-size: cover;  /* L'image couvre toute la surface disponible */
-  background-position: top center;  /* L'image commence en haut et est centrée horizontalement */
+  background-position:  center;  /* L'image commence en haut et est centrée horizontalement */
   background-attachment: fixed;  /* Optionnel : pour que l'image reste fixe lors du scroll */
   height: 100vh;  /* Assure que l'élément occupe toute la hauteur de l'écran */
   margin: 0;  /* Enlève les marges par défaut du body */
