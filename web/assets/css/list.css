@@ -306,72 +306,72 @@ a {
   align-items: center;
 }
 .updatemetheoteque-body{
-  background-image: url('http://localhost/S3/Projet-perso/web/assets/img/9.jpg');
+  background-image: url('../../assets/img/.jpg');
   background-size: cover;  /* L'image couvre toute la surface disponible */
-  background-position: top center;  /* L'image commence en haut et est centrée horizontalement */
+  background-position:  center;  /* L'image commence en haut et est centrée horizontalement */
   background-attachment: fixed;  /* Optionnel : pour que l'image reste fixe lors du scroll */
   height: 100vh;  /* Assure que l'élément occupe toute la hauteur de l'écran */
   margin: 0;  /* Enlève les marges par défaut du body */
 }
 
 .creationmetheoteque-body{
-  background-image: url('http://localhost/S3/Projet-perso/web/assets/img/8.jpg');
+  background-image: url('../assets/img/8.jpg');
   background-size: cover;  /* L'image couvre toute la surface disponible */
-  background-position: top center;  /* L'image commence en haut et est centrée horizontalement */
+  background-position:  center;  /* L'image commence en haut et est centrée horizontalement */
   background-attachment: fixed;  /* Optionnel : pour que l'image reste fixe lors du scroll */
   height: 100vh;  /* Assure que l'élément occupe toute la hauteur de l'écran */
   margin: 0;  /* Enlève les marges par défaut du body */
 }
 
 .update-body{
-  background-image: url('http://localhost/S3/Projet-perso/web/assets/img/6.jpg');
+  background-image: url('../../assets/img/6.jpg');
   background-size: cover;  /* L'image couvre toute la surface disponible */
-  background-position: top center;  /* L'image commence en haut et est centrée horizontalement */
+  background-position:  center;  /* L'image commence en haut et est centrée horizontalement */
   background-attachment: fixed;  /* Optionnel : pour que l'image reste fixe lors du scroll */
   height: 100vh;  /* Assure que l'élément occupe toute la hauteur de l'écran */
   margin: 0;  /* Enlève les marges par défaut du body */
 }
 
 .mediatheque-body{
-  background-image: url('http://localhost/S3/Projet-perso/web/assets/img/1.jpg');
+  background-image: url('../../assets/img/1.jpg');
   background-size: cover;  /* L'image couvre toute la surface disponible */
-  background-position: top center;  /* L'image commence en haut et est centrée horizontalement */
+  background-position:  center;  /* L'image commence en haut et est centrée horizontalement */
   background-attachment: fixed;  /* Optionnel : pour que l'image reste fixe lors du scroll */
   height: 100vh;  /* Assure que l'élément occupe toute la hauteur de l'écran */
   margin: 0;  /* Enlève les marges par défaut du body */
 }
 
 .detailmetheoteque-body{
-background-image: url('http://localhost/S3/Projet-perso/web/assets/img/5.png');
+background-image: url('../../assets/img/5.png');
 background-size: cover;  /* L'image couvre toute la surface disponible */
-background-position: top center;  /* L'image commence en haut et est centrée horizontalement */
+background-position:  center;  /* L'image commence en haut et est centrée horizontalement */
 background-attachment: fixed;  /* Optionnel : pour que l'image reste fixe lors du scroll */
 height: 100vh;  /* Assure que l'élément occupe toute la hauteur de l'écran */
 margin: 0;  /* Enlève les marges par défaut du body */
 }
 
 .body-connexion{
-  background-image: url('http://localhost/S3/Projet-perso/web/assets/img/1.jpg');
+  background-image: url('../../assets/img/1.jpg');
   background-size: cover;  /* L'image couvre toute la surface disponible */
-  background-position: top center;  /* L'image commence en haut et est centrée horizontalement */
+  background-position:  center;  /* L'image commence en haut et est centrée horizontalement */
   background-attachment: fixed;  /* Optionnel : pour que l'image reste fixe lors du scroll */
   height: 100vh;  /* Assure que l'élément occupe toute la hauteur de l'écran */
   margin: 0;  /* Enlève les marges par défaut du body */
 }
 
 .body-create{
-  background-image: url('http://localhost/S3/Projet-perso/web/assets/img/2.jpg');
+  background-image: url('../../assets/img//2.jpg');
   background-size: cover;  /* L'image couvre toute la surface disponible */
-  background-position: top center;  /* L'image commence en haut et est centrée horizontalement */
+  background-position:  center;  /* L'image commence en haut et est centrée horizontalement */
   background-attachment: fixed;  /* Optionnel : pour que l'image reste fixe lors du scroll */
   height: 100vh;  /* Assure que l'élément occupe toute la hauteur de l'écran */
   margin: 0;  /* Enlève les marges par défaut du body */
 }
 
 .page-list{
-  background-image: url('http://localhost/S3/Projet-perso/web/assets/img/3.jpg');
+  background-image: url('../../assets/img/3.jpg');
   background-size: cover;  /* L'image couvre toute la surface disponible */
-  background-position: top center;  /* L'image commence en haut et est centrée horizontalement */
+  background-position:  center;  /* L'image commence en haut et est centrée horizontalement */
   background-attachment: fixed;  /* Optionnel : pour que l'image reste fixe lors du scroll */
   height: 100vh;  /* Assure que l'élément occupe toute la hauteur de l'écran */
   margin: 0;  /* Enlève les marges par défaut du body */
@@ -379,9 +379,9 @@ margin: 0;  /* Enlève les marges par défaut du body */
 }
 
 .recherche-body{
-  background-image: url('http://localhost/S3/Projet-perso/web/assets/img/4.jpg');
+  background-image: url('../../assets/img/4.jpg');
   background-size: cover;  /* L'image couvre toute la surface disponible */
-  background-position: top center;  /* L'image commence en haut et est centrée horizontalement */
+  background-position:  center;  /* L'image commence en haut et est centrée horizontalement */
   background-attachment: fixed;  /* Optionnel : pour que l'image reste fixe lors du scroll */
   height: 100vh;  /* Assure que l'élément occupe toute la hauteur de l'écran */
   margin: 0;  /* Enlève les marges par défaut du body */
@@ -1540,4 +1540,67 @@ input[type="checkbox"] {
   fill: #ffcc00; /* Couleur de survol /
   stroke: #333333; / Optionnel : couleur du contour lors du survol /
   stroke-width: 2; / Augmente l'épaisseur du contour lors du survol */
+}
+
+
+/* Container principal */
+.station-info-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  margin: 20px auto;
+  max-width: 600px;
+  background-color: #1e1e1e;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+  color: #fff;
+}
+
+/* Titre */
+.station-info-title {
+  font-size: 1.8rem;
+  margin-bottom: 20px;
+  color: #f5b642;
+  text-align: center;
+}
+
+/* Contenu des informations */
+.station-info {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Chaque ligne d'information */
+.station-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 15px;
+  background-color: #2a2a2a;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Labels et valeurs */
+.info-label {
+  font-weight: bold;
+  color: #f5b642;
+}
+
+.info-value {
+  color: #e0e0e0;
+}
+
+/* Message d'erreur */
+.station-error {
+  background-color: #b71c1c;
+  color: #fff;
+  padding: 15px;
+  border-radius: 8px;
+  text-align: center;
+  width: 100%;
+  margin-top: 20px;
 }

@@ -27,14 +27,8 @@ class ControllerMeteotheque extends GenericController {
                     $DataMeteotheque = [];
                     $dateDebut = new \DateTime($meteothequeChoisi->getDateDebut());
                     $dateFin = new \DateTime($meteothequeChoisi->getDateFin());
-                    $intervalleDate = new DateInterval('P1D');
-                    while ($dateDebut <= $dateFin){
-                        $Date=$dateDebut->format('Y-m-d');
-                        $DataMeteoJour = (new MeteoRepository())->fetchMeteoDataMeteotheque($meteothequeChoisi->getLocalisation(),$Date,$meteothequeChoisi->getTypeLocalisation());
-                        $dateDebut->add($intervalleDate);
-                        $DataMeteotheque[]= $DataMeteoJour;
-                    }
-                    self::afficheVue('meteotheque/details.php', ['meteotheque' => $meteothequeChoisi,'DataMeteotheque'=>$DataMeteotheque], 'Formulaire meteotheque');
+                    $DataMeteoJour = (new MeteoRepository())->fetchMeteoDataMeteotheque($meteothequeChoisi->getLocalisation(),$dateDebut->format('Y-m-d'),$dateFin->format('Y-m-d'),$meteothequeChoisi->getTypeLocalisation());
+                    self::afficheVue('meteotheque/details.php', ['meteotheque' => $meteothequeChoisi,'DataMeteotheque'=>$DataMeteoJour], 'Formulaire meteotheque');
                 } else {
                     self::rediriger("../web/frontController.php?action=readAll&controller=meteotheque", "warning", "Vous n'avez pas les permissions.");
                 }
@@ -107,7 +101,7 @@ class ControllerMeteotheque extends GenericController {
     }
 
     public static function test(){
-        $testData = (new MeteoRepository())->fetchMeteoDataMeteotheque("Corse","2018-01-16","region");
+        $testData = (new MeteoRepository())->fetchMeteoDataMeteotheque("Guyane","2018-01-16","2018-01-23","region");
         self::afficheVue('meteotheque/test.php', ['testData' => $testData], 'Formulaire meteotheque');
     }
 }

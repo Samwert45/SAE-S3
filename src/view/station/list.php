@@ -42,7 +42,7 @@
                         echo '<p>Région : ' . $stationHtmlnomreg . '</p>';
                         echo '<p>Département : ' . $stationHtmldeptcode . '</p>';
                         echo '<p>ID Station : ' . $stationHtmlId . '</p>';
-                        echo '<a href="../web/frontController.php?action=read&controller=station&numer_sta=' . $stationUrl . '" class="btn">Voir Plus</a>';
+                        echo '<a href="../web/frontController.php?action=readStationDash&controller=station&station_id=' .$stationHtmlId. '" class="btn">Voir Plus</a>';
                         echo '</div>';
                     }
                     ?>

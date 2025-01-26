@@ -8,14 +8,8 @@ use App\SAE3\model\Repository\MeteoRepository;
 class ControllerStation extends GenericController {
 
     public static function readAll() {
-        $stationpardate = [];
-        for ($i=1; $i < 8; $i++) { 
-            $date = (new \DateTime())->modify("-$i day")->format('Y-m-d');
-            $stationdate = (new MeteoRepository())->fetchMeteoDataDate("78897","$date");
-            $stationpardate["$i"] = [$stationdate,$date];
-        }
         $stations = (new StationRepository())->selectAll();
-        self::afficheVue('station/list.php', ['stations' => $stations, 'stationpardate' => $stationpardate], 'Liste des stations'); // Redirection vers la vue
+        self::afficheVue('station/list.php', ['stations' => $stations], 'Liste des stations'); // Redirection vers la vue
     }
 
     public static function regionCarte(){
