@@ -1,4 +1,5 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <div id="toutdashboard">
 <div class="da">
 <div class="graphes">
@@ -517,6 +518,46 @@ for ($i = 7; $i >= 1; $i--) {
 </div>
 </div>
 </div>
+
+<div class="containerr">
+    <div class="info-container">
+        <h1 class="info-title">Informations sur la station</h1>
+    <?php
+    require __DIR__ . "../Model/DataObject/Station.php";
+
+    $stationId = htmlspecialchars($_GET['station_id']);
+            
+    
+    $station = $stationId;
+    $fields = [
+        "Nom de la Station" => htmlspecialchars($station->getNom()), 
+        "ID Station" => htmlspecialchars($station->getId_station()),    
+        "Latitude" => htmlspecialchars($station->getLatitude()),
+        "Longitude" => htmlspecialchars($station->getLongitude()),
+        "Altitude" => htmlspecialchars($station->getAltitude()) . " mètres",
+        "Code Géographique" => htmlspecialchars($station->getCode_geo()),
+        "Libellé Géographique" => htmlspecialchars($station->getLib_geo()),
+        "Code Postale" => htmlspecialchars($station->getCode_dept()),
+        "Nom Département" => htmlspecialchars($station->getNom_dept()),
+        "Numero de la Région" => htmlspecialchars($station->getCode_reg()),
+        "Nom de la Région" => htmlspecialchars($station->getNom_reg()),
+        "Code EPCI" => htmlspecialchars($station->getCode_epci()),
+        "Nom EPCI" => htmlspecialchars($station->getNom_epci())
+    ];
+
+    foreach ($fields as $title => $value) {
+        echo "<div class='info-block'>";
+        echo "<h2 class='info-title'>$title</h2>";
+        echo "<p class='info-value'>$value</p>";
+        echo "</div>";
+    }
+?>
+
+    </div>
+</div>
+</body>
+</html>
+
 
 
 
