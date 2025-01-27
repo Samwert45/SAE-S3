@@ -113,6 +113,9 @@ class ControllerStation extends GenericController {
 
  
         switch ($temporalite) {
+            case 'jour':
+                $valeur_date = $_GET['jour-choisi'] ?? 'null';
+                break;
             case 'semaine':
                 $valeur_date = $_GET['semaine-choisi'] ?? 'null';
                 break;

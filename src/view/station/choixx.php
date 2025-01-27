@@ -134,6 +134,7 @@
         <input type="hidden" name="mois-choisi" value="<?php echo $_GET['mois']; ?>">
         <input type="hidden" name="semaine-choisi" value="<?php echo $_GET['semaine']; ?>">
         <input type="hidden" name="saison-choisi" value="<?php echo $_GET['saison']; ?>">
+        <input type="hidden" name="jour-choisi" value="<?php echo $_GET['jour']; ?>">
         <input type="hidden" name="annee-type" value="<?php echo isset($_GET['annee']) ? $_GET['annee'] : ''; ?>">
         
     </form>

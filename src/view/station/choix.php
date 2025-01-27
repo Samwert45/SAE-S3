@@ -41,6 +41,7 @@
             <label for="interval-type" class="meteo-label">Type d'intervalle :</label>
             <select id="interval-type" class="meteo-select" name="type" onchange="updateDateInputs()">
                 <option value="">Personnalisé</option>
+                <option value="jour">Jour</option>
                 <option value="semaine">Semaine</option>
                 <option value="mois">Mois</option>
                 <option value="saison">Saison</option>
@@ -49,6 +50,12 @@
         </div>
 
         <!-- Sélection de semaine -->
+
+        <div id="jour-inputs" class="date-inputs meteo-form-group">
+            <label for="jour" class="meteo-label">Sélectionner un jour :</label>
+            <input type="date" id="jour" name="jour" class="meteo-input">
+        </div>
+
         <div id="semaine-inputs" class="date-inputs meteo-form-group">
             <label for="semaine" class="meteo-label">Sélectionner une semaine :</label>
             <input type="week" id="semaine" name="semaine" class="meteo-input">
@@ -83,7 +90,7 @@
             <label for="annee" class="meteo-label">Sélectionner une année :</label>
             <select id="annee" name="annee" class="meteo-select">
                 <?php
-                for ($annee = $anneeActuelle - 5; $annee <= $anneeActuelle + 5; $annee++) {
+                for ($annee = $anneeActuelle - 10; $annee <= $anneeActuelle + 5; $annee++) {
                     echo "<option value='$annee'>$annee</option>";
                 }
                 ?>

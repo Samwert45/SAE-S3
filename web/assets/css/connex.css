@@ -86,7 +86,11 @@ input[type="password"] {
     margin-top: 8px;
     font-size: 14px;
     font-weight: 300;
-    color: #e5e5e5;
+    color: #000;
+}
+
+.letext{
+    color: #000;
 }
 
 input::placeholder {

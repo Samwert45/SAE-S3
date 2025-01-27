@@ -150,9 +150,14 @@ class MeteoRepository {
         }
 
         switch ($temporalite) {
+            case 'jour':
+                $startDate = new \DateTime($valeur_date);
+                $startDateString = $startDate->format('Y-m-d');
+                $endDateString = $startDateString;
+                $url2 = "https://public.opendatasoft.com/api/explore/v2.1/catalog/datasets/donnees-synop-essentielles-omm/records?select=tend%20AS%20variation_pression_3h%2Cff%20AS%20vitesse_vent%2Ctc%20AS%20temperature%2Cu%20AS%20humidite%2Cvv%20AS%20visibilite_horizontale%2Cn%20AS%20nebulosite_totale%2Cpres%20AS%20pression_station%2Cniv_bar%20AS%20niveau_barometrique%2Ccod_tend%20AS%20type_tendance_barometrique%2Cdate%2Cnumer_sta&where=$type_defini%20date%20IN%20[%27$startDateString%27..%27$endDateString%27]";
             case 'semaine':
                 $startDate = new \DateTime($valeur_date);
-                $endDate = clone $startDate;
+                $endDate = $startDate;
                 $endDate->modify('+6 days');
                 $startDateString = $startDate->format('Y-m-d');
                 $endDateString = $endDate->format('Y-m-d');
