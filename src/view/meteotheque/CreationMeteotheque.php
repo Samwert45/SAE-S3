@@ -49,92 +49,198 @@
 
         function updateDateInputs() {
             const intervalType = document.getElementById('interval-type').value;
-            document.querySelectorAll('.date-inputs').forEach(el => el.classList.remove('active'));
-            
-            if (intervalType) {
-                document.getElementById(intervalType + '-inputs').classList.add('active');
-            } else {
-                document.getElementById('custom-inputs').classList.add('active');
-            }
-        }
-
-        function calculerDates() {
-            const intervalType = document.getElementById('interval-type').value;
             const dateDebut = document.getElementById('date_debut');
             const dateFin = document.getElementById('date_fin');
 
-            if (intervalType === 'semaine') {
-                const semaineSelectionnee = document.getElementById('semaine').value;
-                const [annee, semaine] = semaineSelectionnee.split('-W');
-                const dateDebutSemaine = getDateOfISOWeek(semaine, annee);
-                const dateFinSemaine = new Date(dateDebutSemaine);
-                dateFinSemaine.setDate(dateDebutSemaine.getDate() + 6);
-                
-                dateDebut.value = dateDebutSemaine.toISOString().split('T')[0];
-                dateFin.value = dateFinSemaine.toISOString().split('T')[0];
-            } 
-            else if (intervalType === 'mois') {
-                const moisSelectionne = document.getElementById('mois').value;
-                const [annee, mois] = moisSelectionne.split('-');
-                const dateDebutMois = new Date(annee, mois - 1, 1);
-                const dateFinMois = new Date(annee, mois, 0);
-                
-                dateDebut.value = dateDebutMois.toISOString().split('T')[0];
-                dateFin.value = dateFinMois.toISOString().split('T')[0];
-            }
-            else if (intervalType === 'saison') {
-                const saisonSelectionnee = document.getElementById('saison').value;
-                const [annee, saison] = saisonSelectionnee.split('-');
-                let dateDebutSaison, dateFinSaison;
-                
-                switch(saison) {
-                    case 'printemps':
-                        dateDebutSaison = new Date(annee, 2, 20); // 20 mars
-                        dateFinSaison = new Date(annee, 5, 20);   // 20 juin
-                        break;
-                    case 'ete':
-                        dateDebutSaison = new Date(annee, 5, 21); // 21 juin
-                        dateFinSaison = new Date(annee, 8, 22);   // 22 septembre
-                        break;
-                    case 'automne':
-                        dateDebutSaison = new Date(annee, 8, 23); // 23 septembre
-                        dateFinSaison = new Date(annee, 11, 20);  // 20 décembre
-                        break;
-                    case 'hiver':
-                        dateDebutSaison = new Date(annee, 11, 21); // 21 décembre
-                        dateFinSaison = new Date(parseInt(annee) + 1, 2, 19); // 19 mars
-                        break;
+            dateDebut.style.display = "block";
+            dateFin.style.display = "block";
+
+            dateDebut.removeAttribute('min');
+            dateDebut.removeAttribute('max');
+            dateFin.removeAttribute('min');
+            dateFin.removeAttribute('max');
+
+            document.querySelectorAll('.date-inputs').forEach(el => {
+                if (el.id !== 'custom-inputs') {
+                    el.classList.remove('active');
                 }
-                
-                dateDebut.value = dateDebutSaison.toISOString().split('T')[0];
-                dateFin.value = dateFinSaison.toISOString().split('T')[0];
+            });
+
+            if (intervalType === 'semaine') {
+                document.getElementById('custom-inputs').classList.remove('active');
+            } else {
+                document.getElementById('custom-inputs').classList.add('active');
             }
-            else if (intervalType === 'annee') {
-                const anneeSelectionnee = document.getElementById('annee').value;
-                dateDebut.value = `${anneeSelectionnee}-01-01`;
-                dateFin.value = `${anneeSelectionnee}-12-31`;
+
+            if (intervalType) {
+                const activeSection = document.getElementById(`${intervalType}-inputs`);
+                if (activeSection) {
+                    activeSection.classList.add('active'); // Ajouter `active` à la section correspondante
+                }
+            }
+
+            dateDebut.removeAttribute('min');
+            dateDebut.removeAttribute('max');
+            dateFin.removeAttribute('min');
+            dateFin.removeAttribute('max');
+
+            const currentDate = new Date();
+            const currentYear = currentDate.getFullYear();
+
+            // Appliquer des restrictions en fonction du type d'intervalle
+            switch (intervalType) {
+                case 'semaine':
+                    dateDebut.type = 'date';
+                    dateFin.type = 'date';
+                    dateDebut.addEventListener('change', () => limiteSemaine(dateDebut, dateFin));
+                    dateFin.addEventListener('change', () => limiteSemaine(dateDebut, dateFin));
+                    break;
+
+                case 'mois':
+                    updateFiltreMois();
+                    break;
+
+                default:
+                    dateDebut.type = 'date';
+                    dateFin.type = 'date';
+                    break;
             }
         }
 
-        function getDateOfISOWeek(semaine, annee) {
-            const dateSimple = new Date(annee, 0, 1 + (semaine - 1) * 7);
-            const jourSemaine = dateSimple.getDay();
-            const debutSemaine = dateSimple;
-            if (jourSemaine <= 4)
-                debutSemaine.setDate(dateSimple.getDate() - dateSimple.getDay() + 1);
-            else
-                debutSemaine.setDate(dateSimple.getDate() + 8 - dateSimple.getDay());
-            return debutSemaine;
-        }
+    function updateFiltreMois() {
+        const moisSelectionne = document.getElementById('mois').value;
+        const dateDebut = document.getElementById('date_debut');
+        const dateFin = document.getElementById('date_fin');
 
-        document.addEventListener('DOMContentLoaded', function() {
-            updateDateInputs();
-        });
+        if (moisSelectionne) {
+            const [annee, mois] = moisSelectionne.split('-');
+            const premierJour = `${annee}-${mois}-01`;
+            const dernierJour = new Date(annee, mois, 0).toISOString().split('T')[0]; // Dernier jour du mois
+
+            // Limiter les dates disponibles dans le mois sélectionné
+            dateDebut.min = premierJour;
+            dateDebut.max = dernierJour;
+            dateFin.min = premierJour;
+            dateFin.max = dernierJour;
+
+            console.log(`Sélection de dates limitée à : ${premierJour} - ${dernierJour}`);
+        } else {
+            // Réinitialiser si aucun mois n'est sélectionné
+            dateDebut.removeAttribute('min');
+            dateDebut.removeAttribute('max');
+            dateFin.removeAttribute('min');
+            dateFin.removeAttribute('max');
+        }
+    }
+
+    function updateFiltreSaison() {
+        const saisonSelectionnee = document.getElementById('saison').value;
+        const dateDebut = document.getElementById('date_debut');
+        const dateFin = document.getElementById('date_fin');
+
+        if (saisonSelectionnee) {
+            const [annee, saison] = saisonSelectionnee.split('-');
+            let minDate, maxDate;
+
+            // Définir les plages de dates pour chaque saison
+            switch (saison) {
+                case 'printemps':
+                    minDate = `${annee}-03-21`; // 21 mars
+                    maxDate = `${annee}-06-20`; // 20 juin
+                    break;
+                case 'ete':
+                    minDate = `${annee}-06-21`; // 21 juin
+                    maxDate = `${annee}-09-22`; // 22 septembre
+                    break;
+                case 'automne':
+                    minDate = `${annee}-09-23`; // 23 septembre
+                    maxDate = `${annee}-12-20`; // 20 décembre
+                    break;
+                case 'hiver':
+                    minDate = `${annee}-12-21`; // 21 décembre
+                    maxDate = `${parseInt(annee) + 1}-03-20`; // 20 mars de l'année suivante
+                    break;
+                default:
+                    minDate = "";
+                    maxDate = "";
+            }
+
+            // Appliquer les limites
+            dateDebut.min = minDate;
+            dateDebut.max = maxDate;
+            dateFin.min = minDate;
+            dateFin.max = maxDate;
+
+            // Réinitialiser les valeurs si elles ne sont pas valides
+            if (dateDebut.value < minDate || dateDebut.value > maxDate) {
+                dateDebut.value = "";
+            }
+            if (dateFin.value < minDate || dateFin.value > maxDate) {
+                dateFin.value = "";
+            }
+
+            console.log(`Sélection de dates limitée à la saison : ${minDate} - ${maxDate}`);
+        } else {
+            // Réinitialiser si aucune saison n'est sélectionnée
+            dateDebut.removeAttribute('min');
+            dateDebut.removeAttribute('max');
+            dateFin.removeAttribute('min');
+            dateFin.removeAttribute('max');
+        }
+    }
+
+    function limiteSemaine(dateDebut, dateFin) {
+        if (dateDebut.value) {
+            const debut = new Date(dateDebut.value);
+            const fin = new Date(debut);
+            fin.setDate(debut.getDate() + 6); // Limite à 7 jours
+
+            dateFin.min = debut.toISOString().split('T')[0];
+            dateFin.max = fin.toISOString().split('T')[0];
+        }
+    }
+
+    function limiteMois(dateDebut, dateFin) {
+        if (dateDebut.value) {
+            const debut = new Date(dateDebut.value);
+            const mois = debut.getMonth();
+            const annee = debut.getFullYear();
+
+            const dernierJour = new Date(annee, mois + 1, 0); // Dernier jour du mois
+            dateFin.min = debut.toISOString().split('T')[0];
+            dateFin.max = dernierJour.toISOString().split('T')[0];
+        }
+    }
+
+    function calculerDates() {
+        const intervalType = document.getElementById('interval-type').value;
+        const dateDebut = document.getElementById('date_debut');
+        const dateFin = document.getElementById('date_fin');
+
+        if (intervalType === 'semaine') {
+            limiteSemaine(dateDebut, dateFin);
+        } else if (intervalType === 'mois') {
+            limiteMois(dateDebut, dateFin);
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        const dateDebut = document.getElementById('date_debut');
+        const dateFin = document.getElementById('date_fin');
+        const moisSelect = document.getElementById('mois');
+        const saisonSelect = document.getElementById('saison');
+
+        saisonSelect.addEventListener('change', updateFiltreSaison);
+        moisSelect.addEventListener('change', updateFiltreMois);
+        dateDebut.addEventListener('change', validateDateRange);
+        dateFin.addEventListener('change', validateDateRange);
+        updateDateInputs();
+    });
     </script>
 </head>
 <body>
     <h1 class="meteo-form-title">Formulaire Météothèque</h1>
-    <form class="meteo-form" action="../web/frontController.php?action=CreationMeteotheque&controller=meteotheque" method="post">
+    <form class="meteo-form" action="../web/frontController.php?action=created&controller=meteotheque" method="post">
         <div class="meteo-form-group">
             <label for="titre" class="meteo-label">Titre :</label>
             <input type="text" id="titre" name="titre" maxlength="64" class="meteo-input" required>
@@ -196,7 +302,7 @@
         <!-- Sélection de mois -->
         <div id="mois-inputs" class="date-inputs meteo-form-group">
             <label for="mois" class="meteo-label">Sélectionner un mois :</label>
-            <input type="month" id="mois" class="meteo-input" onchange="calculerDates()">
+            <input type="month" id="mois" class="meteo-input" onchange="updateFiltreMois()">
         </div>
 
         <!-- Sélection de saison -->
@@ -230,12 +336,12 @@
         </div>
 
         <!-- Dates personnalisées -->
-        <div id="custom-inputs" class="date-inputs meteo-form-group">
+        <div class="date-inputs meteo-form-group active" id="custom-inputs">
             <label for="date_debut" class="meteo-label">Date de début :</label>
-            <input type="date" id="date_debut" class="meteo-input" name="date_debut" pattern="\d{4}-\d{2}-\d{2}" required>
+            <input type="date" id="date_debut" class="meteo-input" name="date_debut" required>
 
             <label for="date_fin" class="meteo-label">Date de fin :</label>
-            <input type="date" id="date_fin" class="meteo-input" name="date_fin" pattern="\d{4}-\d{2}-\d{2}" required>
+            <input type="date" id="date_fin" class="meteo-input" name="date_fin" required>
         </div>
 
         <div class="meteo-form-group">

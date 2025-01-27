@@ -11,7 +11,7 @@
         <a class="adetailmediatheque" href="../web/frontController.php?action=delete&controller=utilisateur&login=' . $utilisateurUrl . '">
             Supprimer ' . $utilisateurHtml . '
         </a>
-        <a class="adetailmediatheque" href="../web/frontController.php?action=FormulaireMeteotheque&controller=meteotheque">
+        <a class="adetailmediatheque" href="../web/frontController.php?action=create&controller=meteotheque">
             Créer une méteotheque
         </a>
         <a class="adetailmediatheque" href="../web/frontController.php?action=update&controller=utilisateur&login=' . $utilisateurUrl . '">

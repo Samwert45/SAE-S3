@@ -38,20 +38,30 @@ class ControllerMeteotheque extends GenericController {
         }
     }
 
-    public static function FormulaireMeteotheque(){
+    public static function create(){
         $stations = (new StationRepository())->selectAll();
         self::afficheVue('meteotheque/CreationMeteotheque.php', ['stations' => $stations], 'Formulaire meteotheque');
     }
 
-    public static function CreationMeteotheque(){
-        if (ConnexionUtilisateur::getLoginUtilisateurConnecte()){
-            $nvMeteotheque = Meteotheque::construireDepuisFormulaire($_POST,ConnexionUtilisateur::getLoginUtilisateurConnecte());
-            (new MeteothequeRepository())->sauvegarder($nvMeteotheque);
-            self::rediriger("../web/frontController.php?action=readAll&controller=meteotheque", "success", "Meteotheque créer !");
+    public static function created() {
+        if (ConnexionUtilisateur::getLoginUtilisateurConnecte()) {
+            $date_debut = new \DateTime($_POST['date_debut']);
+            $date_fin = new \DateTime($_POST['date_fin']);
+    
+            $interval = $date_debut->diff($date_fin);
+    
+            if ($interval->days <= 7 && $interval->invert === 0) {
+                $nvMeteotheque = Meteotheque::construireDepuisFormulaire($_POST, ConnexionUtilisateur::getLoginUtilisateurConnecte());
+                (new MeteothequeRepository())->sauvegarder($nvMeteotheque);
+                self::rediriger("../web/frontController.php?action=readAll&controller=meteotheque", "success", "Meteotheque créée !");
+            } else {
+                self::rediriger("../web/frontController.php?action=readAll&controller=meteotheque", "error", "La période doit être limitée à 7 jours maximum.");
+            }
         } else {
-            self::rediriger("../web/frontController.php?action=readAll&controller=meteotheque", "warning", "Veuiller vous connectez");
+            self::rediriger("../web/frontController.php?action=readAll&controller=meteotheque", "warning", "Veuillez vous connecter.");
         }
     }
+    
 
     public static function delete(){
         if($_GET['id_meteotheque']){
@@ -90,9 +100,18 @@ class ControllerMeteotheque extends GenericController {
             $MeteothequeSelected = (new MeteothequeRepository())->select($_POST['id_meteotheque']);
             if($MeteothequeSelected instanceof Meteotheque){
                 if(ConnexionUtilisateur::estUtilisateur($MeteothequeSelected->getUtilisateur()) || ConnexionUtilisateur::estAdministrateur()){
-                    $meteotheque = new Meteotheque($_POST['titre'], $_POST['localisation'], $_POST['date_debut'], $_POST['date_fin'], $MeteothequeSelected->getUtilisateur(), isset($_POST['prive']) ? 1 : 0, $_POST['type_localisation'] ?? null, $_POST['id_meteotheque']);
+                    $date_debut = new \DateTime($_POST['date_debut']);
+                    $date_fin = new \DateTime($_POST['date_fin']);
+                    $interval = $date_debut->diff($date_fin);
+
+                    if ($interval->days <= 7 && $interval->invert === 0) {
+                        $meteotheque = new Meteotheque($_POST['titre'], $_POST['localisation'], $_POST['date_debut'], $_POST['date_fin'], $MeteothequeSelected->getUtilisateur(), isset($_POST['prive']) ? 1 : 0, $_POST['type_localisation'] ?? null, $_POST['id_meteotheque']);
                     (new MeteothequeRepository)->update($meteotheque);
                     self::rediriger("../web/frontController.php?action=readAll&controller=meteotheque", "success", "Meteotheque mis à jour !");
+                    } else {
+                        self::rediriger("../web/frontController.php?action=readAll&controller=meteotheque", "warning", "La période doit être limitée à 7 jours maximum.");
+                    }
+
                 } else {
                     self::rediriger("../web/frontController.php?action=readAll&controller=meteotheque", "danger", "Vous n'êtes pas supposer pouvoir modifier.");
                 }
