@@ -1221,6 +1221,44 @@ a {
   box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
 }
 
+.MeteoNormal {
+  display: flex; /* Affiche les éléments horizontalement */
+  justify-content: space-around; /* Espacement équitable entre les éléments */
+  align-items: flex-start; /* Aligne les éléments en haut */
+}
+
+.toutMeteotheque{
+  display: inline-flex;
+}
+
+.dataMeteotheque {
+  display: flex;
+  flex-direction: column; /* Organise chaque bloc verticalement */
+  align-items: center; /* Centre les éléments à l'intérieur */
+  width: 12%; /* Largeur proportionnelle pour chaque bloc */
+  height: auto;
+  text-align: center; /* Centre les textes */
+  margin: 0 10px; /* Espacement horizontal entre les blocs */
+  padding: 10px; /* Ajout de padding pour l'aération */
+  box-sizing: border-box;
+}
+
+.dataMeteotheque h4 {
+  font-size: 1.2rem; /* Taille de police lisible pour la date */
+  margin: 5px 0;
+}
+
+.dataMeteotheque img {
+  width: 70%; /* Taille proportionnelle pour l'image */
+  height: auto; /* Conserve les proportions */
+}
+
+.dataMeteotheque p {
+  font-size: 1rem; /* Taille de texte pour la description météo */
+  margin-top: 5px;
+}
+
+
 /* Style pour petits écrans */
 @media (max-width: 768px) {
   .meteotheque {

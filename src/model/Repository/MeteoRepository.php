@@ -115,7 +115,7 @@ class MeteoRepository {
         if (isset($data['results']) && is_array($data['results'])) {
             $result = [];
             foreach ($data['results'] as $DonneDate) {
-                $result[] = $DonneDate;
+                $result[] = new Meteo($DonneDate);;
             }
             return $result;
         }

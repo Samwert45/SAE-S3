@@ -30,7 +30,7 @@ class ControllerMeteotheque extends GenericController {
                     $dateFin = new \DateTime($meteothequeChoisi->getDateFin());
                     $DataMeteoJour = (new MeteoRepository())->fetchMeteoDataMeteotheque($meteothequeChoisi->getLocalisation(),$dateDebut->format('Y-m-d'),$dateFin->format('Y-m-d'),$meteothequeChoisi->getTypeLocalisation());
                     $DataMeteoJourT21 = array_filter($DataMeteoJour, function ($data) {
-                        return strpos($data['date'], 'T21') !== false;
+                        return strpos($data->getDate(), 'T21') !== false;
                     });
                     self::afficheVue('meteotheque/details.php', ['meteotheque' => $meteothequeChoisi,'DataMeteotheque'=>$DataMeteoJourT21], 'Formulaire meteotheque');
                 } else {
