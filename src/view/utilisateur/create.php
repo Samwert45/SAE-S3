@@ -19,10 +19,10 @@
         <input type="text" placeholder="Login" name="login" id="login_id" required />
 
         <label for="mdp_id">Mot de passe&#42;</label>
-        <input type="password" placeholder="Mot de passe" name="mdp" id="mdp_id" required />
+        <input class="letext" type="password" placeholder="Mot de passe" name="mdp" id="mdp_id" required />
 
         <label for="mdp2_id">Confirmer le mot de passe&#42;</label>
-        <input type="password" placeholder="Confirmer mot de passe" name="mdp2" id="mdp2_id" required />
+        <input class="letext" type="password" placeholder="Confirmer mot de passe" name="mdp2" id="mdp2_id" required />
 
         <?php
         use App\SAE3\Lib\ConnexionUtilisateur;
