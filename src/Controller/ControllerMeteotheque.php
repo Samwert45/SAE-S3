@@ -207,8 +207,10 @@ class ControllerMeteotheque extends GenericController {
                         if(MeteothequeDefaut::existe()){
                             MeteothequeDefaut::supprimer();
                             MeteothequeDefaut::enregistrer($id_meteotheque);
+                            self::rediriger("../web/frontController.php?action=readAll&controller=meteotheque", "success", "Meteotheque mis par defaut");
                         } else {
                             MeteothequeDefaut::enregistrer($id_meteotheque);
+                            self::rediriger("../web/frontController.php?action=readAll&controller=meteotheque", "success", "Meteotheque mis par defaut");
                         }
                     } else {
                         self::rediriger("../web/frontController.php?action=readAll&controller=meteotheque", "warning", "Vous n'avez pas les permissions.");
