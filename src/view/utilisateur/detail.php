@@ -2,6 +2,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <?php
     use App\SAE3\Lib\ConnexionUtilisateur;
+    use App\SAE3\model\Repository\FavorisRepository;
     echo "<h1 class='titremeteo'>".htmlspecialchars("Profil de " . $utilisateur->getLogin())."</h1>";
     echo "</br>";
     if (ConnexionUtilisateur::estUtilisateur($utilisateur->getLogin())||ConnexionUtilisateur::estAdministrateur()){
@@ -30,10 +31,23 @@
         $titre = htmlspecialchars($meteotheque->getTitre());
         $UrlID = rawurlencode($meteotheque->getId_meteotheque());
         $estPrive = $meteotheque->getPrive();
+        $conditions = ['utilisateur' => ConnexionUtilisateur::getLoginUtilisateurConnecte(),'id_meteotheque' => $meteotheque->getId_meteotheque()];
+        $favori=(new FavorisRepository())->selectAllWhereMultiple($conditions);
+        if (!empty($favori)){
+          $coeur = "heart-active";
+        } else {
+          $coeur = "heart";
+        }
         if ($estPrive && ConnexionUtilisateur::estUtilisateur($meteotheque->getUtilisateur()) || ConnexionUtilisateur::estAdministrateur()){
             echo '<div class="meteotheque">
-            <h3 class="h3metheoteque">'.$titre.'</h3>
-            <a class="ametheoteque" href="../web/frontController.php?action=setFavori&controller=meteotheque&id_meteotheque=' . $UrlID . '">Fav</a>
+            <div class="heart-text">
+                <h3 class="h3metheoteque">'.$titre.'</h3>
+                <div class="heart-container">
+                    <a href="../web/frontController.php?action=setFavori&controller=meteotheque&id_meteotheque=' . $UrlID . '&page=read&login='.$utilisateur->getLogin().'" class="heart-link" target="_blank" aria-label="Lien vers example.com">
+                        <img src="../web/assets/img/coeur-contour.png" alt="Cœur" class="'.$coeur.'">
+                    </a>
+                </div>
+            </div>
             <p class="pmetheoteque">Localisation : '.htmlspecialchars($meteotheque->getLocalisation()).'</p>
             <p class="pmetheoteque">Date debut : '.htmlspecialchars($meteotheque->getDateDebut()).'</p>
             <p class="pmetheoteque">Date fin : '.htmlspecialchars($meteotheque->getDateFin()).'</p>
@@ -43,8 +57,14 @@
             </div>';
         } else if (!$estPrive){
             echo '<div class="meteotheque">
-            <h3 class="h3metheoteque">'.$titre.'</h3>
-            <a class="ametheoteque" href="../web/frontController.php?action=setFavori&controller=meteotheque&id_meteotheque=' . $UrlID . '">Fav</a>
+            <div class="heart-text">
+                <h3 class="h3metheoteque">'.$titre.'</h3>
+                <div class="heart-container">
+                    <a href="../web/frontController.php?action=setFavori&controller=meteotheque&id_meteotheque=' . $UrlID . '&page=read&login='.$utilisateur->getLogin().'" class="heart-link" target="_blank" aria-label="Lien vers example.com">
+                        <img src="../web/assets/img/coeur-contour.png" alt="Cœur" class="'.$coeur.'">
+                    </a>
+                </div>
+            </div>
             <p class="pmetheoteque">Localisation : '.htmlspecialchars($meteotheque->getLocalisation()).'</p>
             <p class="pmetheoteque">Date debut : '.htmlspecialchars($meteotheque->getDateDebut()).'</p>
             <p class="pmetheoteque">Date fin : '.htmlspecialchars($meteotheque->getDateFin()).'</p>

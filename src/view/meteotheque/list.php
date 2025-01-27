@@ -1,7 +1,6 @@
 <body class='mediatheque-body'>
 <?php
 use App\SAE3\Lib\ConnexionUtilisateur;
-use App\SAE3\model\DataObject\Favoris;
 use App\SAE3\model\Repository\FavorisRepository;
 
 foreach($meteotheques as $meteotheque){

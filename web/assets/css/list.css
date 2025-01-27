@@ -317,7 +317,7 @@ a {
   overflow: hidden;
 }
 .updatemetheoteque-body{
-  background-image: url('../../assets/img/.jpg');
+  background-image: url('../../assets/img/1.jpg');
   background-size: cover;  /* L'image couvre toute la surface disponible */
   background-position:  center;  /* L'image commence en haut et est centrée horizontalement */
   background-attachment: fixed;  /* Optionnel : pour que l'image reste fixe lors du scroll */
@@ -335,7 +335,7 @@ a {
 }
 
 .creationmetheoteque-body{
-  background-image: url('../assets/img/8.jpg');
+  background-image: url('../../assets/img/1.jpg');
   background-size: cover;  /* L'image couvre toute la surface disponible */
   background-position:  center;  /* L'image commence en haut et est centrée horizontalement */
   background-attachment: fixed;  /* Optionnel : pour que l'image reste fixe lors du scroll */
@@ -362,12 +362,12 @@ a {
 }
 
 .detailmetheoteque-body{
-background-image: url('../../assets/img/5.png');
-background-size: cover;  /* L'image couvre toute la surface disponible */
-background-position:  center;  /* L'image commence en haut et est centrée horizontalement */
-background-attachment: fixed;  /* Optionnel : pour que l'image reste fixe lors du scroll */
-height: 100vh;  /* Assure que l'élément occupe toute la hauteur de l'écran */
-margin: 0;  /* Enlève les marges par défaut du body */
+  background-image: url('../../assets/img/1.jpg');
+  background-size: cover;  /* L'image couvre toute la surface disponible */
+  background-position:  center;  /* L'image commence en haut et est centrée horizontalement */
+  background-attachment: fixed;  /* Optionnel : pour que l'image reste fixe lors du scroll */
+  height: 100vh;  /* Assure que l'élément occupe toute la hauteur de l'écran */
+  margin: 0;  /* Enlève les marges par défaut du body */
 }
 
 .body-connexion{

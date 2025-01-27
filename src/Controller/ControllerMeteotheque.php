@@ -124,6 +124,15 @@ class ControllerMeteotheque extends GenericController {
     }
 
     public static function setFavori(){
+        $page = $_GET['page']??'readAll';
+        $controller="meteotheque";
+        $login =$_GET['login'];
+        if(isset($login)){
+            if ($page=='read'){
+                $page = "read&login=$login";
+                $controller="utilisateur";
+            }
+        }
         if ($_GET['id_meteotheque']){
             $id_meteotheque = $_GET['id_meteotheque'];
             if(ConnexionUtilisateur::estConnecte()){
@@ -136,10 +145,10 @@ class ControllerMeteotheque extends GenericController {
                         if(!$VerifFavori){
                             $favori = (new Favoris($id_meteotheque,ConnexionUtilisateur::getLoginUtilisateurConnecte()));
                             (new FavorisRepository())->sauvegarder($favori);
-                            self::rediriger("../web/frontController.php?action=readAll&controller=meteotheque", "", "");
+                            self::rediriger("../web/frontController.php?action=$page&controller=$controller", "", "");
                         } else {
                             (new FavorisRepository())->deleteWhereMultiple($conditions);
-                            self::rediriger("../web/frontController.php?action=readAll&controller=meteotheque", "", "");
+                            self::rediriger("../web/frontController.php?action=$page&controller=$controller", "", "");
                         }
                     } elseif(!$estPrive){
                         $conditions = ['utilisateur' => ConnexionUtilisateur::getLoginUtilisateurConnecte(),'id_meteotheque' => $id_meteotheque];
@@ -147,22 +156,22 @@ class ControllerMeteotheque extends GenericController {
                         if(!$VerifFavori){
                             $favori = (new Favoris($id_meteotheque,ConnexionUtilisateur::getLoginUtilisateurConnecte()));
                             (new FavorisRepository())->sauvegarder($favori);
-                            self::rediriger("../web/frontController.php?action=readAll&controller=meteotheque", "success", "La meteotheque a ete mis en favori !");
+                            self::rediriger("../web/frontController.php?action=$page&controller=$controller", "", "");
                         } else {
                             (new FavorisRepository())->deleteWhereMultiple($conditions);
-                            self::rediriger("../web/frontController.php?action=readAll&controller=meteotheque", "success", "Favori retirer");
+                            self::rediriger("../web/frontController.php?action=$page&controller=$controller", "", "");
                         }
                     } else {
-                        self::rediriger("../web/frontController.php?action=readAll&controller=meteotheque", "warning", "Vous n'avez pas les permissions.");
+                        self::rediriger("../web/frontController.php?action=$page&controller=$controller", "warning", "Vous n'avez pas les permissions.");
                     }
                 } else {
-                    self::rediriger("../web/frontController.php?action=readAll&controller=meteotheque", "warning", "La meteotheque n'existe pas.");
+                    self::rediriger("../web/frontController.php?action=$page&controller=$controller", "warning", "La meteotheque n'existe pas.");
                 } 
             } else {
-                self::rediriger("../web/frontController.php?action=readAll&controller=meteotheque", "warning", "Veuillez vous connecter.");
+                self::rediriger("../web/frontController.php?action=$page&controller=readAll", "warning", "Veuillez vous connecter.");
             }
         } else {
-            self::rediriger("../web/frontController.php?action=readAll&controller=meteotheque", "warning", "Veuillez choisir une meteotheque.");
+            self::rediriger("../web/frontController.php?action=$page&controller=$controller", "warning", "Veuillez choisir une meteotheque.");
         }
     }
 
