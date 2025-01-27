@@ -111,29 +111,27 @@ class ControllerStation extends GenericController {
                 $valeur_lieu = 'null';
         }
 
-        /*    */
-        $queryString = trim($_GET['valeur-date'], ',');
-
-        $values = explode(',', $queryString);
-
+ 
         switch ($temporalite) {
             case 'semaine':
-                $valeur_date = $values[1];
+                $valeur_date = $_GET['semaine-choisi'] ?? 'null';
                 break;
-            case 'mois':
-                $valeur_date = $values[0];
+            case "mois":
+                $valeur_date = $_GET['mois-choisi'] ?? '2017-07';
                 break;
-            case 'saison':
-                $valeur_date = $values[2];
+            case "saison":
+                $valeur_date = $_GET['saison-choisi'] ?? 'null';
                 break;
             default:
-            $valeur_date = 'null';
+                $valeur_date = 'null';
         }
+        
+        
 
         $annee = $_GET['annee-type'];
         $valeurs= (new MeteoRepository())->fetchMeteoDataSemaine($annee,$temporalite,$typee,$valeur_lieu,$valeur_date);
         $stations = (new StationRepository())->selectAll();
-        self::afficheVue('station/test.php', ['stations' => $stations], 'Formulaire meteotheque');
+        self::afficheVue('station/test.php', ['valeurs' => $valeurs], 'Formulaire meteotheque');
     }
 /*
     public static function semaine(){

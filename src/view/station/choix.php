@@ -21,6 +21,9 @@
             if (intervalType) {
                 document.getElementById(`${intervalType}-inputs`).style.display = 'block';
             }
+
+            // Mettre à jour la valeur du type d'intervalle dans l'input caché
+            document.getElementById('type_localisation').value = intervalType;
         }
     </script>
 </head>
@@ -29,6 +32,7 @@
     <form class="meteo-form" action="../web/frontController.php" method="get">
 
         <!-- Champ caché pour stocker le type -->
+        <input type="hidden" id="type_localisation" name="type_localisation" value="">
         <input type="hidden" id="controller" name="controller" value="station">
         <input type="hidden" id="action" name="action" value="choixx">
 

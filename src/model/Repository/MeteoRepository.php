@@ -156,15 +156,17 @@ class MeteoRepository {
                 $endDate->modify('+6 days');
                 $startDateString = $startDate->format('Y-m-d');
                 $endDateString = $endDate->format('Y-m-d');
-                $url2 = "https://public.opendatasoft.com/api/explore/v2.1/catalog/datasets/donnees-synop-essentielles-omm/records?select=AVG(tend)%20AS%20avg_variation_pression_3h%2CAVG(ff)%20AS%20avg_vitesse_vent%2CAVG(tc)%20AS%20avg_temperature%2CAVG(u)%20AS%20avg_humidite%2CAVG(vv)%20AS%20avg_visibilite_horizontale%2CAVG(n)%20AS%20avg_nebulosite_totale%2CAVG(pres)%20AS%20avg_pression_station%2CAVG(niv_bar)%20AS%20avg_niveau_barometrique%2Cdate%2Cnumer_sta&where=$type_defini%20date%20IN%20[%27$startDateString%27..%27$endDateString%27]";
+                $url2 = "https://public.opendatasoft.com/api/explore/v2.1/catalog/datasets/donnees-synop-essentielles-omm/records?select=tend%20AS%20variation_pression_3h%2Cff%20AS%20vitesse_vent%2Ctc%20AS%20temperature%2Cu%20AS%20humidite%2Cvv%20AS%20visibilite_horizontale%2Cn%20AS%20nebulosite_totale%2Cpres%20AS%20pression_station%2Cniv_bar%20AS%20niveau_barometrique%2Ccod_tend%20AS%20type_tendance_barometrique%2Cdate%2Cnumer_sta&where=$type_defini%20date%20IN%20[%27$startDateString%27..%27$endDateString%27]";
+                
                 break;
+
             case 'mois':
                 $startDate = new \DateTime($valeur_date . '-01');
                 $endDate = new \DateTime($valeur_date . '-01');
                 $endDate->modify('last day of this month');
                 $startDateString = $startDate->format('Y-m-d');
                 $endDateString = $endDate->format('Y-m-d');
-                $url2 = "https://public.opendatasoft.com/api/explore/v2.1/catalog/datasets/donnees-synop-essentielles-omm/records?select=AVG(tend)%20AS%20avg_variation_pression_3h%2CAVG(ff)%20AS%20avg_vitesse_vent%2CAVG(tc)%20AS%20avg_temperature%2CAVG(u)%20AS%20avg_humidite%2CAVG(vv)%20AS%20avg_visibilite_horizontale%2CAVG(n)%20AS%20avg_nebulosite_totale%2CAVG(pres)%20AS%20avg_pression_station%2CAVG(niv_bar)%20AS%20avg_niveau_barometrique%2Cdate%2Cnumer_sta&where=$type_defini%20date%20IN%20[%27$startDateString%27..%27$endDateString%27]";
+                $url2 = "https://public.opendatasoft.com/api/explore/v2.1/catalog/datasets/donnees-synop-essentielles-omm/records?select=tend%20AS%20variation_pression_3h%2Cff%20AS%20vitesse_vent%2Ctc%20AS%20temperature%2Cu%20AS%20humidite%2Cvv%20AS%20visibilite_horizontale%2Cn%20AS%20nebulosite_totale%2Cpres%20AS%20pression_station%2Cniv_bar%20AS%20niveau_barometrique%2Ccod_tend%20AS%20type_tendance_barometrique%2Cdate%2Cnumer_sta&where=$type_defini%20date%20IN%20[%27$startDateString%27..%27$endDateString%27]";
                 break; 
             case 'saison':
                 list($year, $seasonName) = explode('-', $valeur_date);
@@ -186,7 +188,7 @@ class MeteoRepository {
                 $startDateString = $startDate->format('Y-m-d');
                 $endDateString = $endDate->format('Y-m-d');
 
-                $url2 = "https://public.opendatasoft.com/api/explore/v2.1/catalog/datasets/donnees-synop-essentielles-omm/records?select=AVG(tend)%20AS%20avg_variation_pression_3h%2CAVG(ff)%20AS%20avg_vitesse_vent%2CAVG(tc)%20AS%20avg_temperature%2CAVG(u)%20AS%20avg_humidite%2CAVG(vv)%20AS%20avg_visibilite_horizontale%2CAVG(n)%20AS%20avg_nebulosite_totale%2CAVG(pres)%20AS%20avg_pression_station%2CAVG(niv_bar)%20AS%20avg_niveau_barometrique%2Cdate%2Cnumer_sta&where=$type_defini%20date%20IN%20[%27$startDateString%27..%27$endDateString%27]";
+                $url2 = "https://public.opendatasoft.com/api/explore/v2.1/catalog/datasets/donnees-synop-essentielles-omm/records?select=tend%20AS%20variation_pression_3h%2Cff%20AS%20vitesse_vent%2Ctc%20AS%20temperature%2Cu%20AS%20humidite%2Cvv%20AS%20visibilite_horizontale%2Cn%20AS%20nebulosite_totale%2Cpres%20AS%20pression_station%2Cniv_bar%20AS%20niveau_barometrique%2Ccod_tend%20AS%20type_tendance_barometrique%2Cdate%2Cnumer_sta&where=$type_defini%20date%20IN%20[%27$startDateString%27..%27$endDateString%27]";
                 break; 
 
             case 'annee':
@@ -194,7 +196,7 @@ class MeteoRepository {
                 $endDate = new \DateTime("$annee-12-31");
                 $startDateString = $startDate->format('Y-m-d');
                 $endDateString = $endDate->format('Y-m-d');
-                $url2 = "https://public.opendatasoft.com/api/explore/v2.1/catalog/datasets/donnees-synop-essentielles-omm/records?select=AVG(tend)%20AS%20avg_variation_pression_3h%2CAVG(ff)%20AS%20avg_vitesse_vent%2CAVG(tc)%20AS%20avg_temperature%2CAVG(u)%20AS%20avg_humidite%2CAVG(vv)%20AS%20avg_visibilite_horizontale%2CAVG(n)%20AS%20avg_nebulosite_totale%2CAVG(pres)%20AS%20avg_pression_station%2CAVG(niv_bar)%20AS%20avg_niveau_barometrique%2Cdate%2Cnumer_sta&where=$type_defini%20date%20IN%20[%27$startDateString%27..%27$endDateString%27]";
+                $url2 = "https://public.opendatasoft.com/api/explore/v2.1/catalog/datasets/donnees-synop-essentielles-omm/records?select=tend%20AS%20variation_pression_3h%2Cff%20AS%20vitesse_vent%2Ctc%20AS%20temperature%2Cu%20AS%20humidite%2Cvv%20AS%20visibilite_horizontale%2Cn%20AS%20nebulosite_totale%2Cpres%20AS%20pression_station%2Cniv_bar%20AS%20niveau_barometrique%2Ccod_tend%20AS%20type_tendance_barometrique%2Cdate%2Cnumer_sta&where=$type_defini%20date%20IN%20[%27$startDateString%27..%27$endDateString%27]";
                 break;   
         }
 

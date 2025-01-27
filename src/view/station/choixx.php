@@ -48,6 +48,7 @@
         <input type="hidden" id="query" name="query" value="<?php echo htmlspecialchars($queryString); ?>">
         <input type="hidden" name="de" value="<?php echo htmlspecialchars($queryString); ?>">
         <input type="hidden" name="action" value="test">
+        <input type="hidden" name="type2" value='<?php echo $_GET["mois"]; ?>'>
         <input type="hidden" name="controller" value="station">
 
         <!-- Location Type Selection -->
@@ -130,14 +131,11 @@
 
         <!-- Additional Hidden Inputs -->
         <input type="hidden" id="type_localisation" name="type_localisation" value="<?php echo $selectedType; ?>">
-        <input type="hidden" name="valeur-date" value="<?php 
-            $dateValues = [];
-            if (isset($_GET['mois'])) $dateValues[] = $_GET['mois'];
-            if (isset($_GET['semaine'])) $dateValues[] = $_GET['semaine'];
-            if (isset($_GET['saison'])) $dateValues[] = $_GET['saison'];
-            echo implode(',', $dateValues);
-        ?>">
+        <input type="hidden" name="mois-choisi" value="<?php echo $_GET['mois']; ?>">
+        <input type="hidden" name="semaine-choisi" value="<?php echo $_GET['semaine']; ?>">
+        <input type="hidden" name="saison-choisi" value="<?php echo $_GET['saison']; ?>">
         <input type="hidden" name="annee-type" value="<?php echo isset($_GET['annee']) ? $_GET['annee'] : ''; ?>">
+        
     </form>
 </body>
 </html>
