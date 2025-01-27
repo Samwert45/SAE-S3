@@ -127,11 +127,9 @@ class ControllerMeteotheque extends GenericController {
         $page = $_GET['page']??'readAll';
         $controller="meteotheque";
         $login =$_GET['login'];
-        if(isset($login)){
-            if ($page=='read'){
-                $page = "read&login=$login";
-                $controller="utilisateur";
-            }
+        if(isset($login) && $page=='read'){
+            $page = "read&login=$login";
+            $controller="utilisateur";
         }
         if ($_GET['id_meteotheque']){
             $id_meteotheque = $_GET['id_meteotheque'];
