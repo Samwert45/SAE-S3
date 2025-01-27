@@ -122,8 +122,6 @@ abstract class AbstractRepository{
         
         $query = "INSERT INTO $nomTable ($columns) VALUES ($placeholders)";
 
-        echo "$query";
-        var_dump($params);
         $pdoStatement = $pdo->prepare($query);
         $pdoStatement->execute($params);
     }
