@@ -21,7 +21,7 @@
 
         /* Style du formulaire */
         form {
-            background-color: #ffffff;
+            background-color: #222;
             padding: 30px;
             border-radius: 8px;
             box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
@@ -44,7 +44,7 @@
         input[type="week"],
         input[type="month"],
         select {
-            width: 100%;
+            width: 90%;
             padding: 10px;
             margin-top: 5px;
             border: 1px solid #ddd;
@@ -57,12 +57,12 @@
         }
 
         select:focus, input:focus {
-            border-color: #4CAF50;
+            border-color: #b37400;
             outline: none;
         }
 
         button {
-            background-color: #4CAF50;
+            background-color: #b37400;
             color: white;
             padding: 12px 20px;
             border: none;
@@ -73,7 +73,7 @@
         }
 
         button:hover {
-            background-color: #45a049;
+            background-color:rgb(150, 98, 3);
         }
 
         .date-inputs {
@@ -335,7 +335,7 @@
     });
     </script>
 </head>
-<body>
+<body class="body-updatemeteotheque">
     <div class="toutsss">
     <h1>Modification de la Météothèque</h1>
     <form action="../web/frontController.php?action=updated&controller=meteotheque" method="post">

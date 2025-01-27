@@ -49,18 +49,34 @@ if (isset($_GET['date'])) {
 <div class="graphes">
     <canvas id="humidityChart2"></canvas>
     <?php
-    $labels2 = [];
-    $values2 = [];
-    for ($i = 1; $i <= 7; $i++) {
-        $timestamp = strtotime($stationpardate[$i][1]);
-        $labels2[] = date("l", $timestamp);
-        if (isset($stationpardate[$i][0])) {
-   $values2[] = $stationpardate[$i][0]->getHumidite() ?? 0;
-} else {
-   $values2[] = 0;
-}
+$labels2 = [];
+$values2 = [];
+
+$joursEnFrancais = array(
+    'Monday' => 'Lundi',
+    'Tuesday' => 'Mardi',
+    'Wednesday' => 'Mercredi',
+    'Thursday' => 'Jeudi',
+    'Friday' => 'Vendredi',
+    'Saturday' => 'Samedi',
+    'Sunday' => 'Dimanche'
+);
+
+$dateDepart = strtotime($stationpardate[1][1]);
+// On commence par aujourd'hui et on va jusqu à J+6
+for ($i = 0; $i < 7; $i++) {
+    $timestamp = strtotime("+$i days", $dateDepart);
+    $jourEnAnglais = date("l", $timestamp);
+    // Traduire le jour en français
+    $labels2[] = $joursEnFrancais[$jourEnAnglais];
+    
+    if (isset($stationpardate[$i+1][0])) {
+        $values2[] = $stationpardate[$i+1][0]->getPression() ?? 0;
+    } else {
+        $values2[] = 0;
     }
-    ?>
+}
+?>
     <script>
         const labels2 = <?php echo json_encode($labels2); ?>;
         const data2 = <?php echo json_encode($values2); ?>;
@@ -70,14 +86,14 @@ if (isset($_GET['date'])) {
             data: {
                 labels: labels2,
                 datasets: [{
-                    label: 'Humidité (%)',
+                    label: 'Pression (Pa)',
                     data: data2,
                     fill: false,
                     borderColor: 'rgb(173, 88, 19)',
-                    tension: 0.3,
+                    tension: 0.0,
                     pointBackgroundColor: 'rgb(173, 88, 19)',
                     pointBorderColor: '#000',
-                    pointRadius: 5
+                    pointRadius: 4
                 }]
             },
             options: {
@@ -96,11 +112,36 @@ if (isset($_GET['date'])) {
                     }
                 },
                 scales: {
-                    x: { title: { display: true, text: 'Mois' } },
+                    x: { 
+                        title: { 
+                            display: true, 
+                            text: 'Jours',
+                            color: 'white',
+                            font: {
+                                size: 14,
+                                weight: 'bold'
+                            }
+                        },
+                        ticks: {
+                            color: 'white'
+                        }
+                    },
+
                     y: {
-                        title: { display: true, text: 'Humidité (%)' },
-                        min: Math.min(...data2) - 1,
-                        max: Math.max(...data2) + 1,
+                        title: { 
+                            display: true,  
+                            text: 'Pression (Pa)',
+                            color: 'white',
+                            font: {
+                                size: 14,
+                                weight: 'bold'
+                            }
+                        },
+                        ticks: {
+                            color: 'white'
+                        },
+                        min: Math.min(...data2) - 10,
+                        max: Math.max(...data2) + 2,
                         beginAtZero: false
                     }
                 }
@@ -113,19 +154,41 @@ if (isset($_GET['date'])) {
 
 <div class="graphes">
     <canvas id="getTemperature"></canvas>
+    <div class="graphes">
+    <canvas id="getTemperature"></canvas>
     <?php
-    $labels3 = [];
-    $values3 = [];
-    for ($i = 1; $i <= 7; $i++) {
-        $timestamp = strtotime($stationpardate[$i][1]);
-        $labels3[] = date("l", $timestamp);
-        if(isset($stationpardate[$i][0])){
-        $values3[] = $stationpardate[$i][0]->getTemperature()??0;
-    }else{
+$labels3 = [];
+$values3 = [];
+
+// On récupère la date de départ à partir du premier élément
+$dateDepart = strtotime($stationpardate[1][1]);
+
+for ($i = 0; $i < 7; $i++) {
+    // On ajoute i jours à partir de la date de départ
+    $timestamp = strtotime("+$i days", $dateDepart);
+    $jourEnAnglais = date("l", $timestamp);
+    
+    // Traduire les jours en français
+    $joursEnFrancais = array(
+        'Monday' => 'Lundi',
+        'Tuesday' => 'Mardi',
+        'Wednesday' => 'Mercredi',
+        'Thursday' => 'Jeudi',
+        'Friday' => 'Vendredi',
+        'Saturday' => 'Samedi',
+        'Sunday' => 'Dimanche'
+    );
+    
+    $labels3[] = $joursEnFrancais[$jourEnAnglais];
+    
+    if(isset($stationpardate[$i+1][0])){
+        $values3[] = $stationpardate[$i+1][0]->getTemperature() ?? 0;
+    } else {
         $values3[] = 0;
     }
-    }
-    ?>
+}
+?>
+</div>
     <script>
         const labels3 = <?php echo json_encode($labels3); ?>;
         const data3 = <?php echo json_encode($values3); ?>;
@@ -135,14 +198,14 @@ if (isset($_GET['date'])) {
             data: {
                 labels: labels3,
                 datasets: [{
-                    label: 'Température (C°)',
+                    label: 'Température (°C)',
                     data: data3,
                     fill: false,
                     borderColor: 'rgb(173, 19, 19)',
-                    tension: 0.3,
+                    tension: 0.0,
                     pointBackgroundColor: 'rgb(173, 19, 19)',
                     pointBorderColor: '#000',
-                    pointRadius: 5
+                    pointRadius: 4
                 }]
             },
             options: {
@@ -161,12 +224,35 @@ if (isset($_GET['date'])) {
                     }
                 },
                 scales: {
-                    x: { title: { display: true, text: 'Mois' } },
+                    x: { 
+                        title: { 
+                            display: true, 
+                            text: 'Jours',
+                            color: 'white',
+                            font: {
+                                size: 14,
+                                weight: 'bold'
+                            }
+                        },
+                        ticks: {
+                            color: 'white'
+                        }
+                    },
                     y: {
-                        title: { display: true, text: 'Humidité (%)' },
-                        min: Math.min(...data3) - 1,
-                        max: Math.max(...data3) + 1,
-                        beginAtZero: false
+                        title: { 
+                            display: true, 
+                            text: 'Température (°C)',
+                            color: 'white',
+                            font: {
+                                size: 14,
+                                weight: 'bold'
+                            }
+                        },
+                        ticks: {
+                            color: 'white'
+                        },
+                        min: Math.min(...data3) - 5,
+                        max: Math.max(...data3) + 5
                     }
                 }
             }
@@ -234,7 +320,7 @@ if (isset($_GET['date'])) {
         $values5 = 0;
     for ($i = 7; $i >= 1; $i--) {
         if (isset($stationpardate[$i][0])) {
-            $values5 = $values5 + $stationpardate[$i][0]->getPression() ?? 0;
+            $values5 = $values5 + $stationpardate[$i][0]->getHumidite() ?? 0;
         } else {
             $values5 = 0 + $values5;
         }
@@ -250,7 +336,7 @@ if (isset($_GET['date'])) {
         const configPie = {
             type: 'doughnut',
             data: {
-                labels: ['Pression (Pascal)', 'Reste'],
+                labels: ['Humidité (%)', 'Reste'],
                 datasets: [{
                     data: [singleValue, remainingValue],
                     backgroundColor: ['rgb(173, 88, 19)', 'rgb(230, 230, 230)'],
@@ -320,38 +406,37 @@ if (isset($_GET['date'])) {
 <div class="graphes">
     <canvas id="VitesseVentChart"></canvas>
     <?php
-    $timestamp = strtotime($stationpardate[1][1]);
+$labels5 = [];
+$values5 = [];
+
+// On récupère la date de départ à partir du premier élément
+$dateDepart = strtotime($stationpardate[1][1]);
+
+for ($i = 0; $i < 7; $i++) {
+    // On ajoute i jours à partir de la date de départ
+    $timestamp = strtotime("+$i days", $dateDepart);
     $jourEnAnglais = date("l", $timestamp);
-
-    $timestamp2 = strtotime($stationpardate[2][1]);
-    $jourEnAnglais2 = date("l", $timestamp2);
-
-    $timestamp3 = strtotime($stationpardate[3][1]);
-    $jourEnAnglais3 = date("l", $timestamp3);
-
-    $timestamp4 = strtotime($stationpardate[4][1]);
-    $jourEnAnglais4 = date("l", $timestamp4);
-
-    $timestamp5 = strtotime($stationpardate[5][1]);
-    $jourEnAnglais5 = date("l", $timestamp5);
-
-    $timestamp6 = strtotime($stationpardate[6][1]);
-    $jourEnAnglais6 = date("l", $timestamp6);
-
-    $timestamp7 = strtotime($stationpardate[7][1]);
-    $jourEnAnglais7 = date("l", $timestamp7);
-
-    // Inversion des tableaux
-    $labels5 = [$jourEnAnglais7, $jourEnAnglais6, $jourEnAnglais5, $jourEnAnglais4, $jourEnAnglais3, $jourEnAnglais2, $jourEnAnglais];
-    $values5 = [];
-for ($i = 7; $i >= 1; $i--) {
-    if (isset($stationpardate[$i][0])) {
-        $values5[] = $stationpardate[$i][0]->getVitesseVent() ?? 0;
+    
+    // Traduire les jours en français
+    $joursEnFrancais = array(
+        'Monday' => 'Lundi',
+        'Tuesday' => 'Mardi',
+        'Wednesday' => 'Mercredi',
+        'Thursday' => 'Jeudi',
+        'Friday' => 'Vendredi',
+        'Saturday' => 'Samedi',
+        'Sunday' => 'Dimanche'
+    );
+    
+    $labels5[] = $joursEnFrancais[$jourEnAnglais];
+    
+    if(isset($stationpardate[$i+1][0])){
+        $values5[] = $stationpardate[$i+1][0]->getVitesseVent() ?? 0;
     } else {
         $values5[] = 0;
     }
 }
-    ?>
+?>
     <script>
         const labels5 = <?php echo json_encode($labels5); ?>;
         const data5 = <?php echo json_encode($values5); ?>;
@@ -361,14 +446,14 @@ for ($i = 7; $i >= 1; $i--) {
             data: {
                 labels: labels5,
                 datasets: [{
-                    label: 'Vitesse de Vent (Klm/h)',
+                    label: 'Vitesse de Vent (Km/h)',
                     data: data5,
                     fill: false,
                     borderColor: 'rgb(140, 39, 160)',
-                    tension: 0.3,
+                    tension: 0.0,
                     pointBackgroundColor: 'rgb(140, 39, 160)',
                     pointBorderColor: '#000',
-                    pointRadius: 5
+                    pointRadius: 4
                 }]
             },
             options: {
@@ -390,13 +475,29 @@ for ($i = 7; $i >= 1; $i--) {
                     x: {
                         title: {
                             display: true,
-                            text: 'Mois'
+                            text: 'Jours',
+                            color: 'white',
+                            font: {
+                                size: 14,
+                                weight: 'bold'
+                            }
+                        },
+                        ticks: {
+                            color: 'white'
                         }
                     },
                     y: {
                         title: {
                             display: true,
-                            text: 'Vitesse du Vent (Klm/h)'
+                            text: 'Vitesse du Vent (Km/h)',
+                            color: 'white',
+                            font: {
+                                size: 14,
+                                weight: 'bold'
+                            }
+                        },
+                        ticks: {
+                            color: 'white'
                         },
                         min: Math.min(...data5) - 1,
                         max: Math.max(...data5) + 1,
