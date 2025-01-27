@@ -141,8 +141,7 @@ class ControllerUtilisateur extends GenericController{
     }
 
     public static function deconnecter(){
-        $login = $_GET['login'] ?? null;
-        if ($login){
+        if (ConnexionUtilisateur::estConnecte()){
             ConnexionUtilisateur::deconnecter();
             self::rediriger("../web/frontController.php?action=readAll&controller=station", "success", "L'utilisateur a été déconnecter !");
         }
