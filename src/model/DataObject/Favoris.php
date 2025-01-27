@@ -28,8 +28,8 @@ class Favoris extends AbstractDataObject{
 
     public function formatTableau(): array {
         return [
-            'idMeteotheque' => $this->idMeteotheque,
-            'utilisateur' => $this->utilisateur,
+            'id_meteothequeTag' => $this->idMeteotheque,
+            'utilisateurTag' => $this->utilisateur,
         ];
     }
 }

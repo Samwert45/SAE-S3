@@ -8,6 +8,7 @@ foreach($meteotheques as $meteotheque){
     if ($estPrive && ConnexionUtilisateur::estUtilisateur($meteotheque->getUtilisateur()) || ConnexionUtilisateur::estAdministrateur()){
         echo '<div class="meteotheque">
         <h3 class="h3metheoteque">'.$titre.'</h3>
+        <a class="ametheoteque" href="../web/frontController.php?action=setFavori&controller=meteotheque&id_meteotheque=' . $UrlID . '">Fav</a>
         <p class="pmetheoteque">Localisation : '.htmlspecialchars($meteotheque->getLocalisation()).'</p>
         <p class="pmetheoteque">Date debut : '.htmlspecialchars($meteotheque->getDateDebut()).'</p>
         <p class="pmetheoteque">Date fin : '.htmlspecialchars($meteotheque->getDateFin()).'</p>
@@ -18,6 +19,7 @@ foreach($meteotheques as $meteotheque){
     } else if (!$estPrive){
         echo '<div class="meteotheque">
         <h3 class="h3metheoteque">'.$titre.'</h3>
+        <a class="ametheoteque" href="../web/frontController.php?action=setFavori&controller=meteotheque&id_meteotheque=' . $UrlID . '">Fav</a>
         <p class="pmetheoteque">Localisation : '.htmlspecialchars($meteotheque->getLocalisation()).'</p>
         <p class="pmetheoteque">Date debut : '.htmlspecialchars($meteotheque->getDateDebut()).'</p>
         <p class="pmetheoteque">Date fin : '.htmlspecialchars($meteotheque->getDateFin()).'</p>

@@ -3,7 +3,7 @@ namespace App\SAE3\model\Repository;
 
 use App\SAE3\model\DataObject\Favoris;
 
-class FavoriRepository extends AbstractRepository {
+class FavorisRepository extends AbstractRepository {
 
     // Méthode pour construire un objet Favori depuis un tableau associatif
     public function construire(array $favoriFormatTableau): Favoris {

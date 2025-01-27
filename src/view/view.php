@@ -22,6 +22,7 @@
                             $login = ConnexionUtilisateur::getLoginUtilisateurConnecte();
                             echo "<li><a href='../web/frontController.php?action=read&controller=utilisateur&login=$login'><img src='../web/assets/img/user-icon.png'></a></li>";
                             echo "<li><a href='../web/frontController.php?action=deconnecter&controller=utilisateur&login=$login'><img src='../web/assets/img/exit-icon.png'></a></li>";
+                            echo '<a class="ametheoteque" href="../web/frontController.php?action=AllFavori&controller=meteotheque">Fav</a>';
                         }
                     ?>
                 </ul>

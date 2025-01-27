@@ -35,7 +35,33 @@ abstract class AbstractRepository{
         }
         
         return $table;
-    }   
+    }
+    
+    public function selectAllWhereMultiple(array $conditions): array {
+        $pdo = DatabaseConnection::getPdo();
+        $nomTable = $this->getNomTable();
+        $table = [];
+    
+        $whereClauses = [];
+        $params = [];
+        foreach ($conditions as $colonne => $valeur) {
+            $whereClauses[] = "$colonne = :$colonne";
+            $params[$colonne] = $valeur;
+        }
+    
+        $whereClause = implode(" AND ", $whereClauses);
+        $query = "SELECT * FROM $nomTable WHERE $whereClause";
+    
+        $pdoStatement = $pdo->prepare($query);
+        $pdoStatement->execute($params);
+    
+        foreach ($pdoStatement as $objetFormatTableau) {
+            $table[] = $this->construire($objetFormatTableau);
+        }
+    
+        return $table;
+    }
+    
 
     protected abstract function construire(array $objetFormatTableau): AbstractDataObject;
 
@@ -44,7 +70,6 @@ abstract class AbstractRepository{
         $nomTable = $this->getNomTable();  
         $nomClePrimaire = $this->getNomClePrimaire();
         $sql = "SELECT * FROM $nomTable WHERE $nomClePrimaire = :valeurClePrimaire";
-
         $pdoStatement = $pdo->prepare($sql);
         $pdoStatement->execute(['valeurClePrimaire' => $valeurClePrimaire]);
 
@@ -66,6 +91,25 @@ abstract class AbstractRepository{
         ]);
        }
 
+       public function deleteWhereMultiple(array $conditions): void {
+        $pdo = DatabaseConnection::getPdo();
+        $nomTable = $this->getNomTable();
+    
+        $whereClauses = [];
+        $params = [];
+        foreach ($conditions as $colonne => $valeur) {
+            $whereClauses[] = "$colonne = :$colonne";
+            $params[$colonne] = $valeur;
+        }
+    
+        $whereClause = implode(" AND ", $whereClauses);
+        $query = "DELETE FROM $nomTable WHERE $whereClause";
+    
+        $pdoStatement = $pdo->prepare($query);
+        $pdoStatement->execute($params);
+    }
+    
+
     public function sauvegarder(AbstractDataObject $objet): void {
         $pdo = DatabaseConnection::getPdo();
         $nomTable = $this->getNomTable();
@@ -78,6 +122,8 @@ abstract class AbstractRepository{
         
         $query = "INSERT INTO $nomTable ($columns) VALUES ($placeholders)";
 
+        echo "$query";
+        var_dump($params);
         $pdoStatement = $pdo->prepare($query);
         $pdoStatement->execute($params);
     }
