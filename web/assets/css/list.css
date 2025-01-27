@@ -767,7 +767,9 @@ margin: 0;
   justify-content: space-around;
   flex-direction: row;
   margin: 1%;
+  
 }
+
 
 
 .graphes {
@@ -785,24 +787,35 @@ margin: 0;
   justify-content: space-evenly;
   width: 100%;
 }
-.da{ 
-
-  display: flex;
-  width: 100%;
+.da {
+  display: flex; /* Disposition en flexbox */
+  width: 100%; /* Occupe toute la largeur disponible */
+  background-color: #1e1e1e; /* Fond sombre */
+  border-radius: 8px; /* Coins arrondis pour un aspect moderne */
+  padding: 8px; /* Espacement interne pour un rendu propre */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3); /* Ombre subtile */
+  color: #f0f0f0; /* Texte clair pour un contraste optimal */
 }
 
 .db{ 
   display: flex;
   justify-content: space-evenly !important;
-  width: 90%;
-  max-height: 30vh;
-  margin-left: 10%;
+  width: 100%;
+  max-height: 50vh;
+  
+  
 }
 
-.dg{
-  display: flex;
-  justify-content: space-evenly;
+.dg {
+  display: flex; /* Disposition en flexbox */
+  justify-content: space-evenly; /* Distribution uniforme des éléments */
+  
+  padding: 10px; /* Espacement interne subtil pour une mise en page équilibrée */
+  border-radius: 8px; /* Coins arrondis pour un aspect élégant */
+ 
+  color: #e0e0e0; /* Texte clair pour un bon contraste */
 }
+
 
 .lesdeuxparagraphes{
   display: flex;
@@ -812,22 +825,41 @@ margin: 0;
 }
 
 .forecast-blocks {
-  background-color: #333;
-  border-radius: 8px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-  width: 40% !important;
-  text-align: center;
+  background-color: #1e1e1e; /* Couleur de fond sombre */
+  color: #f0f0f0; /* Texte clair pour un contraste élevé */
+  border-radius: 8px; /* Coins arrondis inchangés */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3); /* Ombre plus prononcée pour un effet sombre */
+  width: 40% !important; /* Dimensions conservées */
+  text-align: center; /* Alignement centré */
+  padding: 16px; /* Ajout d'un léger espacement interne */
 }
-
+#vitessevent{
+  display: flex;
+  justify-content: space-evenly;
+  background-color: #1e1e1e;
+  color: #e0e0e0;
+  display: flex;
+  justify-content: space-evenly;
+}
 #singleValueChart{
   display: block;
+  margin-top: 2%;
+  margin-bottom: 2%;
+  justify-content: space-evenly; /* Distribution uniforme des éléments */
+  background-color: #1e1e1e; /* Fond sombre pour respecter le thème */
+  padding: 10px; /* Espacement interne subtil pour une mise en page équilibrée */
+  border-radius: 8px; /* Coins arrondis pour un aspect élégant */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3); /* Ombre douce pour une meilleure lisibilité */
+  color: #e0e0e0; /* Texte clair pour un bon contraste */
   height: 250px !important;
-  
+  width: 400px !important;
+  margin-left: 3%;
 }
 
 .type{
   display: flex;
   width: 100%;
+  margin-left: 1%;
 }
 
 #cartedash{
@@ -908,11 +940,19 @@ margin: 0;
 
 
 .forecast-block {
-  background-color: #333;
-  border-radius: 8px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-  width: 350px !important;
-  text-align: center;
+  background-color: #1e1e1e; /* Couleur de fond sombre */
+  color: #f0f0f0; /* Texte clair pour contraste */
+  border-radius: 8px; /* Coins arrondis d'origine */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3); /* Ombre plus prononcée pour le sombre */
+  width: 32% !important; /* Dimensions conservées */
+  text-align: center; /* Alignement centré */
+  margin-right: 8%; /* Espace à droite conservé */
+  margin-top: 2%; /* Ajout d'un espacement interne subtil */
+}
+
+#nebulosite {
+  margin-left: 10%;
+ 
 }
 
 /* Titre du bloc */
@@ -961,6 +1001,7 @@ margin: 0;
   }
 
   #singleValueChart{
+    border: red 1px solid;
     width: 60% !important;
     height: 60% !important;
   }

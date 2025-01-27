@@ -1,6 +1,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <body class="body-dashboard">
 <div id="toutdashboard">
+    
 <div class="station-info-container">
     <h2 class="station-info-title">Informations sur la station</h2>
     <?php
@@ -305,7 +306,7 @@ for ($i = 0; $i < 7; $i++) {
 
     </div>
     
-<canvas id="singleValueChart" style="height: 300px; width: 300px;"></canvas>
+<canvas id="singleValueChart" ></canvas>
 <?php
     // Calcul de la moyenne d'humidité
     $values5 = 0;
@@ -317,7 +318,8 @@ for ($i = 0; $i < 7; $i++) {
         }
     }
     $values5 = $values5 / 7; // Moyenne calculée
-?><script>
+?>
+<script>
 // Récupération des données PHP
 const singleValue = <?php echo json_encode($values5); ?>;
 
@@ -349,11 +351,11 @@ const gaugeConfig = {
                 },
                 padding: {
                     top: 10, // Espace au-dessus du titre
-                    bottom: 10 // Espace en-dessous du titre
+                    bottom: 5 // Espace en-dessous du titre
                 }
             },
             legend: {
-                display: false // Masque la légende pour une jauge épurée
+                display: true // Masque la légende pour une jauge épurée
             },
             tooltip: {
                 callbacks: {
@@ -373,7 +375,7 @@ new Chart(ctx, gaugeConfig);
 
 
 
-<div class="forecast-block">
+<div class="forecast-block" id="nebulosite">
     <h2 class="forecast-title">Type de nébulosité</h2>
     <ul class="forecast-list">
     <?php
@@ -404,7 +406,7 @@ new Chart(ctx, gaugeConfig);
     
 </div>
 <div class="dg">
-<div class="graphes">
+<div class="graphes" id="vitessevent">
     <canvas id="VitesseVentChart"></canvas>
     <?php
 $labels5 = [];
