@@ -7,6 +7,7 @@ use App\SAE3\model\Repository\StationRepository;
 use App\SAE3\model\DataObject\Meteotheque;
 use App\SAE3\model\Repository\MeteothequeRepository;
 use App\SAE3\Lib\ConnexionUtilisateur;
+use App\SAE3\Lib\MeteothequeDefaut;
 use App\SAE3\Controller\GenericController;
 use App\SAE3\model\DataObject\Favoris;
 use App\SAE3\model\Repository\FavorisRepository;
@@ -28,7 +29,10 @@ class ControllerMeteotheque extends GenericController {
                     $dateDebut = new \DateTime($meteothequeChoisi->getDateDebut());
                     $dateFin = new \DateTime($meteothequeChoisi->getDateFin());
                     $DataMeteoJour = (new MeteoRepository())->fetchMeteoDataMeteotheque($meteothequeChoisi->getLocalisation(),$dateDebut->format('Y-m-d'),$dateFin->format('Y-m-d'),$meteothequeChoisi->getTypeLocalisation());
-                    self::afficheVue('meteotheque/details.php', ['meteotheque' => $meteothequeChoisi,'DataMeteotheque'=>$DataMeteoJour], 'Formulaire meteotheque');
+                    $DataMeteoJourT21 = array_filter($DataMeteoJour, function ($data) {
+                        return strpos($data['date'], 'T21') !== false;
+                    });
+                    self::afficheVue('meteotheque/details.php', ['meteotheque' => $meteothequeChoisi,'DataMeteotheque'=>$DataMeteoJourT21], 'Formulaire meteotheque');
                 } else {
                     self::rediriger("../web/frontController.php?action=readAll&controller=meteotheque", "warning", "Vous n'avez pas les permissions.");
                 }
@@ -174,6 +178,37 @@ class ControllerMeteotheque extends GenericController {
                 }
             }
             self::afficheVue('meteotheque/favoris.php', ['favoris' => $favoris], 'Liste favoris');
+        }
+    }
+
+    public static function defaut(){
+        if ($_GET['id_meteotheque']){
+            $id_meteotheque = $_GET['id_meteotheque'];
+            $MeteothequeSelected = (new MeteothequeRepository())->select($id_meteotheque);
+                if ($MeteothequeSelected && $MeteothequeSelected instanceof Meteotheque){
+                    $estPrive = $MeteothequeSelected->getPrive();
+                    if($estPrive && ConnexionUtilisateur::estUtilisateur($MeteothequeSelected->getUtilisateur()) || ConnexionUtilisateur::estAdministrateur()){
+                        if(MeteothequeDefaut::existe()){
+                            MeteothequeDefaut::supprimer();
+                            MeteothequeDefaut::enregistrer($id_meteotheque);
+                            self::rediriger("../web/frontController.php?action=readAll&controller=meteotheque", "success", "Meteotheque mis par defaut");
+                        } else {
+                            MeteothequeDefaut::enregistrer($id_meteotheque);
+                            self::rediriger("../web/frontController.php?action=readAll&controller=meteotheque", "success", "Meteotheque mis par defaut");
+                        }
+                    } elseif(!$estPrive){
+                        if(MeteothequeDefaut::existe()){
+                            MeteothequeDefaut::supprimer();
+                            MeteothequeDefaut::enregistrer($id_meteotheque);
+                        } else {
+                            MeteothequeDefaut::enregistrer($id_meteotheque);
+                        }
+                    } else {
+                        self::rediriger("../web/frontController.php?action=readAll&controller=meteotheque", "warning", "Vous n'avez pas les permissions.");
+                    }
+                } else {
+                    self::rediriger("../web/frontController.php?action=readAll&controller=meteotheque", "warning", "La meteotheque n'existe pas.");
+                }
         }
     }
 

@@ -9,6 +9,8 @@ $loader->addNamespace('App\SAE3', __DIR__ . '/../src');
 $loader->register();
 
 use App\SAE3\Controller\GenericController;
+use App\SAE3\Controller\ControllerMeteotheque;
+use App\SAE3\Lib\MeteothequeDefaut;
 
 // On recupère l'action passée dans l'URL
 
@@ -26,8 +28,11 @@ if (isset($_GET['controller'])){
     }else{
         GenericController::error("Veuillez mettre une action");
     }
-
-    } else {
-        GenericController::error("Controlleur non reconnu");
+} else {
+    if (MeteothequeDefaut::existe()){
+        $meteothequeDefaut = MeteothequeDefaut::lire();
+        $url = "../web/frontController.php?action=read&controller=meteotheque&id_meteotheque=$meteothequeDefaut";
+        header("Location: $url");
+    }
 }
 
