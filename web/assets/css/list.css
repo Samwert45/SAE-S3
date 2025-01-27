@@ -395,7 +395,7 @@ margin: 0;
 }
 
 .body-create{
-  background-image: url('../../assets/img/2.jpg');
+  background-image: url('../../assets/img//2.jpg');
   background-size: cover;  /* L'image couvre toute la surface disponible */
   background-position:  center;  /* L'image commence en haut et est centrée horizontalement */
   background-attachment: fixed;  /* Optionnel : pour que l'image reste fixe lors du scroll */
@@ -404,11 +404,7 @@ margin: 0;
 }
 
 .page-list{
-<<<<<<< Updated upstream
   background-image: url('../../assets/img/15.jpg');
-=======
-  background-image: url('../../assets/img/9.jpg');
->>>>>>> Stashed changes
   background-size: cover;  /* L'image couvre toute la surface disponible */
   background-position:  center;  /* L'image commence en haut et est centrée horizontalement */
   background-attachment: fixed;  /* Optionnel : pour que l'image reste fixe lors du scroll */
