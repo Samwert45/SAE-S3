@@ -35,7 +35,7 @@ if (isset($valeurs) && $valeurs !== null) {
           }
       </style>
   </head>
-  <body>
+  <body class='bodyrecherche'>
   
       <div class='weather-info'>
           <div class='temperature'>

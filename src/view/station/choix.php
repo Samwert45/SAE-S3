@@ -27,7 +27,7 @@
         }
     </script>
 </head>
-<body>
+<body class="bodyrecherche">
     <h1 class="meteo-form-title">Formulaire Météothèque</h1>
     <form class="meteo-form" action="../web/frontController.php" method="get">
 

@@ -110,7 +110,7 @@ header ul li a {
 
 header ul li a:hover {
   background-color: #555; /* Fond différent au survol */
-  color: #f0a500; /* Couleur de texte accentuée au survol */
+  color: #b37400; /* Couleur de texte accentuée au survol */
   transform: scale(1.1); /* Lien légèrement agrandi au survol */
 }
 
@@ -214,7 +214,7 @@ header ul li img:hover {
   transform: scale(1.05);
 }
 .station-card .btn:hover {
-  background-color: #da8f04; /* Jaune légèrement plus foncé */
+  background-color: #b37400; /* Jaune légèrement plus foncé */
   transform: scale(1.1);
 }
 .station-card .btn {
@@ -317,7 +317,16 @@ a {
   overflow: hidden;
 }
 .updatemetheoteque-body{
-  background-image: url('../../assets/img/.jpg');
+  background-image: url('../../assets/img/1.jpg');
+  background-size: cover;  /* L'image couvre toute la surface disponible */
+  background-position:  center;  /* L'image commence en haut et est centrée horizontalement */
+  background-attachment: fixed;  /* Optionnel : pour que l'image reste fixe lors du scroll */
+  height: 100vh;  /* Assure que l'élément occupe toute la hauteur de l'écran */
+  margin: 0;  /* Enlève les marges par défaut du body */
+}
+
+.bodyrecherche{
+  background-image: url('../../assets/img/10.jpg');
   background-size: cover;  /* L'image couvre toute la surface disponible */
   background-position:  center;  /* L'image commence en haut et est centrée horizontalement */
   background-attachment: fixed;  /* Optionnel : pour que l'image reste fixe lors du scroll */
@@ -326,7 +335,7 @@ a {
 }
 
 .creationmetheoteque-body{
-  background-image: url('../assets/img/8.jpg');
+  background-image: url('../../assets/img/1.jpg');
   background-size: cover;  /* L'image couvre toute la surface disponible */
   background-position:  center;  /* L'image commence en haut et est centrée horizontalement */
   background-attachment: fixed;  /* Optionnel : pour que l'image reste fixe lors du scroll */
@@ -353,12 +362,12 @@ a {
 }
 
 .detailmetheoteque-body{
-background-image: url('../../assets/img/5.png');
-background-size: cover;  /* L'image couvre toute la surface disponible */
-background-position:  center;  /* L'image commence en haut et est centrée horizontalement */
-background-attachment: fixed;  /* Optionnel : pour que l'image reste fixe lors du scroll */
-height: 100vh;  /* Assure que l'élément occupe toute la hauteur de l'écran */
-margin: 0;  /* Enlève les marges par défaut du body */
+  background-image: url('../../assets/img/1.jpg');
+  background-size: cover;  /* L'image couvre toute la surface disponible */
+  background-position:  center;  /* L'image commence en haut et est centrée horizontalement */
+  background-attachment: fixed;  /* Optionnel : pour que l'image reste fixe lors du scroll */
+  height: 100vh;  /* Assure que l'élément occupe toute la hauteur de l'écran */
+  margin: 0;  /* Enlève les marges par défaut du body */
 }
 
 .body-connexion{
@@ -380,7 +389,7 @@ margin: 0;  /* Enlève les marges par défaut du body */
 }
 
 .page-list{
-  background-image: url('../../assets/img/3.jpg');
+  background-image: url('../../assets/img/15.jpg');
   background-size: cover;  /* L'image couvre toute la surface disponible */
   background-position:  center;  /* L'image commence en haut et est centrée horizontalement */
   background-attachment: fixed;  /* Optionnel : pour que l'image reste fixe lors du scroll */
@@ -413,7 +422,7 @@ margin: 0;  /* Enlève les marges par défaut du body */
 }
 
 .region:hover {
-  fill: #ffcc00; /* Couleur de survol */
+  fill: #b37400; /* Couleur de survol */
   stroke: #333333; /* Optionnel : couleur du contour lors du survol */
   stroke-width: 2; /* Augmente l'épaisseur du contour lors du survol */
 }
@@ -1169,6 +1178,7 @@ margin: 0;  /* Enlève les marges par défaut du body */
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
   margin: 20px auto;
   padding: 15px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
   max-width: 600px;
 }
 
@@ -1195,15 +1205,20 @@ margin: 0;  /* Enlève les marges par défaut du body */
   font-size: 1em;
   text-decoration: none;
   color: #fff;
-  background-color: rgba(189, 130, 2, 0.8);
+  background-color: #cf8a09;
   border-radius: 5px;
   transition: background-color 0.3s ease;
 }
 
 .ametheoteque:hover {
-  background-color: rgba(240, 165, 0, 0.9);
+  background-color:#b37400;
   color: #fff;
   transform: scale(1.1); 
+}
+
+.meteotheque:hover {
+  transform: scale(1.02);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
 }
 
 /* Style pour petits écrans */
@@ -1246,7 +1261,7 @@ margin: 0;  /* Enlève les marges par défaut du body */
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: rgb(187, 145, 9);
+  background-color: rgba(240, 165, 0, 0.9);
   padding: 1%;
   width: 97vw;
   opacity: 75%;
@@ -1542,7 +1557,7 @@ margin: 0;  /* Enlève les marges par défaut du body */
 /* Bouton d'envoi */
 .ledeuxiemeboutton {
   padding: 12px 20px;
-  background-color: #da8f04;
+  background-color: rgba(240, 165, 0, 0.9);
   color: white;
   border: none;
   border-radius: 5px;
@@ -1672,7 +1687,7 @@ input[type="checkbox"] {
 }
 
 .region:hover {
-  fill: #ffcc00; /* Couleur de survol /
+  fill: #b37400; /* Couleur de survol /
   stroke: #333333; / Optionnel : couleur du contour lors du survol /
   stroke-width: 2; / Augmente l'épaisseur du contour lors du survol */
 }
@@ -1722,7 +1737,7 @@ input[type="checkbox"] {
 /* Labels et valeurs */
 .info-label {
   font-weight: bold;
-  color: #f5b642;
+  color: rgba(240, 165, 0, 0.9);
 }
 
 .info-value {

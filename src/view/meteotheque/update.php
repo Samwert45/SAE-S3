@@ -5,19 +5,107 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Formulaire Météothèque</title>
     <style>
+        h1 {
+            text-align: center;
+            color: #ffcc00;
+            margin-bottom: 20px;
+        }
+
+        .toutsss{
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+
+        }
+
+        /* Style du formulaire */
+        form {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 800px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        input[type="text"],
+        input[type="date"],
+        input[type="week"],
+        input[type="month"],
+        select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+
+        input[type="checkbox"] {
+            margin-top: 10px;
+        }
+
+        select:focus, input:focus {
+            border-color: #4CAF50;
+            outline: none;
+        }
+
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
         .date-inputs {
             display: none;
         }
+
         .date-inputs.active {
             display: block;
         }
-        .form-group {
-            margin-bottom: 15px;
+
+        .form-group small {
+            color: #888;
+            font-size: 14px;
         }
-        select, input {
-            padding: 5px;
-            margin: 5px 0;
+
+        /* Style des options d'intervalles */
+        #interval-type {
+            width: 100%;
         }
+
+        /* Style pour les options de localisation */
+        #region, #departement {
+            width: 100%;
+            padding: 10px;
+        }
+
+        /* Style de l'option personnalisée */
+        .form-group select,
+        .form-group input {
+            transition: all 0.3s ease-in-out;
+        }
+        
     </style>
     <script>
         function RegOuDept() {
@@ -248,6 +336,7 @@
     </script>
 </head>
 <body>
+    <div class="toutsss">
     <h1>Modification de la Météothèque</h1>
     <form action="../web/frontController.php?action=updated&controller=meteotheque" method="post">
         <div class="form-group">
@@ -383,5 +472,6 @@
 
         <button type="submit">Mettre à jour la météothèque</button>
     </form>
+            </div>
 </body>
 </html>
