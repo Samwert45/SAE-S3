@@ -285,93 +285,94 @@ for ($i = 0; $i < 7; $i++) {
             $forecastValue = "No data";
         }
         ?>
-        <li class="forecast-item">
-            <?php echo $jourEnAnglais; ?> : <span class="forecast-value"><?php echo $forecastValue; ?></span>
-        </li>
+      <li class="forecast-item">
+    <?php echo $jourEnAnglais; ?> : 
+    <?php if ($forecastValue === "Aucun nuage détecté"): ?>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="#f39c12" style="width: 1.5rem; height: 1rem;">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z" />
+        </svg>
+    <?php elseif ($forecastValue === "No data"): ?>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="#6b7280" style="width: 1.5rem; height: 1rem;">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 3.75h.008v.008H12v-.008Z" />
+        </svg>
+    <?php else: ?>
+        <span class="forecast-value"><?php echo $forecastValue; ?></span>
+    <?php endif; ?>
+</li>
+
     <?php } ?>
 </ul>
 
     </div>
-    <canvas id="singleValueChart"></canvas>
-    <?php
-        $timestamp = strtotime($stationpardate[1][1]);
-        $jourEnAnglais = date("l", $timestamp);
     
-        $timestamp2 = strtotime($stationpardate[2][1]);
-        $jourEnAnglais2 = date("l", $timestamp2);
-    
-        $timestamp3 = strtotime($stationpardate[3][1]);
-        $jourEnAnglais3 = date("l", $timestamp3);
-    
-        $timestamp4 = strtotime($stationpardate[4][1]);
-        $jourEnAnglais4 = date("l", $timestamp4);
-    
-        $timestamp5 = strtotime($stationpardate[5][1]);
-        $jourEnAnglais5 = date("l", $timestamp5);
-    
-        $timestamp6 = strtotime($stationpardate[6][1]);
-        $jourEnAnglais6 = date("l", $timestamp6);
-    
-        $timestamp7 = strtotime($stationpardate[7][1]);
-        $jourEnAnglais7 = date("l", $timestamp7);
-    
-        // Inversion des tableaux
-        $labels5 = [$jourEnAnglais7, $jourEnAnglais6, $jourEnAnglais5, $jourEnAnglais4, $jourEnAnglais3, $jourEnAnglais2, $jourEnAnglais];
-        $values5 = 0;
+<canvas id="singleValueChart" style="height: 300px; width: 300px;"></canvas>
+<?php
+    // Calcul de la moyenne d'humidité
+    $values5 = 0;
     for ($i = 7; $i >= 1; $i--) {
         if (isset($stationpardate[$i][0])) {
-            $values5 = $values5 + $stationpardate[$i][0]->getHumidite() ?? 0;
+            $values5 += $stationpardate[$i][0]->getHumidite() ?? 0;
         } else {
-            $values5 = 0 + $values5;
+            $values5 += 0;
         }
     }
-    $values5 = $values5 / 7;
+    $values5 = $values5 / 7; // Moyenne calculée
+?><script>
+// Récupération des données PHP
+const singleValue = <?php echo json_encode($values5); ?>;
 
-
-    ?>
-    <script>
-        const singleValue = <?php echo json_encode($values5); ?>;
-        const remainingValue = 100 - singleValue; // Complément pour le cercle
-
-        const configPie = {
-            type: 'doughnut',
-            data: {
-                labels: ['Humidité (%)', 'Reste'],
-                datasets: [{
-                    data: [singleValue, remainingValue],
-                    backgroundColor: ['rgb(173, 88, 19)', 'rgb(230, 230, 230)'],
-                    hoverBackgroundColor: ['rgb(139, 70, 15)', 'rgb(200, 200, 200)'],
-                    borderWidth: 1
-                }]
-            },
-            options: {
-                responsive: true,
-                plugins: {
-                    legend: {
-                        display: true,
-                        position: 'top',
-                        labels: {
-                            color: 'white',
-                            font: {
-                                size: 14,
-                                weight: 'bold'
-                            }
-                        }
-                    },
-                    tooltip: {
-                        callbacks: {
-                            label: function(context) {
-                                return context.label + ': ' + context.raw + '%';
-                            }
-                        }
-                    }
+// Configuration de la jauge
+const gaugeConfig = {
+    type: 'doughnut', // Utilisation du type doughnut pour simuler une jauge
+    data: {
+        labels: ['Humidité (%)', ''],
+        datasets: [{
+            data: [singleValue, 100 - singleValue], // Valeur et complément
+            backgroundColor: ['rgb(173, 88, 19)', 'rgb(230, 230, 230)'],
+            hoverBackgroundColor: ['rgb(139, 70, 15)', 'rgb(200, 200, 200)'],
+            borderWidth: 0
+        }]
+    },
+    options: {
+        responsive: true,
+        rotation: -90, // Rotation de départ (-90°)
+        circumference: 180, // Affiche uniquement une demi-jauge (180°)
+        cutout: '75%', // Taille intérieure pour l’effet de jauge
+        plugins: {
+            title: {
+                display: true, // Active le titre
+                text: 'Niveau d\'Humidité Moyenne', // Texte du titre
+                color: 'white',
+                font: {
+                    size: 18,
+                    weight: 'bold'
                 },
-                cutout: '70%', // Ajoute un effet donut
+                padding: {
+                    top: 10, // Espace au-dessus du titre
+                    bottom: 10 // Espace en-dessous du titre
+                }
+            },
+            legend: {
+                display: false // Masque la légende pour une jauge épurée
+            },
+            tooltip: {
+                callbacks: {
+                    label: function(context) {
+                        return context.label + ': ' + context.raw + '%'; // Infobulles personnalisées
+                    }
+                }
             }
-        };
+        }
+    }
+};
 
-        new Chart(document.getElementById('singleValueChart'), configPie);
-    </script>
+// Initialisation du graphique Chart.js
+const ctx = document.getElementById('singleValueChart').getContext('2d');
+new Chart(ctx, gaugeConfig);
+</script>
+
+
+
 <div class="forecast-block">
     <h2 class="forecast-title">Type de nébulosité</h2>
     <ul class="forecast-list">
@@ -393,7 +394,7 @@ for ($i = 0; $i < 7; $i++) {
         }
         ?>
         <li class="forecast-item">
-            <?php echo $jourEnAnglais; ?> : <span class="forecast-value"><?php echo $forecastValue; ?> %</span>
+            <?php echo $jourEnAnglais; ?> : <span class="forecast-value"><?php echo $forecastValue; ?> </span>
         </li>
     <?php } ?>
 </ul>

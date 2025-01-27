@@ -148,6 +148,11 @@ header ul li img:hover {
   border-radius: 10px;
   justify-content: center;
   align-items: center;
+
+  background-color: rgba(255, 255, 255, 0.13);
+  
+
+  backdrop-filter: blur(10px);
   
 }
 
@@ -689,6 +694,7 @@ margin: 0;
   height: 100vh;  /* Assure que l'élément occupe toute la hauteur de l'écran */
   margin: 0;  /* Enlève les marges par défaut du body */
 }
+
 .separation {
   max-width: 700px;
   margin: 40px auto;
