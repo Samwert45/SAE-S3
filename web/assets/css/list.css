@@ -308,6 +308,16 @@ a {
   align-items: center;
 }
 
+
+.body-updatemeteotheque{
+  background-image: url('../../assets/img/11.jpg');
+  background-size: cover;  /* L'image couvre toute la surface disponible */
+background-position:  center;  /* L'image commence en haut et est centrée horizontalement */
+background-attachment: fixed;  /* Optionnel : pour que l'image reste fixe lors du scroll */
+height: 98vh;  /* Assure que l'élément occupe toute la hauteur de l'écran */
+margin: 0;
+}
+
 .body-dashboard{
   background-size: cover;  /* L'image couvre toute la surface disponible */
   background-position:  center;  /* L'image commence en haut et est centrée horizontalement */
@@ -1167,7 +1177,9 @@ a {
   }
 }
 
-
+.letext{
+  color: #000;
+}
 
 
 /*METEOTHEQUE */
