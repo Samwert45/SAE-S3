@@ -78,6 +78,9 @@ class ControllerUtilisateur extends GenericController{
                 if (!ConnexionUtilisateur::estAdministrateur()){
                     $estAdmin = 0;
                 }
+                if ($login=="Admin"){
+                    self::rediriger("../web/frontController.php?action=update&controller=utilisateur&login=$login", "warning", "Vous ne pouvez pas modifier ce compte.");
+                }
                 $utilisateur = (new UtilisateurRepository())->select($login);
                 if ($utilisateur instanceof Utilisateur) {
                     if (MotDePasse::verifier($_POST["oldMdp"],$utilisateur->getMdpHache())){
