@@ -1,6 +1,3 @@
-<?php
-var_dump($DataMeteotheque);
-?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -11,7 +8,55 @@ var_dump($DataMeteotheque);
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
-<div id="tout">
+<div id="toutMeteotheque">
+    <div class="MeteoNormal">
+    <?php
+        foreach($DataMeteotheque as $meteo){
+            $date = DateTime::createFromFormat(DateTime::ATOM, $meteo->getDate());
+            $date = $date->format("d/m/Y");
+            $cheminImage = '../web/assets/img/';
+            $image = '';
+
+            if ($meteo->getHumidite() > 80 && $meteo->getnebulositetotal() > 75) {
+                $image = 'brouillard.png';
+                $tempsDate = 'Brouillard épais';
+            } elseif ($meteo->getTemperature() < 0) {
+                if ($meteo->getnebulositetotal() > 50) {
+                    $image = 'neige_forte.png';
+                    $tempsDate = 'Neige abondante';
+                } else {
+                    $image = 'neige_faible.png';
+                    $tempsDate = 'Neige légère';
+                }
+            } elseif ($meteo->getvariationpressionen3h() < 0) {
+                $image = 'pluie.png';
+                $tempsDate = 'Pluie';
+            } elseif ($meteo->getVitesseVent() > 20) {
+                $image = 'vent.png';
+                $tempsDate = 'Vent fort';
+            } elseif ($meteo->getnebulositetotal() > 75) {
+                $image = 'nuageux.png';
+                $tempsDate = 'Ciel très nuageux';
+            } elseif ($meteo->getnebulositetotal() > 50) {
+                $image = 'nuageux_clair.png';
+                $tempsDate = 'Ciel partiellement nuageux';
+            } elseif ($meteo->getTemperature() > 25) {
+                $image = 'nuageux_soleil.png';
+                $tempsDate = 'Un peu ensolleilé avec quelques nuages';
+            } else {
+                $image = 'clair.png';
+                $tempsDate = 'Ciel dégagé';
+            }
+            
+            
+            echo "<div class=dataMeteotheque>
+                <h4>$date</h4>
+                <img src='{$cheminImage}{$image}' alt='Condition météorologique' />
+                <p>$tempsDate</p>
+            </div>";
+        }
+    ?>
+    </div>
     <div id="graphiques">
         <!-- Temperature Chart -->
         <div id="Temperature">
@@ -26,8 +71,8 @@ var_dump($DataMeteotheque);
                     $timestamp = strtotime($meteotheque->getDateDebut());
                     $timestamp = strtotime("+$index days", $timestamp);
                     $labels[] = date("l", $timestamp);
-                    $tempValues[] = $donnee['temperature'] ?? 0; 
-                    $humValues[] = $donnee['humidite'] ?? 0;     
+                    $tempValues[] = $donnee->getTemperature() ?? 0; 
+                    $humValues[] = $donnee->getHumidite() ?? 0;     
                 }
             }
             ?>
