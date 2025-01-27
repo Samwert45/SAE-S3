@@ -327,3 +327,72 @@ l'heure précédente mais pas au moment de l'observation
     </script>
 </body>
 </html>
+
+
+
+
+
+<div class="graphes">
+    <canvas id="getPression"></canvas>
+    <?php
+    $labels4 = [];
+    $values4 = [];
+    for ($i = 1; $i <= 7; $i++) {
+        $timestamp = strtotime($stationpardate[$i][1]);
+        $labels4[] = date("l", $timestamp);
+        if(isset($stationpardate[$i][0])){
+        $values4[] = $stationpardate[$i][0]->getPression();
+    }else{
+        $values4[] = 0;
+    }
+    }   
+    ?>
+    <script>
+        const labels4 = <?php echo json_encode($labels4); ?>;
+        const data4 = <?php echo json_encode($values4); ?>;
+
+        const config4 = {
+            type: 'line',
+            data: {
+                labels: labels4,
+                datasets: [{
+                    label: 'Pression (Pascal)',
+                    data: data4,
+                    fill: false,
+                    borderColor: 'rgb(19, 137, 173)',
+                    tension: 0.3,
+                    pointBackgroundColor: 'rgb(19, 137, 173)',
+                    pointBorderColor: '#000',
+                    pointRadius: 5
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        display: true,
+                        position: 'top',
+                        labels: {
+                            color: 'white',
+                            font: {
+                                size: 18,
+                                weight: 'bold'
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    x: { title: { display: true, text: 'Jours' } },
+                    y: {
+                        title: { display: true, text: 'Pression (Pascal)' },
+                        min: Math.min(...data4) - 1,
+                        max: Math.max(...data4) + 1,
+                        beginAtZero: false
+                    }
+                }
+            }
+        };
+
+        new Chart(document.getElementById('getPression'), config4);
+    </script>
+</div>
