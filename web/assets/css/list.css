@@ -779,6 +779,7 @@ margin: 0;
   height: 275px; 
   max-width: 600px;
   margin: auto;
+ 
 
 }
 .dt{
@@ -795,6 +796,7 @@ margin: 0;
   padding: 8px; /* Espacement interne pour un rendu propre */
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3); /* Ombre subtile */
   color: #f0f0f0; /* Texte clair pour un contraste optimal */
+  margin-left: 3%;
 }
 
 .db{ 
@@ -809,9 +811,9 @@ margin: 0;
 .dg {
   display: flex; /* Disposition en flexbox */
   justify-content: space-evenly; /* Distribution uniforme des éléments */
-  
   padding: 10px; /* Espacement interne subtil pour une mise en page équilibrée */
   border-radius: 8px; /* Coins arrondis pour un aspect élégant */
+  
  
   color: #e0e0e0; /* Texte clair pour un bon contraste */
 }
@@ -832,6 +834,7 @@ margin: 0;
   width: 40% !important; /* Dimensions conservées */
   text-align: center; /* Alignement centré */
   padding: 16px; /* Ajout d'un léger espacement interne */
+  margin-left: 1%;
 }
 #vitessevent{
   display: flex;
@@ -840,6 +843,7 @@ margin: 0;
   color: #e0e0e0;
   display: flex;
   justify-content: space-evenly;
+  margin-left: 2%;
 }
 #singleValueChart{
   display: block;
@@ -859,7 +863,7 @@ margin: 0;
 .type{
   display: flex;
   width: 100%;
-  margin-left: 1%;
+  margin-left: 3%;
 }
 
 #cartedash{
@@ -948,6 +952,7 @@ margin: 0;
   text-align: center; /* Alignement centré */
   margin-right: 8%; /* Espace à droite conservé */
   margin-top: 2%; /* Ajout d'un espacement interne subtil */
+
 }
 
 #nebulosite {
@@ -960,6 +965,7 @@ margin: 0;
   font-size: 1rem;
   color: #3498db;
   margin-bottom: 10px;
+  margin-left: 3%;
 }
 
 /* Liste des jours */
