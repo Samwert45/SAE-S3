@@ -399,7 +399,7 @@ margin: 0;
 }
 
 .page-list{
-  background-image: url('../../assets/img/3.jpg');
+  background-image: url('../../assets/img/15.jpg');
   background-size: cover;  /* L'image couvre toute la surface disponible */
   background-position:  center;  /* L'image commence en haut et est centrée horizontalement */
   background-attachment: fixed;  /* Optionnel : pour que l'image reste fixe lors du scroll */
