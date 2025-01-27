@@ -1264,9 +1264,57 @@ margin: 0;  /* Enlève les marges par défaut du body */
   border-radius: 20px;
 }
 
+/*coeur pour favori*/
+.heart-container {
+  position: relative;
+}
+
+.heart-link {
+  display: inline-block;
+  text-decoration: none;
+  width: 13%;
+  height: auto;
+  margin-top: 12%;
+}
+
+.heart {
+  content: url('../img/coeur-contour.png');
+  width: 100%; /* Ajuste la taille selon ton image */
+  height: auto;
+  transition: filter 0.5s ease, transform 0.3s ease;
+}
+
+.heart-link:hover .heart {
+  filter: brightness(0.5) saturate(2); /* Change la couleur de l'image */
+  transform: scale(1.1); /* Ajoute un effet de zoom */
+}
+
+.heart-link:hover .heart {
+  content: url('../img/coeur-rempli.png'); /* Change l'image en cœur rempli */
+}
 
 
+.heart-active {
+  content: url('../img/coeur-rempli.png');
+  width: 100%; /* Ajuste la taille selon ton image */
+  height: auto;
+  transition: filter 0.5s ease, transform 0.3s ease;
+}
 
+.heart-link:hover .heart-active {
+  filter: brightness(0.5) saturate(2); /* Change la couleur de l'image */
+  transform: scale(1.1); /* Ajoute un effet de zoom */
+}
+
+.heart-link:hover .heart-active {
+  content: url('../img/coeur-contour.png'); /* Change l'image en cœur rempli */
+}
+
+.heart-text {
+  display: inline-flex; /* Aligne le texte et le cœur sur une seule ligne */
+  align-items: center; /* Centre verticalement le texte et le cœur */
+  gap: 8px; /* Espacement entre le texte et le cœur */
+}
 
 /* Profil de Mediatheque */ 
 

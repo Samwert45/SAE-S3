@@ -136,10 +136,10 @@ class ControllerMeteotheque extends GenericController {
                         if(!$VerifFavori){
                             $favori = (new Favoris($id_meteotheque,ConnexionUtilisateur::getLoginUtilisateurConnecte()));
                             (new FavorisRepository())->sauvegarder($favori);
-                            self::rediriger("../web/frontController.php?action=readAll&controller=meteotheque", "success", "La meteotheque a ete mis en favori !");
+                            self::rediriger("../web/frontController.php?action=readAll&controller=meteotheque", "", "");
                         } else {
                             (new FavorisRepository())->deleteWhereMultiple($conditions);
-                            self::rediriger("../web/frontController.php?action=readAll&controller=meteotheque", "success", "Favori retirer");
+                            self::rediriger("../web/frontController.php?action=readAll&controller=meteotheque", "", "");
                         }
                     } elseif(!$estPrive){
                         $conditions = ['utilisateur' => ConnexionUtilisateur::getLoginUtilisateurConnecte(),'id_meteotheque' => $id_meteotheque];
