@@ -1,5 +1,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-</div>
+<body class="body-dashboard">
+<div id="toutdashboard">
 <div class="station-info-container">
     <h2 class="station-info-title">Informations sur la station</h2>
     <?php
@@ -29,6 +30,10 @@
             echo "<li><span class='info-label'>Département:</span> <span class='info-value'>" . htmlspecialchars($station->getNom_dept()) . " (Code postal: " . htmlspecialchars($station->getCode_dept()) . ")</span></li>";
             echo "<li><span class='info-label'>EPCI:</span> <span class='info-value'>" . htmlspecialchars($station->getNom_epci()) . " (Code EPCI: " . htmlspecialchars($station->getCode_epci()) . ")</span></li>";
             echo "<li><span class='info-label'>Code géographique:</span> <span class='info-value'>" . htmlspecialchars($station->getCode_geo()) . "</span></li>";
+if (isset($_GET['date'])) {
+    $d = $_GET['date'];
+    echo "<li><span class='info-label'>Date choisit:</span> $d </li>";
+}
             echo "</ul>";
         } else {
             echo "<div class='station-error'>⚠️ Aucune station trouvée avec l'ID : $stationId</div>";
@@ -39,9 +44,7 @@
     ?>
 </div>
 
-
-<div id="toutdashboard">
-    
+<div class="dt">
 <div class="da">
 <div class="graphes">
     <canvas id="humidityChart2"></canvas>
@@ -173,70 +176,6 @@
     </script>
 </div>
 
-<div class="graphes">
-    <canvas id="getPression"></canvas>
-    <?php
-    $labels4 = [];
-    $values4 = [];
-    for ($i = 1; $i <= 7; $i++) {
-        $timestamp = strtotime($stationpardate[$i][1]);
-        $labels4[] = date("l", $timestamp);
-        if(isset($stationpardate[$i][0])){
-        $values4[] = $stationpardate[$i][0]->getPression();
-    }else{
-        $values4[] = 0;
-    }
-    }   
-    ?>
-    <script>
-        const labels4 = <?php echo json_encode($labels4); ?>;
-        const data4 = <?php echo json_encode($values4); ?>;
-
-        const config4 = {
-            type: 'line',
-            data: {
-                labels: labels4,
-                datasets: [{
-                    label: 'Pression (Pascal)',
-                    data: data4,
-                    fill: false,
-                    borderColor: 'rgb(19, 137, 173)',
-                    tension: 0.3,
-                    pointBackgroundColor: 'rgb(19, 137, 173)',
-                    pointBorderColor: '#000',
-                    pointRadius: 5
-                }]
-            },
-            options: {
-                responsive: true,
-                plugins: {
-                    legend: {
-                        display: true,
-                        position: 'top',
-                        labels: {
-                            color: 'white',
-                            font: {
-                                size: 18,
-                                weight: 'bold'
-                            }
-                        }
-                    }
-                },
-                scales: {
-                    x: { title: { display: true, text: 'Jours' } },
-                    y: {
-                        title: { display: true, text: 'Pression (Pascal)' },
-                        min: Math.min(...data4) - 1,
-                        max: Math.max(...data4) + 1,
-                        beginAtZero: false
-                    }
-                }
-            }
-        };
-
-        new Chart(document.getElementById('getPression'), config4);
-    </script>
-</div>
 </div>
 
 <div class="db">
@@ -267,6 +206,86 @@
 </ul>
 
     </div>
+    <canvas id="singleValueChart"></canvas>
+    <?php
+        $timestamp = strtotime($stationpardate[1][1]);
+        $jourEnAnglais = date("l", $timestamp);
+    
+        $timestamp2 = strtotime($stationpardate[2][1]);
+        $jourEnAnglais2 = date("l", $timestamp2);
+    
+        $timestamp3 = strtotime($stationpardate[3][1]);
+        $jourEnAnglais3 = date("l", $timestamp3);
+    
+        $timestamp4 = strtotime($stationpardate[4][1]);
+        $jourEnAnglais4 = date("l", $timestamp4);
+    
+        $timestamp5 = strtotime($stationpardate[5][1]);
+        $jourEnAnglais5 = date("l", $timestamp5);
+    
+        $timestamp6 = strtotime($stationpardate[6][1]);
+        $jourEnAnglais6 = date("l", $timestamp6);
+    
+        $timestamp7 = strtotime($stationpardate[7][1]);
+        $jourEnAnglais7 = date("l", $timestamp7);
+    
+        // Inversion des tableaux
+        $labels5 = [$jourEnAnglais7, $jourEnAnglais6, $jourEnAnglais5, $jourEnAnglais4, $jourEnAnglais3, $jourEnAnglais2, $jourEnAnglais];
+        $values5 = 0;
+    for ($i = 7; $i >= 1; $i--) {
+        if (isset($stationpardate[$i][0])) {
+            $values5 = $values5 + $stationpardate[$i][0]->getPression() ?? 0;
+        } else {
+            $values5 = 0 + $values5;
+        }
+    }
+    $values5 = $values5 / 7;
+
+
+    ?>
+    <script>
+        const singleValue = <?php echo json_encode($values5); ?>;
+        const remainingValue = 100 - singleValue; // Complément pour le cercle
+
+        const configPie = {
+            type: 'doughnut',
+            data: {
+                labels: ['Pression (Pascal)', 'Reste'],
+                datasets: [{
+                    data: [singleValue, remainingValue],
+                    backgroundColor: ['rgb(173, 88, 19)', 'rgb(230, 230, 230)'],
+                    hoverBackgroundColor: ['rgb(139, 70, 15)', 'rgb(200, 200, 200)'],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        display: true,
+                        position: 'top',
+                        labels: {
+                            color: 'white',
+                            font: {
+                                size: 14,
+                                weight: 'bold'
+                            }
+                        }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return context.label + ': ' + context.raw + '%';
+                            }
+                        }
+                    }
+                },
+                cutout: '70%', // Ajoute un effet donut
+            }
+        };
+
+        new Chart(document.getElementById('singleValueChart'), configPie);
+    </script>
 <div class="forecast-block">
     <h2 class="forecast-title">Type de nébulosité</h2>
     <ul class="forecast-list">
@@ -288,13 +307,16 @@
         }
         ?>
         <li class="forecast-item">
-            <?php echo $jourEnAnglais; ?> : <span class="forecast-value"><?php echo $forecastValue; ?></span>
+            <?php echo $jourEnAnglais; ?> : <span class="forecast-value"><?php echo $forecastValue; ?> %</span>
         </li>
     <?php } ?>
 </ul>
 
 </div>
 </div>
+    
+</div>
+<div class="dg">
 <div class="graphes">
     <canvas id="VitesseVentChart"></canvas>
     <?php
@@ -391,8 +413,10 @@ for ($i = 7; $i >= 1; $i--) {
         );
     </script>
 </div>
+<div class="graphes">
 <div class="type">
-<div class="forecast-block">
+<div class='lesdeuxparagraphes'>
+<div class="forecast-blocks">
     <h2 class="forecast-title">Visibilite horizontale</h2>
     <ul class="forecast-list">
     <?php
@@ -403,27 +427,28 @@ for ($i = 7; $i >= 1; $i--) {
     ?>
         <li class="forecast-item">
             <?php echo $jourEnAnglais; ?> :
-            <span class="forecast-value"><?php echo $visibilite; ?> unité</span>
+            <span class="forecast-value"><?php echo $visibilite; ?> m</span>
         </li>
     <?php } ?>
 </ul>
 </div>
-<div class="forecast-block">
+<div class="forecast-blocks">
     <h2 class="forecast-title">Type tendance barometrique</h2>
     <ul class="forecast-list">
     <?php
     for ($i = 1; $i <= 1; $i++) { 
         $timestamp = isset($stationpardate[$i][1]) ? strtotime($stationpardate[$i][1]) : null;
         $jourEnAnglais = $timestamp ? date("l", $timestamp) : "N/A";
-        $tendanceBarometrique = isset($stationpardate[$i][0]) ? ($stationpardate[$i][0]->gettypetendancebarometrique() ?? 0) : 0;
+        $tendanceBarometrique = isset($stationpardate[$i][0]) ? ($stationpardate[$i][0]->gettypetendancebarometrique() ?? 'no data') : 0;
     ?>
         <li class="forecast-item">
             <?php echo $jourEnAnglais; ?> :
-            <span class="forecast-value"><?php echo $tendanceBarometrique; ?> unité</span>
+            <span class="forecast-value"><?php echo $tendanceBarometrique; ?></span>
         </li>
     <?php } ?>
 </ul>
-
+</div></div>
+</div>
 </div>
 </div>
 </div>
@@ -435,15 +460,32 @@ for ($i = 7; $i >= 1; $i--) {
     <input type="hidden" name="station_id" value="<?php echo htmlspecialchars($_GET['station_id']); ?>">
 
     <label for="dateInput">Choisir une date :</label>
-    <input type="date" id="dateInput" name="date">
-    
+    <input type="date" id="dateInput" name="date" max="" required>
+
     <button type="submit">Envoyer</button>
 </form>
-    </div>
 
-  
+<script>
+    // Fonction qui définit la date max comme étant la date actuelle moins un jour
+    function setMaxDate() {
+        // Créer un objet Date pour aujourd'hui
+        const today = new Date();
+
+        // Soustraire 1 jour (24 heures)
+        today.setDate(today.getDate() - 1);
+
+        // Formater la date au format YYYY-MM-DD (compatible avec input[type="date"])
+        const maxDate = today.toISOString().split('T')[0];
+
+        // Appliquer la date max à l'input
+        document.getElementById('dateInput').setAttribute('max', maxDate);
+    }
+
+    // Appeler la fonction lors du chargement de la page
+    window.onload = setMaxDate;
+</script>
+
 </div>
-
 <div id="cartedash">
     <svg version="1.1" xmlns="http://www.w3.org/2000/svg" x="0" y="0" viewBox="0 -14 844 1198" xml:space="preserve">
         <a  xlink:title="CORSE"   href="frontController.php?action=regionCarte&controller=station&region=Corse">
@@ -502,6 +544,7 @@ for ($i = 7; $i >= 1; $i--) {
       </a>
       </svg></form>
 </div>
+
 </div>
 </div>
 </div>

@@ -14,6 +14,7 @@ foreach($departements as $departement) {
         if ($departementActuel !== $departement->getNom_dept()) {
             $departementActuel = $departement->getNom_dept();
             echo "<h3 id='letitrer'>\nDépartement $departementActuel :\n</h3>";
+            echo '<a class="text5" href="../web/frontController.php?action=rechercheStation&controller=station">Recherche station</a>';
         }
 
         echo '<p class="text5">
