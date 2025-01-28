@@ -28,7 +28,7 @@
     </script>
 </head>
 <body class="bodyrecherche">
-    <h1 class="meteo-form-title">Formulaire Météothèque</h1>
+    <h1 class="meteo-form-title">Choix d'un intervalle temporel</h1>
     <form class="meteo-form" action="../web/frontController.php" method="get">
 
         <!-- Champ caché pour stocker le type -->
@@ -97,7 +97,7 @@
             </select>
         </div>
 
-        <button type="submit" class="meteo-button">Créer la météothèque</button>
+        <button type="submit" class="meteo-button">Choisir</button>
     </form>
 </body>
 </html>
