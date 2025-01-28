@@ -343,7 +343,7 @@ const gaugeConfig = {
         plugins: {
             title: {
                 display: true, // Active le titre
-                text: 'Niveau d\'Humidité Moyenne', // Texte du titre
+                text: 'Taux d\'Humidité Moyen', // Texte du titre
                 color: 'white',
                 font: {
                     size: 18,
@@ -449,7 +449,7 @@ for ($i = 0; $i < 7; $i++) {
             data: {
                 labels: labels5,
                 datasets: [{
-                    label: 'Vitesse de Vent (Km/h)',
+                    label: 'Vitesse du Vent (Km/h)',
                     data: data5,
                     fill: false,
                     borderColor: 'rgb(140, 39, 160)',
@@ -521,7 +521,7 @@ for ($i = 0; $i < 7; $i++) {
 <div class="type">
 <div class='lesdeuxparagraphes'>
 <div class="forecast-blocks">
-    <h2 class="forecast-title">Visibilite horizontale</h2>
+    <h2 class="forecast-title">Portée visuelle</h2>
     <ul class="forecast-list">
     <?php
     for ($i = 1; $i <= 7; $i++) {
@@ -537,7 +537,7 @@ for ($i = 0; $i < 7; $i++) {
 </ul>
 </div>
 <div class="forecast-blocks">
-    <h2 class="forecast-title">Type tendance barometrique</h2>
+    <h2 class="forecast-title">Tendance de la pression atmosphérique</h2>
     <ul class="forecast-list">
     <?php
     for ($i = 1; $i <= 1; $i++) { 

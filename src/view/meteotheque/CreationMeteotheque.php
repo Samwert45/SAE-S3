@@ -238,7 +238,7 @@
     });
     </script>
 </head>
-<body>
+<body id="createmeteo">
     <h1 class="meteo-form-title">Formulaire Météothèque</h1>
     <form class="meteo-form" action="../web/frontController.php?action=created&controller=meteotheque" method="post">
         <div class="meteo-form-group">

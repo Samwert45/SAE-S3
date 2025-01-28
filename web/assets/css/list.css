@@ -345,14 +345,8 @@ margin: 0;
   background-size: cover;  /* L'image couvre toute la surface disponible */
   background-position:  center;  /* L'image commence en haut et est centrée horizontalement */
   background-attachment: fixed;  /* Optionnel : pour que l'image reste fixe lors du scroll */
-  height: 90vh;  /* Assure que l'élément occupe toute la hauteur de l'écran */
+  height: 100vh;  /* Assure que l'élément occupe toute la hauteur de l'écran */
   margin: 0;  /* Enlève les marges par défaut du body */
-}
-
-@media (max-width: 480px) {
-  .meteo-form-group{
-
-  }
 }
 
 .creationmetheoteque-body{
@@ -561,11 +555,7 @@ margin: 0;
 
 
 /*Recherche station */
-@media (max-width: 480px) {
-  #station-form {
-    margin: 0%;
-  }
-}
+
 
 #station-form {
   align-items: center;
@@ -577,6 +567,7 @@ margin: 0;
   padding: 20px;
   border-radius: 10px;
   margin: 50px auto;
+
   backdrop-filter: blur(10px);
 }
 
@@ -776,7 +767,9 @@ margin: 0;
   justify-content: space-around;
   flex-direction: row;
   margin: 1%;
+  
 }
+
 
 
 .graphes {
@@ -786,6 +779,7 @@ margin: 0;
   height: 275px; 
   max-width: 600px;
   margin: auto;
+ 
 
 }
 .dt{
@@ -794,25 +788,36 @@ margin: 0;
   justify-content: space-evenly;
   width: 100%;
 }
-.da{ 
-
-  display: flex;
-  width: 100%;
+.da {
+  display: flex; /* Disposition en flexbox */
+  width: 100%; /* Occupe toute la largeur disponible */
+  background-color: #1e1e1e; /* Fond sombre */
+  border-radius: 8px; /* Coins arrondis pour un aspect moderne */
+  padding: 8px; /* Espacement interne pour un rendu propre */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3); /* Ombre subtile */
+  color: #f0f0f0; /* Texte clair pour un contraste optimal */
+  margin-left: 3%;
 }
 
 .db{ 
-  border: solid 1px red;
   display: flex;
-  justify-content: space-evenly;
+  justify-content: space-evenly !important;
   width: 100%;
-  max-height: 30vh;
-
+  max-height: 50vh;
+  
+  
 }
 
-.dg{
-  display: flex;
-  justify-content: space-evenly;
+.dg {
+  display: flex; /* Disposition en flexbox */
+  justify-content: space-evenly; /* Distribution uniforme des éléments */
+  padding: 10px; /* Espacement interne subtil pour une mise en page équilibrée */
+  border-radius: 8px; /* Coins arrondis pour un aspect élégant */
+  
+ 
+  color: #e0e0e0; /* Texte clair pour un bon contraste */
 }
+
 
 .lesdeuxparagraphes{
   display: flex;
@@ -822,22 +827,43 @@ margin: 0;
 }
 
 .forecast-blocks {
-  background-color: #333;
-  border-radius: 8px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-  width: 40% !important;
-  text-align: center;
+  background-color: #1e1e1e; /* Couleur de fond sombre */
+  color: #f0f0f0; /* Texte clair pour un contraste élevé */
+  border-radius: 8px; /* Coins arrondis inchangés */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3); /* Ombre plus prononcée pour un effet sombre */
+  width: 40% !important; /* Dimensions conservées */
+  text-align: center; /* Alignement centré */
+  padding: 16px; /* Ajout d'un léger espacement interne */
+  margin-left: 1%;
 }
-
+#vitessevent{
+  display: flex;
+  justify-content: space-evenly;
+  background-color: #1e1e1e;
+  color: #e0e0e0;
+  display: flex;
+  justify-content: space-evenly;
+  margin-left: 2%;
+}
 #singleValueChart{
   display: block;
+  margin-top: 2%;
+  margin-bottom: 2%;
+  justify-content: space-evenly; /* Distribution uniforme des éléments */
+  background-color: #1e1e1e; /* Fond sombre pour respecter le thème */
+  padding: 10px; /* Espacement interne subtil pour une mise en page équilibrée */
+  border-radius: 8px; /* Coins arrondis pour un aspect élégant */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3); /* Ombre douce pour une meilleure lisibilité */
+  color: #e0e0e0; /* Texte clair pour un bon contraste */
   height: 250px !important;
-  margin-right: 5%;
+  width: 400px !important;
+  margin-left: 3%;
 }
 
 .type{
   display: flex;
   width: 100%;
+  margin-left: 3%;
 }
 
 #cartedash{
@@ -918,12 +944,20 @@ margin: 0;
 
 
 .forecast-block {
-  background-color: #333;
-  border-radius: 8px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-  width: 350px !important;
-  text-align: center;
-  
+  background-color: #1e1e1e; /* Couleur de fond sombre */
+  color: #f0f0f0; /* Texte clair pour contraste */
+  border-radius: 8px; /* Coins arrondis d'origine */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3); /* Ombre plus prononcée pour le sombre */
+  width: 32% !important; /* Dimensions conservées */
+  text-align: center; /* Alignement centré */
+  margin-right: 8%; /* Espace à droite conservé */
+  margin-top: 2%; /* Ajout d'un espacement interne subtil */
+
+}
+
+#nebulosite {
+  margin-left: 10%;
+ 
 }
 
 /* Titre du bloc */
@@ -931,6 +965,7 @@ margin: 0;
   font-size: 1rem;
   color: #3498db;
   margin-bottom: 10px;
+  margin-left: 3%;
 }
 
 /* Liste des jours */
@@ -960,13 +995,6 @@ margin: 0;
 
 @media (max-width: 800px) {
 
-  #cartedash{
-    margin: 0%;
-    display: flex;
-    height: 65vh;
-    width: 75vw;
-  }
-
   .body-dashboard{
     overflow: scroll;
   }
@@ -979,6 +1007,7 @@ margin: 0;
   }
 
   #singleValueChart{
+    border: red 1px solid;
     width: 60% !important;
     height: 60% !important;
   }
@@ -1018,10 +1047,9 @@ margin: 0;
 
 
   .graphes {
-    max-width: 90vw;
+    max-width: 400px;
     width: 100%; 
-
-    margin: 0%;
+    margin: auto;
   }
 
   .forecast-item{
@@ -1310,18 +1338,6 @@ margin: 0;
       padding: 10px;
   }
 
-  .MeteoNormal {
-
-    display: flex;
-    flex-direction: column;
-
-  }
-
-  .dataMeteotheque{
-    width: 100% ;
-    margin: 0%;
-  }
-
   .h3metheoteque {
       font-size: 1.3em;
   }
@@ -1517,7 +1533,7 @@ margin: 0;
 }
 
 .leforumee .InputAddOn-fieldee {
-  width: 60%;
+  width: 100%;
   padding: 8px;
   font-size: 1em;
   margin-top: 5px;
@@ -1557,7 +1573,6 @@ margin: 0;
 /* Styles spécifiques au formulaire uniquement */
 #login_id {
   background-color: #e9ecef;
-  cursor: not-allowed;
 }
 
 #mdp_id,
@@ -1571,11 +1586,12 @@ margin: 0;
 /* En cas d'utilisation sur mobile */
 @media screen and (max-width: 768px) {
   .leforumee {
-      width: 300px;
+      width: 70%;
       padding: 0%;
-      margin-left: 15%;
+      margin: 0%;
       align-items: center;
-
+      width: 100%;
+      align-items: center;
   }
 
   .leforumee .submitee {
@@ -1762,14 +1778,8 @@ input[type="checkbox"] {
 /* Small screen responsiveness */
 @media (max-width: 768px) {
   .meteo-form {
-      width: 70%;
-      margin: 9%;
-
-  }
-
-  .meteo-form-title{
-    margin: 2%;
-    width: 95%;
+      width: 95%;
+      padding: 20px;
   }
 
   .meteo-form-title {
@@ -1795,25 +1805,37 @@ input[type="checkbox"] {
 
 /* Container principal */
 .station-info-container {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  padding: 20px;
-  margin: 20px auto;
-  max-width: 250px;
   background-color: #1e1e1e;
-  border-radius: 12px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
-  color: #fff;
+  color: #f1f1f1;
+  font-family: Arial, sans-serif;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  max-width: 600px;
+  margin: 20px auto;
 }
-
+.station-info-list {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+}
+.station-info-list li {
+  margin: 10px 0;
+  padding: 10px;
+  background-color: #2a2a2a;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
 /* Titre */
 .station-info-title {
-  font-size: 1.8rem;
+  font-size: 24px;
+  font-weight: bold;
   margin-bottom: 20px;
-  color: #f5b642;
   text-align: center;
+  color: #ffffff;
 }
 
 /* Contenu des informations */
@@ -1853,4 +1875,255 @@ input[type="checkbox"] {
   text-align: center;
   width: 100%;
   margin-top: 20px;
+}
+
+
+/***************************************
+ * Main Container
+ ***************************************/
+ #toutMeteotheque {
+  width: 100%;
+  height: 120%;
+  background-color: #1e1e1e; /* Fond principal */
+  border-radius: 12px;
+  background-color: rgba(0, 0, 0, 0.5);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+
+}
+#meteotheque {
+  background-image: url('../../assets/img/1.jpg');
+  background-size: cover;  /* L'image couvre toute la surface disponible */
+  background-position:  center;  /* L'image commence en haut et est centrée horizontalement */
+  background-attachment: fixed;  /* Optionnel : pour que l'image reste fixe lors du scroll */
+  height: 100vh;  /* Assure que l'élément occupe toute la hauteur de l'écran */
+  margin: 0;  /* Enlève les marges par défaut du body */
+}
+
+/***************************************
+* Weather Data Section
+***************************************/
+.MeteoNormal {
+  display: flex;
+  flex-wrap: wrap; /* Permet un agencement responsive */
+  gap: 20px; /* Espacement entre les éléments */
+  justify-content: center; /* Centrage horizontal */
+}
+
+.dataMeteotheque {
+  background-color: #292929; /* Fond des blocs individuels */
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3); /* Ombre légère */
+  width: 200px;
+  padding: 15px;
+  text-align: center;
+}
+
+.dataMeteotheque h4 {
+  font-size: 18px; /* Taille de police pour le titre */
+  margin-bottom: 10px;
+}
+
+.dataMeteotheque img {
+  width: 80px;
+  height: 80px;
+  margin-bottom: 10px;
+  object-fit: contain; /* Assure une bonne mise à l'échelle */
+}
+
+.dataMeteotheque p {
+  font-size: 14px; /* Taille de police pour les descriptions */
+  margin-top: 10px;
+}
+
+/***************************************
+* Charts Section
+***************************************/
+#graphiques {
+  margin-top: 30px; /* Espacement avec la section précédente */
+  display: flex;
+  flex-wrap: wrap; /* Agencement responsive */
+  gap: 20px; /* Espacement entre les graphiques */
+  justify-content: center;
+  
+}
+
+#graphiques > div {
+  background-color: #292929; /* Fond des blocs graphiques */
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3); /* Ombre légère */
+  width: 100%; /* Prend toute la largeur disponible */
+  max-width: 600px; /* Limite maximale pour éviter les trop grandes dimensions */
+  padding: 20px;
+}
+
+/***************************************
+* Charts Specifics
+***************************************/
+canvas {
+  max-width: 100%; /* Rend les graphiques responsive */
+  height: auto;
+}
+
+.chartjs-render-monitor {
+  font-family: 'Arial', sans-serif; /* Police uniforme */
+}
+#createmeteo {
+  margin: 0;
+  padding: 0;
+  font-family: 'Arial', sans-serif;
+  background-color: #1e1e1e; /* Fond sombre */
+  color: #f5f5f5; /* Texte clair */
+  background-image: url('../../assets/img/4.jpg');
+  background-size: cover;  /* L'image couvre toute la surface disponible */
+  background-position:  center;  /* L'image commence en haut et est centrée horizontalement */
+  background-attachment: fixed;  /* Optionnel : pour que l'image reste fixe lors du scroll */
+  height: 100vh;  /* Assure que l'élément occupe toute la hauteur de l'écran */
+  margin: 0;  /* Enlève les marges par défaut du body */
+}
+
+/* Titre Principal */
+.meteo-form-title {
+  text-align: center;
+  color: #f5f5f5;
+  margin-bottom: 20px;
+  font-size: 24px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+/***************************************
+ * Fond général
+ ***************************************/
+ #createmeteo {
+  margin: 0;
+  padding: 0;
+  font-family: 'Arial', sans-serif;
+  background-color: #1e1e1e; /* Fond sombre */
+  color: #f5f5f5; /* Texte clair */
+  background-image: url('../../assets/img/4.jpg');
+  background-size: cover; /* L'image couvre toute la surface disponible */
+  background-position: center; /* Centrée horizontalement */
+  background-attachment: fixed; /* L'image reste fixe lors du scroll */
+  height: 100vh; /* Hauteur complète de l'écran */
+  margin: 0; /* Suppression des marges par défaut */
+}
+
+/***************************************
+ * Titre Principal
+ ***************************************/
+.meteo-form-title {
+  text-align: center;
+  color: #f5f5f5;
+  margin-bottom: 20px;
+  font-size: 24px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+
+/***************************************
+ * Formulaire
+ ***************************************/
+.meteo-form {
+  background-color: rgba(40, 40, 40, 0.7); /* Fond semi-transparent */
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+  max-width: 600px;
+  margin: 0 auto; /* Centrage horizontal */
+}
+
+/* Groupes de champs */
+.meteo-form-group {
+  margin-bottom: 20px;
+  background-color: rgba(40, 40, 40, 0.5); /* Fond semi-transparent des groupes */
+  padding: 10px;
+  border-radius: 5px;
+}
+
+/* Libellés */
+.meteo-label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: bold;
+  color: #e0e0e0;
+}
+
+/***************************************
+ * Champs de saisie
+ ***************************************/
+.meteo-input,
+.meteo-select {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 5px;
+  background-color: rgba(41, 41, 41, 0.6); /* Semi-transparent */
+  color: #f5f5f5;
+  font-size: 14px;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+/***************************************
+ * Bouton de soumission
+ ***************************************/
+.meteo-button {
+  width: 100%;
+  padding: 10px;
+  font-size: 16px;
+  font-weight: bold;
+  text-transform: uppercase;
+  background-color: #da8f04; /* Bouton semi-transparent */
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.meteo-button:hover {
+  background-color: #da8f04; /* Couleur survol légèrement moins transparente */
+}
+
+/***************************************
+ * Inputs spécifiques
+ ***************************************/
+.date-inputs {
+  display: none;
+}
+
+.date-inputs.active {
+  display: block;
+}
+
+/***************************************
+ * Style des options groupées
+ ***************************************/
+optgroup {
+  color: #f5f5f5;
+  font-weight: bold;
+}
+
+/***************************************
+ * Style checkbox
+ ***************************************/
+.meteo-checkbox {
+  transform: scale(1.2);
+  margin-right: 10px;
+}
+
+/***************************************
+ * Responsive
+ ***************************************/
+@media (max-width: 768px) {
+  .meteo-form {
+    padding: 15px;
+  }
+
+  .meteo-form-title {
+    font-size: 20px;
+  }
+
+  .meteo-button {
+    font-size: 14px;
+  }
 }

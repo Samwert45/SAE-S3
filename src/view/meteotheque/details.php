@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="../web/assets/css/list.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
-<body>
+<body id="meteotheque">
 <div id="toutMeteotheque">
     <div class="MeteoNormal">
     <?php
