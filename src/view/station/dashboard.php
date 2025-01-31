@@ -522,6 +522,7 @@ for ($i = 0; $i < 7; $i++) {
 <div class='lesdeuxparagraphes'>
 <div class="forecast-blocks">
     <h2 class="forecast-title">Portée visuelle</h2>
+        
     <ul class="forecast-list">
     <?php
     for ($i = 1; $i <= 7; $i++) {
