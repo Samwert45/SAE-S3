@@ -1573,7 +1573,6 @@ margin: 0;
 /* Styles spécifiques au formulaire uniquement */
 #login_id {
   background-color: #e9ecef;
-  cursor: not-allowed;
 }
 
 #mdp_id,

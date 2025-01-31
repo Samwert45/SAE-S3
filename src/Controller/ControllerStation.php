@@ -2,6 +2,7 @@
 
 namespace App\SAE3\Controller;
 
+use App\SAE3\model\DataObject\Station;
 use App\SAE3\model\Repository\StationRepository;
 use App\SAE3\model\Repository\MeteoRepository;
 
@@ -60,36 +61,46 @@ class ControllerStation extends GenericController {
 
     public static function readStationDash() {
         $id_station = $_GET["station_id"];
-        $stationpardate = [];
         if (isset($_GET['date'])) {
-            $datee = $_GET['date'];
-            for ($i=1; $i < 8; $i++) { 
-                $date = (new \DateTime("$datee"))->modify("-$i day")->format('Y-m-d');
-                $stationdate = (new MeteoRepository())->fetchMeteoDataDate("$id_station","$date");
-                $stationpardate["$i"] = [$stationdate,$date];
+            $dateURL = $_GET['date'];
+            $DateDebut = (new \DateTime("$dateURL"))->modify("-7 day")->format('Y-m-d');
+            $DateFin = (new \DateTime("$dateURL"))->modify("-1 day")->format('Y-m-d');
+            $stationSelect = (new StationRepository())->select($id_station);
+            if ($stationSelect instanceof Station){
+                $departement = $stationSelect->getNom_dept();   
+            } else {
+                $departement = "";
             }
+            $stationdate = (new MeteoRepository())->fetchMeteoDataMeteotheque($departement,$DateDebut,$DateFin,"departement");
+            $stationpardate = array_filter($stationdate, function ($data) {
+                return strpos($data->getDate(), 'T21') !== false;
+            });
             $stations = (new StationRepository())->selectAll();
             self::afficheVue('station/dashboard.php', ['stations' => $stations, 'stationpardate' => $stationpardate], 'Liste des stations'); // Redirection vers la vue
         }else {
-            for ($i=1; $i < 8; $i++) { 
-                $date = (new \DateTime())->modify("-$i day")->format('Y-m-d');
-                $stationdate = (new MeteoRepository())->fetchMeteoDataDate("$id_station","$date");
-                $stationpardate["$i"] = [$stationdate,$date];
+            $DateDebut = (new \DateTime())->modify("-7 day")->format('Y-m-d');
+            $DateFin = (new \DateTime())->modify("-1 day")->format('Y-m-d');
+            $stationSelect = (new StationRepository())->select($id_station);
+            if ($stationSelect instanceof Station){
+                $departement = $stationSelect->getNom_dept();   
+            } else {
+                $departement = "";
             }
+            $stationdate = (new MeteoRepository())->fetchMeteoDataMeteotheque($departement,$DateDebut,$DateFin,"departement");
             $stations = (new StationRepository())->selectAll();
-            self::afficheVue('station/dashboard.php', ['stations' => $stations, 'stationpardate' => $stationpardate], 'Liste des stations'); // Redirection vers la vue
+            self::afficheVue('station/dashboard.php', ['stations' => $stations, 'stationpardate' => $stationdate], 'Liste des stations'); // Redirection vers la vue
         }
 
     }
 
     public static function choix(){
         $stations = (new StationRepository())->selectAll();
-        self::afficheVue('station/choix.php', ['stations' => $stations], 'Formulaire meteotheque');
+        self::afficheVue('station/choix.php', ['stations' => $stations], "Choix d'un intervalle temporel");
     }
 
     public static function choixx(){
         $stations = (new StationRepository())->selectAll();
-        self::afficheVue('station/choixx.php', ['stations' => $stations], 'Formulaire meteotheque');
+        self::afficheVue('station/choixx.php', ['stations' => $stations], "Choix d'un lieu");
     }
 
     public static function test(){
@@ -134,7 +145,7 @@ class ControllerStation extends GenericController {
         $annee = $_GET['annee-type'];
         $valeurs= (new MeteoRepository())->fetchMeteoDataSemaine($annee,$temporalite,$typee,$valeur_lieu,$valeur_date);
         $stations = (new StationRepository())->selectAll();
-        self::afficheVue('station/test.php', ['valeurs' => $valeurs], 'Formulaire meteotheque');
+        self::afficheVue('station/test.php', ['valeurs' => $valeurs], 'Dashboard');
     }
 /*
     public static function semaine(){

@@ -6,11 +6,12 @@
         <link rel="stylesheet" href="../web/assets/css/list.css">
         <script src="../web/assets/js/carousel.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <link rel="icon" href="../web/assets/img/logo.png" type="image/x-icon">
     </head>
     <body>
         <header>
             <nav>
-                <ul>
+                <ul class="lagrossenavbar">
                     <li><a class='nava' href="../web/frontController.php?action=readAll&controller=station">Accueil</a></li>
                     <li><a class='nava' href="../web/frontController.php?action=choix&controller=station">Recherche</a></li>
                     <li><a class='nava' href="../web/frontController.php?action=readAll&controller=meteotheque">Meteotheques</a></li>
