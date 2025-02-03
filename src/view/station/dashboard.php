@@ -63,7 +63,7 @@ $joursEnFrancais = array(
     'Sunday' => 'Dimanche'
 );
 $dateDepart = strtotime($stationpardate[1]->getDate());
-// On commence par aujourd'hui et on va jusqu à J+6
+// On commence par aujourd'hui et on va jusqu à J+6 
 for ($i = 0; $i < 7; $i++) {
     $timestamp = strtotime("+$i days", $dateDepart);
     $jourEnAnglais = date("l", $timestamp);
