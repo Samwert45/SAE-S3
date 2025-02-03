@@ -51,7 +51,7 @@ class MeteoRepository {
 
 
     public function fetchMeteoDataDate($station_id,$date){
-        $url = "https://public.opendatasoft.com/api/explore/v2.1/catalog/datasets/donnees-synop-essentielles-omm/records?select=numer_sta%2Cdate%2Ctend%20AS%20variation_pression_3h%2Ccod_tend%20AS%20type_tendance_barometrique%2Cdd%20AS%20direction_vent%2Cff%20AS%20vitesse_vent%2Ctc%20AS%20temperature%2Cu%20AS%20humidite%2Cvv%20AS%20visibilite_horizontale%2Cn%20AS%20nebulosite_totale%2Ccl%20AS%20type_nuage_etage_inferieur%2Ccm%20AS%20type_nuage_etage_moyen%2Cch%20AS%20type_nuage_etage_superieur%2Chbas%20AS%20hauteur_base_nuages_inferieur%2Cpres%20AS%20pression_station%2Cniv_bar%20AS%20niveau_barometrique&where=numer_sta%3D%22$station_id%22%20AND%20date%3Ddate%27$date%27&order_by=date%20DESC&limit=1";
+        $url = "https://public.opendatasoft.com/api/explore/v2.1/catalog/datasets/donnees-synop-essentielles-omm/records?select=numer_sta%2Cdate%2Ctend%20AS%20variation_pression_3h%2Ccod_tend%20AS%20type_tendance_barometrique%2Cdd%20AS%20direction_vent%2Cff%20AS%20vitesse_vent%2Ctc%20AS%20temperature%2Cu%20AS%20humidite%2Cvv%20AS%20visibilite_horizontale%2Cn%20AS%20nebulosite_totale%2Ccl%20AS%20type_nuage_etage_inferieur%2Ccm%20AS%20type_nuage_etage_moyen%2Cch%20AS%20type_nuage_etage_superieur%2Chbas%20AS%20hauteur_base_nuages_inferieur%2Cpres%20AS%20pression_station%2Cniv_bar%20AS%20niveau_barometrique&where=numer_sta%3D$station_id%20AND%20date%3Ddate%27$date%27&order_by=date%20DESC&limit=1";
         
         $options = [
             "http" => [
@@ -88,7 +88,7 @@ class MeteoRepository {
         } else {
             $nomCond="nom_dept";
         }
-        $url = "https://public.opendatasoft.com/api/explore/v2.1/catalog/datasets/donnees-synop-essentielles-omm/records?select=numer_sta%2C%20date%2C%20AVG(tend)%20AS%20variation_pression_3h%2C%20cod_tend%20AS%20type_tendance_barometrique%2C%20AVG(dd)%20AS%20direction_vent%2C%20AVG(ff)%20AS%20vitesse_vent%2C%20AVG(tc)%20AS%20temperature%2C%20AVG(u)%20AS%20humidite%2C%20AVG(vv)%20AS%20visibilite_horizontale%2C%20AVG(n)%20AS%20nebulosite_totale%2C%20cl%20AS%20type_nuage_etage_inferieur%2C%20cm%20AS%20type_nuage_etage_moyen%2C%20ch%20AS%20type_nuage_etage_superieur%2C%20AVG(hbas)%20AS%20hauteur_base_nuages_inferieur%2C%20AVG(pres)%20AS%20pression_station%2C%20niv_bar%20AS%20niveau_barometrique&where=date%20%3E%3D%20%22$dateDebut%22%20%20%20%20AND%20date%20%3C%3D%20%22$dateFin%22%20AND%20$nomCond%20%3D%20%22$localisation%22&group_by=date&o";
+        $url = "https://public.opendatasoft.com/api/explore/v2.1/catalog/datasets/donnees-synop-essentielles-omm/records?select=numer_sta%2C%20date%2C%20AVG(tend)%20AS%20variation_pression_3h%2C%20cod_tend%20AS%20type_tendance_barometrique%2C%20AVG(dd)%20AS%20direction_vent%2C%20AVG(ff)%20AS%20vitesse_vent%2C%20AVG(tc)%20AS%20temperature%2C%20AVG(u)%20AS%20humidite%2C%20AVG(vv)%20AS%20visibilite_horizontale%2C%20AVG(n)%20AS%20nebulosite_totale%2C%20cl%20AS%20type_nuage_etage_inferieur%2C%20cm%20AS%20type_nuage_etage_moyen%2C%20ch%20AS%20type_nuage_etage_superieur%2C%20AVG(hbas)%20AS%20hauteur_base_nuages_inferieur%2C%20AVG(pres)%20AS%20pression_station%2C%20niv_bar%20AS%20niveau_barometrique&where=date%20%3E%3D%20%22$dateDebut%22%20%20%20%20AND%20date%20%3C%3D%20%22$dateFin%22%20AND%20$nomCond%20%3D%20'$localisation'&group_by=date&o";
 
         $options = [
             "http" => [
