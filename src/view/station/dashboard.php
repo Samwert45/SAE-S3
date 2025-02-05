@@ -5,6 +5,7 @@
 <div class="station-info-container">
     <h2 class="station-info-title">Informations sur la station</h2>
     <?php
+    use App\SAE3\model\DataObject\Meteo;
     // Vérifier si la station est définie
     if (isset($stations)) {
         // Récupérer l'ID de la station depuis l'URL
@@ -62,22 +63,18 @@ $joursEnFrancais = array(
     'Saturday' => 'Samedi',
     'Sunday' => 'Dimanche'
 );
-<<<<<<< HEAD
-$dateDepart = strtotime($stationpardate[1]->getDate());
-// On commence par aujourd'hui et on va jusqu à J+6 
-=======
 
-$dateDepart = strtotime($stationpardate[1][1]);
-// On commence par aujourd'hui et on va jusqu à J+6
->>>>>>> parent of 512a72b (Opti perf dashboard + fix)
+$dateDepart = strtotime($stationpardate[0]->getDate());
+// On commence par aujourd'hui et on va jusqu à J+6 
+
 for ($i = 0; $i < 7; $i++) {
     $timestamp = strtotime("+$i days", $dateDepart);
     $jourEnAnglais = date("l", $timestamp);
     // Traduire le jour en français
     $labels2[] = $joursEnFrancais[$jourEnAnglais];
     
-    if (isset($stationpardate[$i+1][0])) {
-        $values2[] = $stationpardate[$i+1][0]->getPression() ?? 0;
+    if (isset($stationpardate[$i+1])) {
+        $values2[] = $stationpardate[$i+1]->getPression() ?? 0;
     } else {
         $values2[] = 0;
     }
@@ -167,7 +164,7 @@ $labels3 = [];
 $values3 = [];
 
 // On récupère la date de départ à partir du premier élément
-$dateDepart = strtotime($stationpardate[1][1]);
+$dateDepart = strtotime($stationpardate[0]->getDate());
 
 for ($i = 0; $i < 7; $i++) {
     // On ajoute i jours à partir de la date de départ
@@ -187,8 +184,8 @@ for ($i = 0; $i < 7; $i++) {
     
     $labels3[] = $joursEnFrancais[$jourEnAnglais];
     
-    if(isset($stationpardate[$i+1][0])){
-        $values3[] = $stationpardate[$i+1][0]->getTemperature() ?? 0;
+    if(isset($stationpardate[$i+1])){
+        $values3[] = $stationpardate[$i+1]->getTemperature() ?? 0;
     } else {
         $values3[] = 0;
     }
@@ -288,7 +285,7 @@ for ($i = 0; $i < 7; $i++) {
     );
 
     // Date de départ (premier jour)
-    $dateDepart = isset($stationpardate[1][1]) ? strtotime($stationpardate[1][1]) : time();
+    $dateDepart = isset($stationpardate[0]) ? strtotime($stationpardate[0]->getDate()) : time();
 
     for ($i = 1; $i <= 7; $i++) {
         // Calcul de la date pour chaque jour à partir de la date de départ
@@ -297,8 +294,8 @@ for ($i = 0; $i < 7; $i++) {
         $jourEnFrancais = $joursEnFrancais[$jourEnAnglais];
 
         // Gestion des données météo
-        if (isset($stationpardate[$i][0])) {
-            $forecastValue = $stationpardate[$i][0]->getTypeNuage() ?? "No data"; // Use "No data" as default
+        if (isset($stationpardate[$i])) {
+            $forecastValue = $stationpardate[$i]->getTypeNuage() ?? "No data"; // Use "No data" as default
         } else {
             $forecastValue = "No data";
         }
@@ -328,8 +325,8 @@ for ($i = 0; $i < 7; $i++) {
     // Calcul de la moyenne d'humidité
     $values5 = 0;
     for ($i = 7; $i >= 1; $i--) {
-        if (isset($stationpardate[$i][0])) {
-            $values5 += $stationpardate[$i][0]->getHumidite() ?? 0;
+        if (isset($stationpardate[$i])) {
+            $values5 += $stationpardate[$i]->getHumidite() ?? 0;
         } else {
             $values5 += 0;
         }
@@ -408,7 +405,7 @@ new Chart(ctx, gaugeConfig);
     );
 
     // Date de départ (premier jour)
-    $dateDepart = isset($stationpardate[1][1]) ? strtotime($stationpardate[1][1]) : time();
+    $dateDepart = isset($stationpardate[0]) ? strtotime($stationpardate[0]->getDate()) : time();
 
     for ($i = 1; $i <= 7; $i++) {
         // Initialize default values
@@ -421,8 +418,8 @@ new Chart(ctx, gaugeConfig);
         $jourEnFrancais = $joursEnFrancais[$jourEnAnglais];
 
         // Check if the object exists and get the value
-        if (isset($stationpardate[$i][0])) {
-            $forecastValue = $stationpardate[$i][0]->getnebulositetotal() ?? "données indisponibles";
+        if (isset($stationpardate[$i])) {
+            $forecastValue = $stationpardate[$i]->getnebulositetotal() ?? "données indisponibles";
         }
         ?>
         <li class="forecast-item">
@@ -443,7 +440,7 @@ $labels5 = [];
 $values5 = [];
 
 // On récupère la date de départ à partir du premier élément
-$dateDepart = strtotime($stationpardate[1][1]);
+$dateDepart = strtotime($stationpardate[0]->getDate());
 
 for ($i = 0; $i < 7; $i++) {
     // On ajoute i jours à partir de la date de départ
@@ -463,8 +460,8 @@ for ($i = 0; $i < 7; $i++) {
     
     $labels5[] = $joursEnFrancais[$jourEnAnglais];
     
-    if(isset($stationpardate[$i+1][0])){
-        $values5[] = $stationpardate[$i+1][0]->getVitesseVent() ?? 0;
+    if(isset($stationpardate[$i+1])){
+        $values5[] = $stationpardate[$i+1]->getVitesseVent() ?? 0;
     } else {
         $values5[] = 0;
     }
@@ -567,7 +564,8 @@ for ($i = 0; $i < 7; $i++) {
     );
 
     // Date de départ (premier jour)
-    $dateDepart = isset($stationpardate[1][1]) ? strtotime($stationpardate[1][1]) : time();
+    $j1 = $stationpardate[0]->getDate();
+    $dateDepart = isset($j1) ? strtotime($j1) : time();
 
     for ($i = 1; $i <= 7; $i++) {
         // Calcul de la date pour chaque jour à partir de la date de départ
@@ -576,7 +574,7 @@ for ($i = 0; $i < 7; $i++) {
         $jourEnFrancais = $joursEnFrancais[$jourEnAnglais];
         
         // Récupération de la visibilité
-        $visibilite = isset($stationpardate[$i][0]) ? ($stationpardate[$i][0]->getvisibilitehorizontale() ?? 0) : 0;
+        $visibilite = isset($stationpardate[$i]) ? ($stationpardate[$i]->getvisibilitehorizontale() ?? 0) : 0;
         ?>
     <li class="forecast-item">
         <?php echo $jourEnFrancais; ?> :
@@ -603,7 +601,7 @@ for ($i = 0; $i < 7; $i++) {
     );
 
     // Date de départ
-    $dateDepart = isset($stationpardate[1][1]) ? strtotime($stationpardate[1][1]) : time();
+    $dateDepart = isset($j1) ? strtotime($j1) : time();
 
     for ($i = 1; $i <= 1; $i++) {
         // Calcul de la date
@@ -612,7 +610,7 @@ for ($i = 0; $i < 7; $i++) {
         $jourEnFrancais = $joursEnFrancais[$jourEnAnglais];
         
         // Récupération de la tendance barométrique
-        $tendanceBarometrique = isset($stationpardate[$i][0]) ? ($stationpardate[$i][0]->gettypetendancebarometrique() ?? 'no data') : 0;
+        $tendanceBarometrique = isset($stationpardate[$i]) ? ($stationpardate[$i]->gettypetendancebarometrique() ?? 'no data') : 0;
     ?>
         <li class="forecast-item">
             <?php echo $jourEnFrancais; ?> :
