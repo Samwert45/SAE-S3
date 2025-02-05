@@ -65,7 +65,6 @@ class ControllerStation extends GenericController {
         if (isset($_GET['date'])) {
 
             $dateURL = $_GET['date'];
-            var_dump($dateURL);
             $DateDebut = (new \DateTime("$dateURL"))->modify("-7 day")->format('Y-m-d');
             $DateFin = (new \DateTime("$dateURL"))->modify("-1 day")->format('Y-m-d');
             $stationSelect = (new StationRepository())->select($id_station);
