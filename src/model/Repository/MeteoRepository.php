@@ -235,45 +235,4 @@ class MeteoRepository {
         return null;
     }
 
-    public function fetchMeteoDataMois(string $localisation,string $dateDebut,string $dateFin,string $type_localisation){
-        if ($type_localisation == "region"){
-            $nomCond="nom_reg";
-        } else {
-            $nomCond="nom_dept";
-        }
-        $url = "https://public.opendatasoft.com/api/explore/v2.1/catalog/datasets/donnees-synop-essentielles-omm/records?select=https://public.opendatasoft.com/api/explore/v2.1/catalog/datasets/donnees-synop-essentielles-omm/records?select=numer_sta%2CAVG(tend)%20AS%20variation_pression_3h%2Ccod_tend%20AS%20type_tendance_barometrique%2CAVG(dd)%20AS%20direction_vent%2CAVG(ff)%20AS%20vitesse_vent%2CAVG(tc)%20AS%20temperature%2CAVG(u)%20AS%20humidite%2CAVG(vv)%20AS%20visibilite_horizontale%2CAVG(n)%20AS%20nebulosite_totale%2Ccl%20AS%20type_nuage_etage_inferieur%2Ccm%20AS%20type_nuage_etage_moyen%2Cch%20AS%20type_nuage_etage_superieur%2CAVG(hbas)%20AS%20hauteur_base_nuages_inferieur%2CAVG(pres)%20AS%20pression_station%2Cniv_bar%20AS%20niveau_barometrique&where=date%20%3E%3D%20%222024-11-01%22%20AND%20date%20%3C%3D%20%222025-01-31%22&group_by=date_format(date%2C%20%27yyyy-MM%27)%20as%20mois&limit=20&refine=nom_dept%3A%22C%C3%B4te-d%27Or%22";
-
-        $options = [
-            "http" => [
-                "header" => "User-Agent: PHP",
-                "timeout" => 30
-            ]
-        ];
-
-        $context = stream_context_create($options);
-        $response = @file_get_contents($url, false, $context);
-
-        if ($response === false) {
-            $error = error_get_last();
-            echo 'Erreur lors de la récupération des données météo : ' . $error['message'];
-            return null;
-        }
-
-        $data = json_decode($response, true);
-        if (json_last_error() !== JSON_ERROR_NONE) {
-            echo "<p>Erreur lors du décodage des données JSON : " . json_last_error_msg() . "</p>";
-            return null;
-        }
-
-        if (isset($data['results']) && is_array($data['results'])) {
-            $result = [];
-            foreach ($data['results'] as $DonneDate) {
-                $result[] = new Meteo($DonneDate);;
-            }
-            return $result;
-        }
-
-        return null;
-    }
-
 }

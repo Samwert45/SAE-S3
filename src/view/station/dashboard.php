@@ -62,16 +62,12 @@ $joursEnFrancais = array(
     'Saturday' => 'Samedi',
     'Sunday' => 'Dimanche'
 );
-<<<<<<< Updated upstream
 <<<<<<< HEAD
 $dateDepart = strtotime($stationpardate[1]->getDate());
 // On commence par aujourd'hui et on va jusqu à J+6 
 =======
 
 $dateDepart = strtotime($stationpardate[1][1]);
-=======
-$dateDepart = strtotime($stationpardate[0]->getDate());
->>>>>>> Stashed changes
 // On commence par aujourd'hui et on va jusqu à J+6
 >>>>>>> parent of 512a72b (Opti perf dashboard + fix)
 for ($i = 0; $i < 7; $i++) {
@@ -171,11 +167,7 @@ $labels3 = [];
 $values3 = [];
 
 // On récupère la date de départ à partir du premier élément
-<<<<<<< Updated upstream
 $dateDepart = strtotime($stationpardate[1][1]);
-=======
-$dateDepart = strtotime($stationpardate[0]->getDate());
->>>>>>> Stashed changes
 
 for ($i = 0; $i < 7; $i++) {
     // On ajoute i jours à partir de la date de départ
@@ -296,11 +288,7 @@ for ($i = 0; $i < 7; $i++) {
     );
 
     // Date de départ (premier jour)
-<<<<<<< Updated upstream
     $dateDepart = isset($stationpardate[1][1]) ? strtotime($stationpardate[1][1]) : time();
-=======
-    $dateDepart = isset($stationpardate[0]) ? strtotime($stationpardate[0]->getDate()) : time();
->>>>>>> Stashed changes
 
     for ($i = 1; $i <= 7; $i++) {
         // Calcul de la date pour chaque jour à partir de la date de départ
@@ -420,11 +408,7 @@ new Chart(ctx, gaugeConfig);
     );
 
     // Date de départ (premier jour)
-<<<<<<< Updated upstream
     $dateDepart = isset($stationpardate[1][1]) ? strtotime($stationpardate[1][1]) : time();
-=======
-    $dateDepart = isset($stationpardate[0]) ? strtotime($stationpardate[0]->getDate()) : time();
->>>>>>> Stashed changes
 
     for ($i = 1; $i <= 7; $i++) {
         // Initialize default values
@@ -459,11 +443,7 @@ $labels5 = [];
 $values5 = [];
 
 // On récupère la date de départ à partir du premier élément
-<<<<<<< Updated upstream
 $dateDepart = strtotime($stationpardate[1][1]);
-=======
-$dateDepart = strtotime($stationpardate[0]->getDate());
->>>>>>> Stashed changes
 
 for ($i = 0; $i < 7; $i++) {
     // On ajoute i jours à partir de la date de départ
@@ -587,11 +567,7 @@ for ($i = 0; $i < 7; $i++) {
     );
 
     // Date de départ (premier jour)
-<<<<<<< Updated upstream
     $dateDepart = isset($stationpardate[1][1]) ? strtotime($stationpardate[1][1]) : time();
-=======
-    $dateDepart = isset($stationpardate[0]) ? strtotime($stationpardate[0]->getDate()) : time();
->>>>>>> Stashed changes
 
     for ($i = 1; $i <= 7; $i++) {
         // Calcul de la date pour chaque jour à partir de la date de départ
@@ -627,11 +603,7 @@ for ($i = 0; $i < 7; $i++) {
     );
 
     // Date de départ
-<<<<<<< Updated upstream
     $dateDepart = isset($stationpardate[1][1]) ? strtotime($stationpardate[1][1]) : time();
-=======
-    $dateDepart = isset($stationpardate[0]) ? strtotime($stationpardate[0]->getDate()) : time();
->>>>>>> Stashed changes
 
     for ($i = 1; $i <= 1; $i++) {
         // Calcul de la date
