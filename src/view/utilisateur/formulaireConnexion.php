@@ -19,10 +19,10 @@
         <h3>Se connecter</h3>
 
         <label for="login_id">Login</label>
-        <input type="text" placeholder="" name="login" id="login_id" required/>
+        <input type="text" placeholder="Votre login" name="login" id="login_id" required/>
 
         <label for="mdp_id">Mot de passe</label>
-        <input type="password" placeholder="" name="mdp" id="mdp_id" required />
+        <input type="password" placeholder="Votre mot de passe" name="mdp" id="mdp_id" required />
 
         <button type="submit">Se connecter</button>
         <br>

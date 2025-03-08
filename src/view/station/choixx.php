@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulaire Météothèque - Localisation</title>
     <style>
         .location-inputs {
             display: none;
@@ -27,7 +28,7 @@
     </script>
 </head>
 <body class="bodyrecherche">
-    <h1 class="meteo-form-title">Choix d'un lieu</h1>
+    <h1 class="meteo-form-title">Formulaire Météothèque - Localisation</h1>
     <form class="meteo-form" action="../web/frontController.php" method="get">
         <?php
         // Determine current selection
@@ -126,7 +127,7 @@
             <input type="hidden" id="national" value="France" readonly>
         </div>
 
-        <button type="submit" class="meteo-button">Choisir</button>
+        <button type="submit" class="meteo-button">Créer la météothèque</button>
 
         <!-- Additional Hidden Inputs -->
         <input type="hidden" id="type_localisation" name="type_localisation" value="<?php echo $selectedType; ?>">

@@ -19,7 +19,7 @@ foreach($meteotheques as $meteotheque){
         <div class="heart-text">
           <h3 class="h3metheoteque">'.$titre.'</h3>
           <div class="heart-container">
-            <a href="../web/frontController.php?action=setFavori&controller=meteotheque&id_meteotheque=' . $UrlID . '" class="heart-link" aria-label="Lien vers example.com">
+            <a href="../web/frontController.php?action=setFavori&controller=meteotheque&id_meteotheque=' . $UrlID . '" class="heart-link" target="_blank" aria-label="Lien vers example.com">
               <img src="../web/assets/img/coeur-contour.png" alt="Cœur" class="'.$coeur.'">
             </a>
           </div>
@@ -33,22 +33,16 @@ foreach($meteotheques as $meteotheque){
         <a class="ametheoteque" href="../web/frontController.php?action=update&controller=meteotheque&id_meteotheque=' . $UrlID . '">Mettre à jour</a>
         </div>';
     } else if (!$estPrive){
-      echo '<div class="meteotheque">';
-            
-      if(ConnexionUtilisateur::estConnecte()){
-          echo '<div class="heart-text">
+        echo '<div class="meteotheque">
+        <div class="heart-text">
           <h3 class="h3metheoteque">'.$titre.'</h3>
           <div class="heart-container">
-              <a href="../web/frontController.php?action=setFavori&controller=meteotheque&id_meteotheque=' . $UrlID . '&page=readAll" class="heart-link" aria-label="Lien vers example.com">
-                  <img src="../web/assets/img/coeur-contour.png" alt="Cœur" class="'.$coeur.'">
-              </a>
+            <a href="../web/frontController.php?action=setFavori&controller=meteotheque&id_meteotheque=' . $UrlID . '" class="heart-link" target="_blank" aria-label="Lien vers example.com">
+              <img src="../web/assets/img/coeur-contour.png" alt="Cœur" class="'.$coeur.'">
+            </a>
           </div>
-      </div>';
-      } else {
-        echo'<h3 class="h3metheoteque">'.$titre.'</h3>';
-      }
-
-      echo '<p class="pmetheoteque">Localisation : '.htmlspecialchars($meteotheque->getLocalisation()).'</p>
+        </div>
+        <p class="pmetheoteque">Localisation : '.htmlspecialchars($meteotheque->getLocalisation()).'</p>
         <p class="pmetheoteque">Date debut : '.htmlspecialchars($meteotheque->getDateDebut()).'</p>
         <p class="pmetheoteque">Date fin : '.htmlspecialchars($meteotheque->getDateFin()).'</p>
         <a class="ametheoteque" href="../web/frontController.php?action=read&controller=meteotheque&id_meteotheque=' . $UrlID . '">Consulter</a>

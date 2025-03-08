@@ -63,9 +63,12 @@ $joursEnFrancais = array(
     'Sunday' => 'Dimanche'
 );
 <<<<<<< HEAD
+<<<<<<< HEAD
 $dateDepart = strtotime($stationpardate[1]->getDate());
 // On commence par aujourd'hui et on va jusqu à J+6 
 =======
+=======
+>>>>>>> parent of d42b70e (Merge branch 'main' of https://github.com/Samwert45/SAE-S3)
 
 $dateDepart = strtotime($stationpardate[1][1]);
 // On commence par aujourd'hui et on va jusqu à J+6
@@ -275,6 +278,7 @@ for ($i = 0; $i < 7; $i++) {
 <div class="forecast-block">
         <h2 class="forecast-title">Type de nuage</h2>
         <ul class="forecast-list">
+<<<<<<< HEAD
         <?php
     // Tableau de traduction des jours
     $joursEnFrancais = array(
@@ -290,13 +294,22 @@ for ($i = 0; $i < 7; $i++) {
     // Date de départ (premier jour)
     $dateDepart = isset($stationpardate[1][1]) ? strtotime($stationpardate[1][1]) : time();
 
+=======
+    <?php
+>>>>>>> parent of d42b70e (Merge branch 'main' of https://github.com/Samwert45/SAE-S3)
     for ($i = 1; $i <= 7; $i++) {
-        // Calcul de la date pour chaque jour à partir de la date de départ
-        $timestamp = strtotime("+" . ($i-1) . " days", $dateDepart);
-        $jourEnAnglais = date("l", $timestamp);
-        $jourEnFrancais = $joursEnFrancais[$jourEnAnglais];
+        // Check if the necessary data exists to avoid errors
+        if (isset($stationpardate[$i][1])) {
+            $timestamp = strtotime($stationpardate[$i][1]);
+            $jourEnAnglais = date("l", $timestamp);
+        } else {
+            $jourEnAnglais = "Unknown"; // Default label if the date is missing
+        }
 
+<<<<<<< HEAD
         // Gestion des données météo
+=======
+>>>>>>> parent of d42b70e (Merge branch 'main' of https://github.com/Samwert45/SAE-S3)
         if (isset($stationpardate[$i][0])) {
             $forecastValue = $stationpardate[$i][0]->getTypeNuage() ?? "No data"; // Use "No data" as default
         } else {
@@ -304,7 +317,7 @@ for ($i = 0; $i < 7; $i++) {
         }
         ?>
       <li class="forecast-item">
-    <?php echo $jourEnFrancais; ?> : 
+    <?php echo $jourEnAnglais; ?> : 
     <?php if ($forecastValue === "Aucun nuage détecté"): ?>
         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="#f39c12" style="width: 1.5rem; height: 1rem;">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z" />
@@ -396,6 +409,7 @@ new Chart(ctx, gaugeConfig);
     <h2 class="forecast-title">Type de nébulosité</h2>
     <ul class="forecast-list">
     <?php
+<<<<<<< HEAD
     // Tableau de traduction des jours
     $joursEnFrancais = array(
         'Monday' => 'Lundi',
@@ -410,23 +424,30 @@ new Chart(ctx, gaugeConfig);
     // Date de départ (premier jour)
     $dateDepart = isset($stationpardate[1][1]) ? strtotime($stationpardate[1][1]) : time();
 
+=======
+>>>>>>> parent of d42b70e (Merge branch 'main' of https://github.com/Samwert45/SAE-S3)
     for ($i = 1; $i <= 7; $i++) {
         // Initialize default values
         $jourEnAnglais = "Unknown";
-        $forecastValue = "données indisponibles";
+        $forecastValue = "No data";
 
-        // Calcul de la date pour chaque jour à partir de la date de départ
-        $timestamp = strtotime("+" . ($i-1) . " days", $dateDepart);
-        $jourEnAnglais = date("l", $timestamp);
-        $jourEnFrancais = $joursEnFrancais[$jourEnAnglais];
+        // Check if the date exists and process it
+        if (isset($stationpardate[$i][1])) {
+            $timestamp = strtotime($stationpardate[$i][1]);
+            $jourEnAnglais = date("l", $timestamp);
+        }
 
         // Check if the object exists and get the value
         if (isset($stationpardate[$i][0])) {
+<<<<<<< HEAD
             $forecastValue = $stationpardate[$i][0]->getnebulositetotal() ?? "données indisponibles";
+=======
+            $forecastValue = $stationpardate[$i][0]->getnebulositetotal() ?? "No data";
+>>>>>>> parent of d42b70e (Merge branch 'main' of https://github.com/Samwert45/SAE-S3)
         }
         ?>
         <li class="forecast-item">
-            <?php echo $jourEnFrancais; ?> : <span class="forecast-value"><?php echo $forecastValue; ?> </span>
+            <?php echo $jourEnAnglais; ?> : <span class="forecast-value"><?php echo $forecastValue; ?> </span>
         </li>
     <?php } ?>
 </ul>
@@ -555,6 +576,7 @@ for ($i = 0; $i < 7; $i++) {
         
     <ul class="forecast-list">
     <?php
+<<<<<<< HEAD
     // Tableau de traduction des jours
     $joursEnFrancais = array(
         'Monday' => 'Lundi',
@@ -584,6 +606,17 @@ for ($i = 0; $i < 7; $i++) {
             <?php echo ($visibilite != 0) ? $visibilite . ' m' : 'données indisponibles'; ?>
         </span>
     </li>
+=======
+    for ($i = 1; $i <= 7; $i++) {
+        $timestamp = isset($stationpardate[$i][1]) ? strtotime($stationpardate[$i][1]) : null;
+        $jourEnAnglais = $timestamp ? date("l", $timestamp) : "N/A";
+        $visibilite = isset($stationpardate[$i][0]) ? ($stationpardate[$i][0]->getvisibilitehorizontale() ?? 0) : 0;
+    ?>
+        <li class="forecast-item">
+            <?php echo $jourEnAnglais; ?> :
+            <span class="forecast-value"><?php echo $visibilite; ?> m</span>
+        </li>
+>>>>>>> parent of d42b70e (Merge branch 'main' of https://github.com/Samwert45/SAE-S3)
     <?php } ?>
 </ul>
 </div>
@@ -591,6 +624,7 @@ for ($i = 0; $i < 7; $i++) {
     <h2 class="forecast-title">Tendance de la pression atmosphérique</h2>
     <ul class="forecast-list">
     <?php
+<<<<<<< HEAD
     // Tableau de traduction des jours
     $joursEnFrancais = array(
         'Monday' => 'Lundi',
@@ -612,10 +646,15 @@ for ($i = 0; $i < 7; $i++) {
         $jourEnFrancais = $joursEnFrancais[$jourEnAnglais];
         
         // Récupération de la tendance barométrique
+=======
+    for ($i = 1; $i <= 1; $i++) { 
+        $timestamp = isset($stationpardate[$i][1]) ? strtotime($stationpardate[$i][1]) : null;
+        $jourEnAnglais = $timestamp ? date("l", $timestamp) : "N/A";
+>>>>>>> parent of d42b70e (Merge branch 'main' of https://github.com/Samwert45/SAE-S3)
         $tendanceBarometrique = isset($stationpardate[$i][0]) ? ($stationpardate[$i][0]->gettypetendancebarometrique() ?? 'no data') : 0;
     ?>
         <li class="forecast-item">
-            <?php echo $jourEnFrancais; ?> :
+            <?php echo $jourEnAnglais; ?> :
             <span class="forecast-value"><?php echo $tendanceBarometrique; ?></span>
         </li>
     <?php } ?>

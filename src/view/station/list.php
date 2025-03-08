@@ -12,10 +12,10 @@
 <div id="tout">
     <div id="lesdeux">
         <div id="text">
-            <h1>Bienvenue sur MeteoMonde !</h1>
+            <h1>Bienvenue sur [Nom du Site] !</h1>
             <p>Nous sommes ravis de vous accueillir sur notre plateforme innovante dédiée à la fourniture de données fiables et actualisées grâce à la puissance des API.</p>
             <p>Que vous cherchiez des informations spécifiques, des statistiques en temps réel, ou des outils pour analyser des données, notre site est conçu pour répondre à vos besoins.</p>
-            <h1>Pourquoi choisir MeteoMonde ?</h1>
+            <h1>Pourquoi choisir [Nom du Site] ?</h1>
             <p>Fiabilité : Les données sont constamment mises à jour pour garantir leur précision.</p>
             <p>Simplicité : Une interface intuitive pour une navigation fluide et agréable.</p>
         </div>

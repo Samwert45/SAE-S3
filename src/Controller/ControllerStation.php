@@ -84,12 +84,12 @@ class ControllerStation extends GenericController {
 
     public static function choix(){
         $stations = (new StationRepository())->selectAll();
-        self::afficheVue('station/choix.php', ['stations' => $stations], "Choix d'un intervalle temporel");
+        self::afficheVue('station/choix.php', ['stations' => $stations], 'Formulaire meteotheque');
     }
 
     public static function choixx(){
         $stations = (new StationRepository())->selectAll();
-        self::afficheVue('station/choixx.php', ['stations' => $stations], "Choix d'un lieu");
+        self::afficheVue('station/choixx.php', ['stations' => $stations], 'Formulaire meteotheque');
     }
 
     public static function test(){
@@ -134,7 +134,7 @@ class ControllerStation extends GenericController {
         $annee = $_GET['annee-type'];
         $valeurs= (new MeteoRepository())->fetchMeteoDataSemaine($annee,$temporalite,$typee,$valeur_lieu,$valeur_date);
         $stations = (new StationRepository())->selectAll();
-        self::afficheVue('station/test.php', ['valeurs' => $valeurs], 'Dashboard');
+        self::afficheVue('station/test.php', ['valeurs' => $valeurs], 'Formulaire meteotheque');
     }
 /*
     public static function semaine(){

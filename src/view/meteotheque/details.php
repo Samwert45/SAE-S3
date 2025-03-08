@@ -59,177 +59,145 @@
     </div>
     <div id="graphiques">
         <!-- Temperature Chart -->
-        <!-- Temperature Chart -->
-<div id="Temperature">
-    <canvas id="temperatureChart"></canvas>
-    <?php
-    // Tableau de traduction des jours
-    $joursEnFrancais = array(
-        'Monday' => 'Lundi',
-        'Tuesday' => 'Mardi',
-        'Wednesday' => 'Mercredi',
-        'Thursday' => 'Jeudi',
-        'Friday' => 'Vendredi',
-        'Saturday' => 'Samedi',
-        'Sunday' => 'Dimanche'
-    );
+        <div id="Temperature">
+            <canvas id="temperatureChart"></canvas>
+            <?php
+            $labels = [];
+            $tempValues = [];
+            $humValues = [];
 
-    $labels = [];
-    $tempValues = [];
-    $humValues = [];
-    
-    // Date de départ
-    $dateDepart = strtotime($meteotheque->getDateDebut());
-    
-    foreach ($DataMeteotheque as $index => $donnee) {
-        if ($donnee !== null) {
-            // Calcul de la date pour chaque jour
-            $timestamp = strtotime("+$index days", $dateDepart);
-            $jourEnAnglais = date("l", $timestamp);
-            $labels[] = $joursEnFrancais[$jourEnAnglais];
-            $tempValues[] = $donnee->getTemperature() ?? 0;
-            $humValues[] = $donnee->getHumidite() ?? 0;
-        }
-    }
-    ?>
-    <script>
-        const tempLabels = <?php echo json_encode($labels); ?>;
-        const tempData = <?php echo json_encode($tempValues); ?>;
+            foreach ($DataMeteotheque as $index => $donnee) {
+                if ($donnee !== null) {
+                    $timestamp = strtotime($meteotheque->getDateDebut());
+                    $timestamp = strtotime("+$index days", $timestamp);
+                    $labels[] = date("l", $timestamp);
+                    $tempValues[] = $donnee->getTemperature() ?? 0; 
+                    $humValues[] = $donnee->getHumidite() ?? 0;     
+                }
+            }
+            ?>
+            <script>
+                const tempLabels = <?php echo json_encode(array_reverse($labels)); ?>;
+                const tempData = <?php echo json_encode(array_reverse($tempValues)); ?>;
 
-        const tempConfig = {
-            type: 'line',
-            data: {
-                labels: tempLabels,
-                datasets: [{
-                    label: 'Températures (°C)',
-                    data: tempData,
-                    fill: false,
-                    borderColor: 'rgba(75, 192, 192, 1)',
-                    tension: 0.0,
-                    pointBackgroundColor: 'rgba(75, 192, 192, 1)',
-                    pointBorderColor: '#000',
-                    pointRadius: 5
-                }]
-            },
-            options: {
-                responsive: true,
-                plugins: {
-                    legend: {
-                        display: true,
-                        position: 'top',
-                        labels: {
-                            color: 'white',
-                            font: {
-                                size: 18,
-                                weight: 'bold'
+                const tempConfig = {
+                    type: 'line',
+                    data: {
+                        labels: tempLabels,
+                        datasets: [{
+                            label: 'Températures (°C)',
+                            data: tempData,
+                            fill: false,
+                            borderColor: 'rgba(75, 192, 192, 1)',
+                            tension: 0.3,
+                            pointBackgroundColor: 'rgba(75, 192, 192, 1)',
+                            pointBorderColor: '#000',
+                            pointRadius: 5
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: {
+                                display: true,
+                                position: 'top',
+                                labels: {
+                                    color: 'white',
+                                    font: {
+                                        size: 18,
+                                        weight: 'bold'
+                                    }
+                                }
+                            }
+                        },
+                        scales: {
+                            x: {
+                                title: {
+                                    display: true,
+                                    text: 'Jours'
+                                }
+                            },
+                            y: {
+                                title: {
+                                    display: true,
+                                    text: 'Températures (°C)'
+                                },
+                                min: Math.min(...tempData) - 1,
+                                max: Math.max(...tempData) + 1
                             }
                         }
                     }
-                },
-                scales: {
-                    x: {
-                        title: {
-                            display: true,
-                            text: 'Jours',
-                            color: 'white'
-                        },
-                        ticks: {
-                            color: 'white'
-                        }
+                };
+
+                new Chart(
+                    document.getElementById('temperatureChart'),
+                    tempConfig
+                );
+            </script>
+        </div>
+
+        <!-- Humidity Chart -->
+        <div id="Humidity">
+            <canvas id="humidityChart"></canvas>
+            <script>
+                const humLabels = <?php echo json_encode(array_reverse($labels)); ?>;
+                const humData = <?php echo json_encode(array_reverse($humValues)); ?>;
+
+                const humConfig = {
+                    type: 'line',
+                    data: {
+                        labels: humLabels,
+                        datasets: [{
+                            label: 'Humidité (%)',
+                            data: humData,
+                            fill: false,
+                            borderColor: 'rgb(173, 88, 19)',
+                            tension: 0.3,
+                            pointBackgroundColor: 'rgb(173, 88, 19)',
+                            pointBorderColor: '#000',
+                            pointRadius: 5
+                        }]
                     },
-                    y: {
-                        title: {
-                            display: true,
-                            text: 'Températures (°C)',
-                            color: 'white'
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: {
+                                display: true,
+                                position: 'top',
+                                labels: {
+                                    color: 'white',
+                                    font: {
+                                        size: 18,
+                                        weight: 'bold'
+                                    }
+                                }
+                            }
                         },
-                        ticks: {
-                            color: 'white'
-                        },
-                        min: Math.min(...tempData) - 1,
-                        max: Math.max(...tempData) + 1
-                    }
-                }
-            }
-        };
-
-        new Chart(
-            document.getElementById('temperatureChart'),
-            tempConfig
-        );
-    </script>
-</div>
-
-<!-- Humidity Chart -->
-<div id="Humidity">
-    <canvas id="humidityChart"></canvas>
-    <script>
-        const humLabels = <?php echo json_encode($labels); ?>;
-        const humData = <?php echo json_encode($humValues); ?>;
-
-        const humConfig = {
-            type: 'line',
-            data: {
-                labels: humLabels,
-                datasets: [{
-                    label: 'Humidité (%)',
-                    data: humData,
-                    fill: false,
-                    borderColor: 'rgb(173, 88, 19)',
-                    tension: 0.0,
-                    pointBackgroundColor: 'rgb(173, 88, 19)',
-                    pointBorderColor: '#000',
-                    pointRadius: 5
-                }]
-            },
-            options: {
-                responsive: true,
-                plugins: {
-                    legend: {
-                        display: true,
-                        position: 'top',
-                        labels: {
-                            color: 'white',
-                            font: {
-                                size: 18,
-                                weight: 'bold'
+                        scales: {
+                            x: {
+                                title: {
+                                    display: true,
+                                    text: 'Jours'
+                                }
+                            },
+                            y: {
+                                title: {
+                                    display: true,
+                                    text: 'Humidité (%)'
+                                },
+                                min: Math.min(...humData) - 1,
+                                max: Math.max(...humData) + 1
                             }
                         }
                     }
-                },
-                scales: {
-                    x: {
-                        title: {
-                            display: true,
-                            text: 'Jours',
-                            color: 'white'
-                        },
-                        ticks: {
-                            color: 'white'
-                        }
-                    },
-                    y: {
-                        title: {
-                            display: true,
-                            text: 'Humidité (%)',
-                            color: 'white'
-                        },
-                        ticks: {
-                            color: 'white'
-                        },
-                        min: Math.min(...humData) - 1,
-                        max: Math.max(...humData) + 1
-                    }
-                }
-            }
-        };
+                };
 
-        new Chart(
-            document.getElementById('humidityChart'),
-            humConfig
-        );
-    </script>
-    </div>
+                new Chart(
+                    document.getElementById('humidityChart'),
+                    humConfig
+                );
+            </script>
+        </div>
     </div>
 </div>
 </body>
