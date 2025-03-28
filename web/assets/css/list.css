@@ -329,7 +329,7 @@ margin: 0;
   background-attachment: fixed;  /* Optionnel : pour que l'image reste fixe lors du scroll */
   height: 98vh;  /* Assure que l'élément occupe toute la hauteur de l'écran */
   margin: 0;
-  overflow: hidden;
+  overflow-y: auto;
 }
 .updatemetheoteque-body{
   background-image: url('../../assets/img/1.jpg');

@@ -136,7 +136,7 @@ class MeteoRepository {
 
         switch ($type) {
             case 'station':
-                $type_defini = "numer_sta%3D$valeur_lieu%20AND";
+                $type_defini = "numer_sta%3D%22$valeur_lieu%22%20AND";
                 break;
             case 'departement':
                 $type_defini = "nom_dept%3D$valeur_lieu%20AND";
