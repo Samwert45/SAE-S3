@@ -4,126 +4,119 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Formulaire Météothèque</title>
-    <style>
-        h1 {
-            text-align: center;
-            color: #ffcc00;
-            margin-bottom: 20px;
-        }
+<style>
+h1 {
+    text-align: center;
+    color: #da8f04;
+    font-size: 2.5em;
+    margin-top: 20px;
+}
 
-        .toutsss{
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
+/* Conteneur principal */
+.toutsss {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
 
-        }
+/* Formulaire */
+form {
+    background-color: rgba(36, 36, 36, 0.8); /* Fond semi-transparent */
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    width: 90%;
+    max-width: 800px;
+    color: white;
+}
 
-        /* Style du formulaire */
-        form {
-            background-color: #222;
-            padding: 30px;
-            border-radius: 8px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-            width: 100%;
-            max-width: 800px;
-        }
+/* Groupes du formulaire */
+.form-group {
+    margin-bottom: 20px;
+}
 
-        .form-group {
-            margin-bottom: 20px;
-        }
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #fff;
+}
 
-        label {
-            display: block;
-            font-weight: bold;
-            margin-bottom: 8px;
-        }
+input[type="text"],
+input[type="date"],
+input[type="week"],
+input[type="month"],
+select {
+    width: 90%;
+    padding: 12px;
+    border-radius: 6px;
+    font-size: 1em;
+    border: none;
+    margin-top: 5px;
+    background-color: rgba(65, 65, 65, 0.5); /* Fond semi-transparent */
+    color: #fff;
+    transition: border-color 0.3s ease;
+}
 
-        input[type="text"],
-        input[type="date"],
-        input[type="week"],
-        input[type="month"],
-        select {
-            width: 90%;
-            padding: 10px;
-            margin-top: 5px;
-            border: 1px solid #ddd;
-            border-radius: 4px;
-            font-size: 16px;
-        }
+/* Focus des champs */
+input:focus,
+select:focus {
+    border-color: #da8f04;
+    outline: none;
+}
 
-        input[type="checkbox"] {
-            margin-top: 10px;
-        }
+/* Bouton de soumission */
+button {
+    background-color: #da8f04;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 5px;
+    font-size: 1.2em;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    width: 100%;
+}
 
-        select:focus, input:focus {
-            border-color: #b37400;
-            outline: none;
-        }
+button:hover {
+    background-color: #b37400;
+}
 
-        button {
-            background-color: #b37400;
-            color: white;
-            padding: 12px 20px;
-            border: none;
-            border-radius: 5px;
-            font-size: 16px;
-            cursor: pointer;
-            width: 100%;
-        }
+/* Champs cachés dynamiques */
+.date-inputs {
+    display: none;
+}
 
-        button:hover {
-            background-color:rgb(150, 98, 3);
-        }
+.date-inputs.active {
+    display: block;
+}
 
-        .date-inputs {
-            display: none;
-        }
+/* Champ de sélection région et département */
+#region, #departement {
+    
+    width: 100%;
+    padding: 10px;
+}
 
-        .date-inputs.active {
-            display: block;
-        }
+/* Responsiveness */
+@media (max-width: 768px) {
+    form {
+        width: 95%;
+        padding: 20px;
+    }
 
-        .form-group small {
-            color: #888;
-            font-size: 14px;
-        }
+    h1 {
+        font-size: 2em;
+    }
 
-        /* Style des options d'intervalles */
-        #interval-type {
-            width: 100%;
-        }
-
-        /* Style pour les options de localisation */
-        #region, #departement {
-            width: 100%;
-            padding: 10px;
-        }
-
-        /* Style de l'option personnalisée */
-        .form-group select,
-        .form-group input {
-            transition: all 0.3s ease-in-out;
-        }
-
-        @media (max-width: 768px) {
-            form{
-                margin:0%;
-                width: 300px;
-            }
-
-            .toutsss{
-                margin:0%;
-                
-            }
-
-            .body-updatemeteotheque{
-                margin:0%;
-            }
-            
-        }
-        
-    </style>
+    input,
+    select,
+    button {
+        font-size: 1em;
+    }
+}
+</style>
     <script>
         function RegOuDept() {
             const regionSelect = document.getElementById('region');

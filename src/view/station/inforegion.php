@@ -25,7 +25,7 @@
             }
 
             echo '<p class="text5">
-                station : <a href="../web/frontController.php?action=readStationDash&controller=station&station_id=' . $departementUrl . '">' . $departementHtml . '</a>
+                station : <a href="../web/frontController.php?action=readStationDash&region=' . $_GET['region'] . '&controller=station&station_id=' . $departementUrl . '">' . $departementHtml . '</a>
                 </p>';
         }
         ?>

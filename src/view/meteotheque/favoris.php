@@ -1,3 +1,5 @@
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<body class="body-fav">
 <?php
     use App\SAE3\Lib\ConnexionUtilisateur;
     use App\SAE3\model\Repository\FavorisRepository;
@@ -51,3 +53,4 @@
         }
     }
 ?>
+</body>

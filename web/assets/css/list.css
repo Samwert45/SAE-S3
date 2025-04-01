@@ -329,7 +329,15 @@ margin: 0;
   background-attachment: fixed;  /* Optionnel : pour que l'image reste fixe lors du scroll */
   height: 98vh;  /* Assure que l'élément occupe toute la hauteur de l'écran */
   margin: 0;
-  overflow: hidden;
+
+}
+.body-fav{
+  background-image: url('../../assets/img/1.jpg');
+  background-size: cover;  /* L'image couvre toute la surface disponible */
+  background-position:  center;  /* L'image commence en haut et est centrée horizontalement */
+  background-attachment: fixed;  /* Optionnel : pour que l'image reste fixe lors du scroll */
+  height: 100vh;  /* Assure que l'élément occupe toute la hauteur de l'écran */
+  margin: 0;  /* Enlève les marges par défaut du body */
 }
 .updatemetheoteque-body{
   background-image: url('../../assets/img/1.jpg');
@@ -787,6 +795,8 @@ margin: 0;
   flex-direction: column;
   justify-content: space-evenly;
   width: 100%;
+  margin: 0%;
+  
 }
 .da {
   display: flex; /* Disposition en flexbox */
@@ -800,12 +810,10 @@ margin: 0;
 }
 
 .db{ 
+  margin-left: 3%;
   display: flex;
-  justify-content: space-evenly !important;
   width: 100%;
   max-height: 50vh;
-  
-  
 }
 
 .dg {
@@ -856,17 +864,16 @@ margin: 0;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3); /* Ombre douce pour une meilleure lisibilité */
   color: #e0e0e0; /* Texte clair pour un bon contraste */
   height: 250px !important;
-  width: 400px !important;
-  margin-left: 3%;
+  width: 250px !important;
 }
 
 .type{
   display: flex;
   width: 100%;
-  margin-left: 3%;
 }
 
 #cartedash{
+  margin-top: 15%;
   display: flex;
   height: 65vh;
 }
@@ -995,19 +1002,29 @@ margin: 0;
 
 @media (max-width: 800px) {
 
+  #nebulosite {
+    margin-left: 0%;
+   
+  }
+
+  .lesdeuxparagraphes{
+    margin-top: 5%;
+  }
+
+  .forecast-block {
+    margin: 0%;
+    width: 300px !important;
+  }
+
   .body-dashboard{
     overflow: scroll;
   }
   .page-list{
     overflow: scroll;
   }
-  .db{
- display: flex;
- margin-bottom: 50px;
-  }
 
   #singleValueChart{
-    border: red 1px solid;
+    margin-left: 0%;
     width: 60% !important;
     height: 60% !important;
   }
@@ -1029,6 +1046,9 @@ margin: 0;
     width: 100%;
     max-height: 30vh;
     margin-left: 0%;
+    margin-top: 20px;
+    margin-bottom: 20px;
+
   }
 
   .da{
@@ -1036,6 +1056,7 @@ margin: 0;
   flex-direction: column;
   justify-content: space-evenly;
   width: 100%;
+  margin-left: 0%;
 }
 
 #toutdashboard {
@@ -1061,10 +1082,7 @@ margin: 0;
     width: 100%; 
   }
 
-  .db{
-    max-width: 400px;
-    width: 100%; 
-  }
+
 }
 
 
@@ -1294,11 +1312,7 @@ margin: 0;
   box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
 }
 
-.MeteoNormal {
-  display: flex; /* Affiche les éléments horizontalement */
-  justify-content: space-around; /* Espacement équitable entre les éléments */
-  align-items: flex-start; /* Aligne les éléments en haut */
-}
+
 
 .toutMeteotheque{
   display: inline-flex;
@@ -1517,9 +1531,9 @@ margin: 0;
   padding: 10px;
   font-size: 1em;
   margin-top: 5px;
-  border: 1px solid #ccc;
+
   border-radius: 5px;
-  background-color: rgba(255, 255, 255, 0.8); /* Légèrement opaque pour la lisibilité */
+  background-color: rgba(58, 58, 58, 0.8); /* Légèrement opaque pour la lisibilité */
 }
 
 .leforumee .InputAddOn {
@@ -1530,16 +1544,18 @@ margin: 0;
   font-weight: bold;
   font-size: 1em;
   display: block;
+  color: #fff;
 }
 
 .leforumee .InputAddOn-fieldee {
+  color: #fff;
   width: 100%;
   padding: 8px;
   font-size: 1em;
   margin-top: 5px;
-  border: 1px solid #ccc;
+  border: none;
   border-radius: 5px;
-  background-color: rgba(255, 255, 255, 0.8); /* Légèrement opaque pour la lisibilité */
+  background-color: rgba(59, 59, 59, 0.8); /* Légèrement opaque pour la lisibilité */
 }
 
 .leforumee .submitee {
@@ -1577,7 +1593,7 @@ margin: 0;
 
 #mdp_id,
 #mdp2_id {
-  background-color: rgba(255, 255, 255, 0.8); /* Légèrement opaque pour la lisibilité */
+  background-color: rgba(54, 54, 54, 0.8); /* Légèrement opaque pour la lisibilité */
 }
 
 
@@ -2053,7 +2069,7 @@ canvas {
  ***************************************/
 .meteo-input,
 .meteo-select {
-  width: 100%;
+  width: 80%;
   padding: 10px;
   border: none;
   border-radius: 5px;
@@ -2125,5 +2141,9 @@ optgroup {
 
   .meteo-button {
     font-size: 14px;
+  }
+
+  .MeteoNormal {
+    margin: 0%;
   }
 }
