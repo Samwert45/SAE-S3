@@ -53,16 +53,59 @@ class MeteoGranularite {
     private ?float $pressionstationMin;
     private ?float $pressionstationEcartype;
 
-
-    private ?string $typetendancebarometrique;
     private ?string $tempsPresent;
     private ?string $date;
 
     public function __construct($data) {
-        $this->setTemperature($data['temperature']);
-        $this->setTemperatureMax($data['temperatureMax']);
-        $this->setTemperatureMin($data['temperatureMin']);
-        $this->setTemperatureEcartype($data['temperatureEcartype']?? null);
+        if ($data === null) {
+            $this->setTemperature(null);
+            $this->setTemperatureMax(null);
+            $this->setTemperatureMin(null);
+            $this->setTemperatureEcartype(null);
+            $this->setHumidite(null);
+            $this->setHumiditeMax(null);
+            $this->setHumiditeMin(null);
+            $this->setHumiditeEcartype(null);
+            $this->setPression(null);
+            $this->setPressionMax(null);
+            $this->setPressionMin(null);
+            $this->setPressionEcartype(null);
+            $this->setVariationpression3h(null);
+            $this->setVariationpression3hMax(null);
+            $this->setVariationpression3hMin(null);
+            $this->setVariationpression3hEcartype(null);
+            $this->setVitesseVent(null);
+            $this->setVitesseVentMax(null);
+            $this->setVitesseVentMin(null);
+            $this->setVitesseVentEcartype(null);
+            $this->setDirectionVent(null);
+            $this->setTypeNuage('Aucun nuage détecté');
+            $this->setNebulositeTotal('Pas de nebolisté');
+            $this->setNebulositeTotalMax('Pas de nebolisté');
+            $this->setNebulositeTotalMin('Pas de nebolisté');
+            $this->setNebulositeTotalEcartype('Pas de nebolisté');
+            $this->setHauteurBasNuage('Pas de nuage');
+            $this->setVisibiliteHorizontale(null);
+            $this->setVisibiliteHorizontaleMax(null);
+            $this->setVisibiliteHorizontaleMin(null);
+            $this->setVisibiliteHorizontaleEcartype(null);
+            $this->setPressionStation(null);
+            $this->setPressionStationMax(null);
+            $this->setPressionStationMin(null);
+            $this->setPressionStationEcartype(null);
+            $this->setPrecipation(null);
+            $this->setPrecipationMax(null);
+            $this->setPrecipationMin(null);
+            $this->setPrecipationEcartype(null);
+            $this->setTempsPresent(null);
+            $this->setDate(null);
+            return;
+        }
+
+        $this->setTemperature($data['temperature'] ?? null);
+        $this->setTemperatureMax($data['temperatureMax'] ?? null);
+        $this->setTemperatureMin($data['temperatureMin'] ?? null);
+        $this->setTemperatureEcartype($data['temperatureEcartype'] ?? null);
 
         $this->setHumidite($data['humidite'] ?? 1);
         $this->setHumiditeMax($data['humiditeMax'] ?? 1);
@@ -89,27 +132,26 @@ class MeteoGranularite {
 
         $this->setHauteurBasNuage($data['hauteur_base_nuages_inferieur'] ?? 'Pas de nuage');
 
-        $this->setVisibiliteHorizontale($data['visibilite_horizontale'] );
-        $this->setVisibiliteHorizontaleMax($data['visibilite_horizontaleMax'] );
-        $this->setVisibiliteHorizontaleMin($data['visibilite_horizontaleMin'] );
-        $this->setVisibiliteHorizontaleEcartype($data['visibilite_horizontaleEcartype']?? null );
+        $this->setVisibiliteHorizontale($data['visibilite_horizontale'] ?? null);
+        $this->setVisibiliteHorizontaleMax($data['visibilite_horizontaleMax'] ?? null);
+        $this->setVisibiliteHorizontaleMin($data['visibilite_horizontaleMin'] ?? null);
+        $this->setVisibiliteHorizontaleEcartype($data['visibilite_horizontaleEcartype'] ?? null);
 
-        $this->setPressionStation($data['pression_station']);
-        $this->setPressionStationMax($data['pression_stationMax']);
-        $this->setPressionStationMin($data['pression_stationMin']);
-        $this->setPressionStationEcartype($data['pression_stationEcartype']?? null);
+        $this->setPressionStation($data['pression_station'] ?? null);
+        $this->setPressionStationMax($data['pression_stationMax'] ?? null);
+        $this->setPressionStationMin($data['pression_stationMin'] ?? null);
+        $this->setPressionStationEcartype($data['pression_stationEcartype'] ?? null);
         
-        $this->setPrecipation($data['precipitation']?? null);
-        $this->setPrecipationMax($data['precipitationMax']?? null);
-        $this->setPrecipationMin($data['precipitationMin']?? null);
-        $this->setPrecipationEcartype($data['precipitationEcartype']?? null);
+        $this->setPrecipation($data['precipitation'] ?? null);
+        $this->setPrecipationMax($data['precipitationMax'] ?? null);
+        $this->setPrecipationMin($data['precipitationMin'] ?? null);
+        $this->setPrecipationEcartype($data['precipitationEcartype'] ?? null);
 
-        $this->setVariationPression3h($data['variation_pression_3h'] );
-        $this->setVariationPression3hMax($data['variation_pression_3hMax'] );
-        $this->setVariationPression3hMin($data['variation_pression_3hMin'] );
-        $this->setVariationPression3hEcartype($data['variation_pression_3hEcartype']?? null );
+        $this->setVariationpression3h($data['variation_pression_3h'] ?? null);
+        $this->setVariationpression3hMax($data['variation_pression_3hMax'] ?? null);
+        $this->setVariationpression3hMin($data['variation_pression_3hMin'] ?? null);
+        $this->setVariationpression3hEcartype($data['variation_pression_3hEcartype'] ?? null);
 
-        $this->setTypetendancebarometrique($data['type_tendance_barometrique']);
         $this->setTempsPresent($data['temps_present'] ?? null);
         $this->setDate($data['date'] ?? null);
     }
@@ -223,25 +265,21 @@ class MeteoGranularite {
     public function getPressionStationEcartype() { return $this->pressionstationEcartype; }
     public function setPressionStationEcartype($pressionstationEcartype) { $this->pressionstationEcartype = $pressionstationEcartype; }
 
-    public function setVariationpression3h($value) { $this->variationpression3h = $value;}
+    public function setVariationpression3h($data) { $this->variationpression3h = $data;}
     
     public function getVariationpression3h() {return $this->variationpression3h; }
     
-    public function setVariationpression3hMax($value) {$this->variationpression3hMax = $value;}
+    public function setVariationpression3hMax($data) {$this->variationpression3hMax = $data;}
     
     public function getVariationpression3hMax() {return $this->variationpression3hMax;}
     
-    public function setVariationpression3hMin($value) {$this->variationpression3hMin = $value;}
+    public function setVariationpression3hMin($data) {$this->variationpression3hMin = $data;}
     
     public function getVariationpression3hMin() {return $this->variationpression3hMin;}
     
-    public function setVariationpression3hEcartype($value) {$this->variationpression3hEcartype = $value;}
+    public function setVariationpression3hEcartype($data) {$this->variationpression3hEcartype = $data;}
     
     public function getVariationpression3hEcartype() {return $this->variationpression3hEcartype;}
-
-    public function setTypetendancebarometrique($value) {$this->typetendancebarometrique = $value;}
-    
-    public function getTypetendancebarometrique() {return $this->typetendancebarometrique;}
 
     public function getDate() { return $this->date; }
     public function setDate($date) { $this->date = $date; }
@@ -295,7 +333,4 @@ class MeteoGranularite {
             return "Erreur lors de la lecture des descriptions barométriques";
         }
     }
-
-
-
 }

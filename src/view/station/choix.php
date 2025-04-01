@@ -8,13 +8,6 @@
         .date-inputs {
             display: none;
         }
-        .meteo-form-group {
-            margin: 15px 0;
-        }
-        .meteo-select, .meteo-input {
-            padding: 8px;
-            margin: 5px 0;
-        }
     </style>
     <script>
         function updateDateInputs() {
@@ -32,70 +25,18 @@
             // Mettre à jour la valeur du type d'intervalle dans l'input caché
             document.getElementById('type_localisation').value = intervalType;
         }
-
-        function generateWeekOptions() {
-            const weekSelect = document.getElementById('semaine');
-            const currentDate = new Date();
-            const currentYear = currentDate.getFullYear();
-
-            // Générer les options pour les 5 dernières années jusqu'aux 5 prochaines années
-            for (let year = currentYear - 5; year <= currentYear + 5; year++) {
-                const optgroup = document.createElement('optgroup');
-                optgroup.label = year;
-
-                // Générer 52 semaines pour chaque année
-                for (let week = 1; week <= 52; week++) {
-                    const option = document.createElement('option');
-                    const weekNum = week.toString().padStart(2, '0');
-                    option.value = `${year}-W${weekNum}`;
-                    option.textContent = `Semaine ${weekNum} de ${year}`;
-                    optgroup.appendChild(option);
-                }
-
-                weekSelect.appendChild(optgroup);
-            }
-        }
-
-        function generateMonthOptions() {
-            const monthSelect = document.getElementById('mois');
-            const currentDate = new Date();
-            const currentYear = currentDate.getFullYear();
-            const months = [
-                'Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin',
-                'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre'
-            ];
-
-            // Générer les options pour les 5 dernières années jusqu'aux 5 prochaines années
-            for (let year = currentYear - 5; year <= currentYear + 5; year++) {
-                const optgroup = document.createElement('optgroup');
-                optgroup.label = year;
-
-                months.forEach((month, index) => {
-                    const option = document.createElement('option');
-                    const monthNum = (index + 1).toString().padStart(2, '0');
-                    option.value = `${year}-${monthNum}`;
-                    option.textContent = `${month} ${year}`;
-                    optgroup.appendChild(option);
-                });
-
-                monthSelect.appendChild(optgroup);
-            }
-        }
-
-        // Initialiser les sélecteurs au chargement de la page
-        window.onload = function() {
-            generateWeekOptions();
-            generateMonthOptions();
-        };
     </script>
 </head>
 <body class="bodyrecherche">
     <h1 class="meteo-form-title">Choix d'un intervalle temporel</h1>
     <form class="meteo-form" action="../web/frontController.php" method="get">
+
+        <!-- Champ caché pour stocker le type -->
         <input type="hidden" id="type_localisation" name="type_localisation" value="">
         <input type="hidden" id="controller" name="controller" value="station">
         <input type="hidden" id="action" name="action" value="choixx">
 
+        <!-- Sélection du type d'intervalle -->
         <div class="meteo-form-group">
             <label for="interval-type" class="meteo-label">Type d'intervalle :</label>
             <select id="interval-type" class="meteo-select" name="type" onchange="updateDateInputs()">
@@ -108,6 +49,8 @@
             </select>
         </div>
 
+        <!-- Sélection de semaine -->
+
         <div id="jour-inputs" class="date-inputs meteo-form-group">
             <label for="jour" class="meteo-label">Sélectionner un jour :</label>
             <input type="date" id="jour" name="jour" class="meteo-input">
@@ -115,14 +58,16 @@
 
         <div id="semaine-inputs" class="date-inputs meteo-form-group">
             <label for="semaine" class="meteo-label">Sélectionner une semaine :</label>
-            <select id="semaine" name="semaine" class="meteo-select"></select>
+            <input type="week" id="semaine" name="semaine" class="meteo-input">
         </div>
 
+        <!-- Sélection de mois -->
         <div id="mois-inputs" class="date-inputs meteo-form-group">
             <label for="mois" class="meteo-label">Sélectionner un mois :</label>
-            <select id="mois" name="mois" class="meteo-select"></select>
+            <input type="month" id="mois" name="mois" class="meteo-input">
         </div>
 
+        <!-- Sélection de saison -->
         <div id="saison-inputs" class="date-inputs meteo-form-group">
             <label for="saison" class="meteo-label">Sélectionner une saison :</label>
             <select id="saison" name="saison" class="meteo-select">
@@ -140,6 +85,7 @@
             </select>
         </div>
 
+        <!-- Sélection d'année -->
         <div id="annee-inputs" class="date-inputs meteo-form-group">
             <label for="annee" class="meteo-label">Sélectionner une année :</label>
             <select id="annee" name="annee" class="meteo-select">
