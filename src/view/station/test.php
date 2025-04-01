@@ -34,7 +34,7 @@ if (isset($valeurs) && $valeurs !== null) {
         
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: var(--background-dark);
+            background-image: url('../../../web/assets/img/8.jpg');
             color: var(--text-color);
             line-height: 1.6;
             min-height: 100vh;
@@ -43,8 +43,8 @@ if (isset($valeurs) && $valeurs !== null) {
         }
         
         .dashboard-container {
-            width: 90%;
-            max-width: 1200px;
+            width: 150%;
+            max-width: 1500px;
             margin: 0 auto;
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -58,17 +58,6 @@ if (isset($valeurs) && $valeurs !== null) {
             z-index: 1;
         }
         
-        .dashboard-header {
-            grid-column: 1 / -1;
-            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
-            border-radius: 10px;
-            padding: 1.5rem;
-            margin-bottom: 1rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-        }
         
         .dashboard-header h1 {
             font-size: 1.8rem;
@@ -253,7 +242,7 @@ if (isset($valeurs) && $valeurs !== null) {
                 </div>
             </div>
             <div class="card-value">
-                <?php echo htmlspecialchars($valeurs->getTemperature() ?? "N/A"); ?>
+                <?php echo htmlspecialchars(substr($valeurs->getTemperature(), 0,6) ?? "N/A"); ?>
                 <span class="card-unit">°C</span>
             </div>
             <?php if (method_exists($valeurs, 'getTemperatureMin') && method_exists($valeurs, 'getTemperatureMax')): ?>
@@ -268,15 +257,6 @@ if (isset($valeurs) && $valeurs !== null) {
                 </span>
             </div>
             <?php endif; ?>
-            <div class="card-footer">
-                <?php if (method_exists($valeurs, 'getTemperatureEcartype')): ?>
-                <i class="fas fa-chart-bar trend-icon"></i>
-                <span>Écart-type: <?php echo htmlspecialchars($valeurs->getTemperatureEcartype() ?? "N/A"); ?></span>
-                <?php else: ?>
-                <i class="fas fa-info-circle trend-icon"></i>
-                <span>Mesure actuelle</span>
-                <?php endif; ?>
-            </div>
         </div>
         
         <!-- Humidity Card -->
@@ -288,7 +268,7 @@ if (isset($valeurs) && $valeurs !== null) {
                 </div>
             </div>
             <div class="card-value">
-                <?php echo htmlspecialchars($valeurs->getHumidite() ?? "N/A"); ?>
+                <?php echo htmlspecialchars(substr($valeurs->getHumidite(), 0, 6) ?? "N/A"); ?>
                 <span class="card-unit">%</span>
             </div>
             <?php if (method_exists($valeurs, 'getHumiditeMin') && method_exists($valeurs, 'getHumiditeMax')): ?>
@@ -303,15 +283,6 @@ if (isset($valeurs) && $valeurs !== null) {
                 </span>
             </div>
             <?php endif; ?>
-            <div class="card-footer">
-                <?php if (method_exists($valeurs, 'getHumiditeEcartype')): ?>
-                <i class="fas fa-chart-bar trend-icon"></i>
-                <span>Écart-type: <?php echo htmlspecialchars($valeurs->getHumiditeEcartype() ?? "N/A"); ?>%</span>
-                <?php else: ?>
-                <i class="fas fa-info-circle trend-icon"></i>
-                <span>Mesure actuelle</span>
-                <?php endif; ?>
-            </div>
         </div>
         
         <!-- Pressure Card -->
@@ -323,8 +294,8 @@ if (isset($valeurs) && $valeurs !== null) {
                 </div>
             </div>
             <div class="card-value">
-                <?php echo htmlspecialchars($valeurs->getPression() ?? "N/A"); ?>
-                <span class="card-unit">Pa</span>
+                <?php echo htmlspecialchars(substr($valeurs->getPression() / 100, 0, 6) ?? "N/A"); ?>
+                <span class="card-unit">hPa</span>
             </div>
             <div class="value-conversion">
                 <?php echo htmlspecialchars(($valeurs->getPression() / 100) ?? "N/A"); ?> hPa
@@ -341,15 +312,6 @@ if (isset($valeurs) && $valeurs !== null) {
                 </span>
             </div>
             <?php endif; ?>
-            <div class="card-footer">
-                <?php if (method_exists($valeurs, 'getPressionEcartype')): ?>
-                <i class="fas fa-chart-bar trend-icon"></i>
-                <span>Écart-type: <?php echo htmlspecialchars(($valeurs->getPressionEcartype() / 100) ?? "N/A"); ?> hPa</span>
-                <?php else: ?>
-                <i class="fas fa-info-circle trend-icon"></i>
-                <span>Mesure actuelle</span>
-                <?php endif; ?>
-            </div>
         </div>
         
         <!-- Nebulosity Card -->
@@ -361,7 +323,7 @@ if (isset($valeurs) && $valeurs !== null) {
                 </div>
             </div>
             <div class="card-value">
-                <?php echo htmlspecialchars($valeurs->getNebulositeTotal() ?? "N/A"); ?>
+                <?php echo htmlspecialchars(substr($valeurs->getNebulositeTotal(), 0, 6) ?? "N/A"); ?>
             </div>
             <?php if (method_exists($valeurs, 'getNebulositeTotalMin') && method_exists($valeurs, 'getNebulositeTotalMax')): ?>
             <div class="temp-minmax">
@@ -375,15 +337,6 @@ if (isset($valeurs) && $valeurs !== null) {
                 </span>
             </div>
             <?php endif; ?>
-            <div class="card-footer">
-                <?php if (method_exists($valeurs, 'getNebulositeTotalEcartype')): ?>
-                <i class="fas fa-chart-bar trend-icon"></i>
-                <span>Écart-type: <?php echo htmlspecialchars($valeurs->getNebulositeTotalEcartype() ?? "N/A"); ?></span>
-                <?php else: ?>
-                <i class="fas fa-info-circle trend-icon"></i>
-                <span>Mesure actuelle</span>
-                <?php endif; ?>
-            </div>
         </div>
         
         <!-- Visibility Card -->
@@ -395,7 +348,7 @@ if (isset($valeurs) && $valeurs !== null) {
                 </div>
             </div>
             <div class="card-value">
-                <?php echo htmlspecialchars($valeurs->getVisibiliteHorizontale() ?? "N/A"); ?>
+                <?php echo htmlspecialchars(substr($valeurs->getVisibiliteHorizontale(), 0, 8) ?? "N/A"); ?>
                 <span class="card-unit">km</span>
             </div>
             <?php if (method_exists($valeurs, 'getVisibiliteHorizontaleMin') && method_exists($valeurs, 'getVisibiliteHorizontaleMax')): ?>
@@ -410,15 +363,6 @@ if (isset($valeurs) && $valeurs !== null) {
                 </span>
             </div>
             <?php endif; ?>
-            <div class="card-footer">
-                <?php if (method_exists($valeurs, 'getVisibiliteHorizontaleEcartype')): ?>
-                <i class="fas fa-chart-bar trend-icon"></i>
-                <span>Écart-type: <?php echo htmlspecialchars($valeurs->getVisibiliteHorizontaleEcartype() ?? "N/A"); ?> km</span>
-                <?php else: ?>
-                <i class="fas fa-info-circle trend-icon"></i>
-                <span>Mesure actuelle</span>
-                <?php endif; ?>
-            </div>
         </div>
         
         <!-- Station Pressure Card -->
@@ -430,11 +374,11 @@ if (isset($valeurs) && $valeurs !== null) {
                 </div>
             </div>
             <div class="card-value">
-                <?php echo htmlspecialchars($valeurs->getPressionStation() ?? "N/A"); ?>
-                <span class="card-unit">Pa</span>
+                <?php echo htmlspecialchars(substr($valeurs->getPressionStation() / 100,0 ,6) ?? "N/A"); ?>
+                <span class="card-unit">hPa</span>
             </div>
             <div class="value-conversion">
-                <?php echo htmlspecialchars(($valeurs->getPressionStation() / 100) ?? "N/A"); ?> hPa
+                <?php echo htmlspecialchars((substr($valeurs->getPressionStation() ,0,6)) ?? "N/A"); ?> Pa
             </div>
             <?php if (method_exists($valeurs, 'getPressionStationMin') && method_exists($valeurs, 'getPressionStationMax')): ?>
             <div class="temp-minmax">
@@ -448,15 +392,6 @@ if (isset($valeurs) && $valeurs !== null) {
                 </span>
             </div>
             <?php endif; ?>
-            <div class="card-footer">
-                <?php if (method_exists($valeurs, 'getPressionStationEcartype')): ?>
-                <i class="fas fa-chart-bar trend-icon"></i>
-                <span>Écart-type: <?php echo htmlspecialchars(($valeurs->getPressionStationEcartype() / 100) ?? "N/A"); ?> hPa</span>
-                <?php else: ?>
-                <i class="fas fa-info-circle trend-icon"></i>
-                <span>Mesure actuelle</span>
-                <?php endif; ?>
-            </div>
         </div>
         
         <!-- Pressure Variation Card -->
@@ -471,40 +406,40 @@ if (isset($valeurs) && $valeurs !== null) {
                 <?php 
                 // Check which method exists and use the appropriate one
                 if (method_exists($valeurs, 'getVariationpression3h')) {
-                    echo htmlspecialchars($valeurs->getVariationpression3h() ?? "N/A");
+                    echo htmlspecialchars(substr($valeurs->getVariationpression3h() / 100, 0,6) ?? "N/A");
                 } else if (method_exists($valeurs, 'getVariationPressionEn3h')) {
-                    echo htmlspecialchars($valeurs->getVariationPressionEn3h() ?? "N/A");
+                    echo htmlspecialchars(substr($valeurs->getVariationPressionEn3h() / 100,0,6) ?? "N/A");
                 } else {
                     echo "N/A";
                 }
                 ?>
-                <span class="card-unit">Pa</span>
+                <span class="card-unit">hPa</span>
             </div>
             <div class="value-conversion">
                 <?php 
                 $variationValue = null;
                 if (method_exists($valeurs, 'getVariationpression3h')) {
-                    $variationValue = $valeurs->getVariationpression3h();
+                    $variationValue = substr($valeurs->getVariationpression3h(), 0,6);
                 } else if (method_exists($valeurs, 'getVariationPressionEn3h')) {
-                    $variationValue = $valeurs->getVariationPressionEn3h();
+                    $variationValue = substr($valeurs->getVariationPressionEn3h(), 0,6);
                 }
                 
                 if ($variationValue !== null) {
-                    echo htmlspecialchars($variationValue / 100);
+                    echo htmlspecialchars(substr($variationValue ,0,6) ?? "N/A");
                 } else {
                     echo "N/A";
                 }
-                ?> hPa
+                ?> Pa
             </div>
             <?php if ((method_exists($valeurs, 'getVariationpression3hMin') && method_exists($valeurs, 'getVariationpression3hMax'))): ?>
             <div class="temp-minmax">
                 <span class="temp-min">
                     <i class="fas fa-arrow-down"></i> 
-                    Min: <?php echo htmlspecialchars(($valeurs->getVariationpression3hMin() / 100) ?? "N/A"); ?> hPa
+                    Min: <?php echo htmlspecialchars((substr($valeurs->getVariationpression3hMin() / 100,0,6)) ?? "N/A"); ?> hPa
                 </span>
                 <span class="temp-max">
                     <i class="fas fa-arrow-up"></i> 
-                    Max: <?php echo htmlspecialchars(($valeurs->getVariationpression3hMax() / 100) ?? "N/A"); ?> hPa
+                    Max: <?php echo htmlspecialchars((substr($valeurs->getVariationpression3hMax() / 100,0,6)) ?? "N/A"); ?> hPa
                 </span>
             </div>
             <?php endif; ?>
@@ -512,9 +447,9 @@ if (isset($valeurs) && $valeurs !== null) {
                 <?php 
                 $variation = 0;
                 if (method_exists($valeurs, 'getVariationpression3h')) {
-                    $variation = $valeurs->getVariationpression3h() ?? 0;
+                    $variation = substr($valeurs->getVariationpression3h(),0,6) ?? 0;
                 } else if (method_exists($valeurs, 'getVariationPressionEn3h')) {
-                    $variation = $valeurs->getVariationPressionEn3h() ?? 0;
+                    $variation = substr($valeurs->getVariationPressionEn3h(),0,6) ?? 0;
                 }
                 
                 if ($variation > 0) {
@@ -540,30 +475,21 @@ if (isset($valeurs) && $valeurs !== null) {
                 </div>
             </div>
             <div class="card-value">
-                <?php echo htmlspecialchars($valeurs->getVitesseVent() ?? "N/A"); ?>
+                <?php echo htmlspecialchars(substr($valeurs->getVitesseVent(),0,6) ?? "N/A"); ?>
                 <span class="card-unit">km/h</span>
             </div>
             <?php if (method_exists($valeurs, 'getVitesseVentMin') && method_exists($valeurs, 'getVitesseVentMax')): ?>
             <div class="temp-minmax">
                 <span class="temp-min">
                     <i class="fas fa-arrow-down"></i> 
-                    Min: <?php echo htmlspecialchars($valeurs->getVitesseVentMin() ?? "N/A"); ?> km/h
+                    Min: <?php echo htmlspecialchars(substr($valeurs->getVitesseVentMin(),0,6) ?? "N/A"); ?> km/h
                 </span>
                 <span class="temp-max">
                     <i class="fas fa-arrow-up"></i> 
-                    Max: <?php echo htmlspecialchars($valeurs->getVitesseVentMax() ?? "N/A"); ?> km/h
+                    Max: <?php echo htmlspecialchars(substr($valeurs->getVitesseVentMax(),0,6) ?? "N/A"); ?> km/h
                 </span>
             </div>
             <?php endif; ?>
-            <div class="card-footer">
-                <?php if (method_exists($valeurs, 'getVitesseVentEcartype')): ?>
-                <i class="fas fa-chart-bar trend-icon"></i>
-                <span>Écart-type: <?php echo htmlspecialchars($valeurs->getVitesseVentEcartype() ?? "N/A"); ?> km/h</span>
-                <?php else: ?>
-                <i class="fas fa-info-circle trend-icon"></i>
-                <span>Mesure actuelle</span>
-                <?php endif; ?>
-            </div>
         </div>
         
         <!-- Wind Direction Card -->
@@ -593,7 +519,7 @@ if (isset($valeurs) && $valeurs !== null) {
                 </div>
             </div>
             <div class="card-value" style="font-size: 1.6rem;">
-                <?php echo htmlspecialchars($valeurs->getTypeNuage() ?? "N/A"); ?>
+                <?php echo htmlspecialchars(substr($valeurs->getTypeNuage(),0,6) ?? "N/A"); ?>
             </div>
             <div class="card-footer">
                 <i class="fas fa-info-circle trend-icon"></i>
@@ -611,11 +537,14 @@ if (isset($valeurs) && $valeurs !== null) {
                 </div>
             </div>
             <div class="card-value" style="font-size: 1.6rem;">
-                <?php echo htmlspecialchars($valeurs->getTempsPresent() ?? "N/A"); ?>
+                <?php 
+                $date = $valeurs->getDate() ?? null;
+                echo $date ? htmlspecialchars(date('d/m/Y', strtotime($date))) : "N/A"; 
+                ?>
             </div>
             <div class="card-footer">
                 <i class="fas fa-calendar-day trend-icon"></i>
-                <span>Dernière mise à jour: <?php echo htmlspecialchars($valeurs->getDate() ?? "N/A"); ?></span>
+                <span>Dernière mise à jour</span>
             </div>
         </div>
         
