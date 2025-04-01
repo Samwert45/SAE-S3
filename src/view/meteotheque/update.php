@@ -105,23 +105,6 @@
         .form-group input {
             transition: all 0.3s ease-in-out;
         }
-
-        @media (max-width: 768px) {
-            form{
-                margin:0%;
-                width: 300px;
-            }
-
-            .toutsss{
-                margin:0%;
-                
-            }
-
-            .body-updatemeteotheque{
-                margin:0%;
-            }
-            
-        }
         
     </style>
     <script>

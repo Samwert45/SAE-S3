@@ -78,8 +78,6 @@ if (isset($valeurs) && $valeurs !== null) {
   </body>
   </html>";
 } else {
-    echo "
-    <meta name='viewport' content='width=device-width, initial-scale=1.0'>
-    Erreur il n'y a pas de valeurs.";
+    echo "Erreur : L'objet \$valeurs n'est pas initialisé.";
 }
 ?>
