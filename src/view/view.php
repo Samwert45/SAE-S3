@@ -4,7 +4,9 @@
     <meta charset="UTF-8">
         <title><?php echo htmlspecialchars($pagetitle, ENT_QUOTES, 'UTF-8'); ?></title>
         <link rel="stylesheet" href="../web/assets/css/list.css">
+        <link rel="stylesheet" href="../web/assets/css/ChatBot.css">
         <script src="../web/assets/js/carousel.js"></script>
+        <script src="../web/assets/js/ChatBot.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
         <link rel="icon" href="../web/assets/img/logo.png" type="image/x-icon">
     </head>
@@ -15,6 +17,7 @@
                     <li><a class='nava' href="../web/frontController.php?action=readAll&controller=station">Accueil</a></li>
                     <li><a class='nava' href="../web/frontController.php?action=choix&controller=station">Recherche</a></li>
                     <li><a class='nava' href="../web/frontController.php?action=readAll&controller=meteotheque">Meteotheques</a></li>
+                    <li><a class='nava' href="../web/frontController.php?action=support&controller=utilisateur">Aide</a></li>
                     <?php 
                         use App\SAE3\Lib\ConnexionUtilisateur;
                         if (!ConnexionUtilisateur::estConnecte()){
@@ -55,7 +58,22 @@
                 }
             }
             require __DIR__ . "/{$cheminVueBody}";
+            
             ?>
+            <button id="chatButton">💬</button>
+    
+    <div id="chatContainer">
+        <div id="chatHeader">
+            <h3>Chat</h3>
+        </div>
+
+        <div id="messages"></div>
+
+            <form id="messageForm">
+                <input type="text" id="message" placeholder="Type a message..." />
+                <button type="submit">→</button>
+            </form>
+        </div>
         </main>
     </body>
 </html>

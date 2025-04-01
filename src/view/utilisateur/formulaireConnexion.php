@@ -15,7 +15,7 @@
         <div class="shape"></div>
         <div class="shape"></div>
     </div>
-    <form method="post" action="../web/frontController.php?action=connecter&controller=utilisateur">
+    <form method="post" action="../web/frontController.php?action=connecter&controller=utilisateur" id="formulaireConnexion">
         <h3>Se connecter</h3>
 
         <label for="login_id">Login</label>
