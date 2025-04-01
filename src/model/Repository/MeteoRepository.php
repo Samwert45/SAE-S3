@@ -3,6 +3,7 @@
 namespace App\SAE3\model\Repository;
 
 use App\SAE3\model\DataObject\Meteo;
+use App\SAE3\model\DataObject\MeteoGranularite;
 
 class MeteoRepository {
 
@@ -229,7 +230,7 @@ class MeteoRepository {
         }
 
         if (isset($data['results'][0])) {
-            return new Meteo($data['results'][0]);
+            return new MeteoGranularite($data['results'][0]);
         }
 
         return null;
