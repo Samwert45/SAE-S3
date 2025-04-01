@@ -67,6 +67,9 @@ class Meteo {
     }
 
     public function getVitesseVent() {
+        if ($this->vitesseVent == NULL) {
+            return 0;
+        }
         return $this->vitesseVent;
     }
 
