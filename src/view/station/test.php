@@ -264,7 +264,7 @@ if (isset($valeurs) && $valeurs !== null) {
                 </span>
                 <span class="temp-max">
                     <i class="fas fa-arrow-up"></i> 
-                    Max: <?php echo htmlspecialchars($valeurs->getTemperatureMax() ?? "N/A"); ?>°C
+                    Max: <?php echo htmlspecialchars($valeurs->getTemperatureMax()?? "N/A"); ?>°C
                 </span>
             </div>
             <?php endif; ?>

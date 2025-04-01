@@ -63,7 +63,7 @@ $joursEnFrancais = array(
     'Sunday' => 'Dimanche'
 );
 
-$dateDepart = strtotime($stationpardate[0]->getDate());
+$dateDepart = strtotime($stationpardate[1][1]);
 // On commence par aujourd'hui et on va jusqu à J+6 
 
 for ($i = 0; $i < 7; $i++) {
@@ -72,8 +72,8 @@ for ($i = 0; $i < 7; $i++) {
     // Traduire le jour en français
     $labels2[] = $joursEnFrancais[$jourEnAnglais];
     
-    if (isset($stationpardate[$i+1])) {
-        $values2[] = $stationpardate[$i+1]->getPression() ?? 0;
+    if (isset($stationpardate[$i+1][0])) {
+        $values2[] = $stationpardate[$i+1][0]->getPression() /100 ?? 0;
     } else {
         $values2[] = 0;
     }
