@@ -5,6 +5,7 @@
         <title><?php echo htmlspecialchars($pagetitle, ENT_QUOTES, 'UTF-8'); ?></title>
         <link rel="stylesheet" href="../web/assets/css/list.css">
         <link rel="stylesheet" href="../web/assets/css/ChatBot.css">
+        <script src="../web/assets/js/carousel.js"></script>
         <script src="../web/assets/js/ChatBot.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
         <link rel="icon" href="../web/assets/img/logo.png" type="image/x-icon">
