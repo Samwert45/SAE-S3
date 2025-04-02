@@ -152,6 +152,12 @@ class ControllerUtilisateur extends GenericController{
         self::afficheVue('utilisateur/test.php', ['mdp' => $mdp], 'Détail utilisateur');
     }
 
+    public static function support(){
+        //if (ConnexionUtilisateur::estConnecte()){
+            self::afficheVue('utilisateur/support.php', [], 'Aide utilisateur');
+        //}
+    }
+
 }
 
 
