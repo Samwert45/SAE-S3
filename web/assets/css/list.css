@@ -858,7 +858,7 @@ margin: 0;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3); /* Ombre douce pour une meilleure lisibilité */
   color: #e0e0e0; /* Texte clair pour un bon contraste */
   height: 250px !important;
-  width: 400px !important;
+  width: 320px !important;
   margin-left: 3%;
 }
 
@@ -1009,7 +1009,6 @@ margin: 0;
   }
 
   #singleValueChart{
-    border: red 1px solid;
     width: 60% !important;
     height: 60% !important;
   }

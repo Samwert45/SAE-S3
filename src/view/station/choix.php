@@ -128,7 +128,7 @@
             <select id="saison" name="saison" class="meteo-select">
                 <?php
                 $anneeActuelle = date('Y');
-                for ($annee = $anneeActuelle - 5; $annee <= $anneeActuelle + 5; $annee++) {
+                for ($annee = $anneeActuelle - 10; $annee <= $anneeActuelle; $annee++) {
                     echo "<optgroup label='$annee'>";
                     echo "<option value='$annee-printemps'>Printemps $annee</option>";
                     echo "<option value='$annee-ete'>Été $annee</option>";
@@ -144,7 +144,7 @@
             <label for="annee" class="meteo-label">Sélectionner une année :</label>
             <select id="annee" name="annee" class="meteo-select">
                 <?php
-                for ($annee = $anneeActuelle - 10; $annee <= $anneeActuelle + 5; $annee++) {
+                for ($annee = $anneeActuelle - 10; $annee <= $anneeActuelle; $annee++) {
                     echo "<option value='$annee'>$annee</option>";
                 }
                 ?>

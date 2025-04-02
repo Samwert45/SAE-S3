@@ -24,7 +24,6 @@
         if ($station) {
             // Construire les données de la station
             echo "<ul class='station-info-list'>";
-            echo "sasd";
             echo "<li><span class='info-label'>Nom de la station:</span> <span class='info-value'>" . htmlspecialchars($station->getNom()) . "</span></li>";
             echo "<li><span class='info-label'>Code Station:</span> <span class='info-value'>" . htmlspecialchars($station->getId_station()) . "</span></li>";
             echo "<li><span class='info-label'>Altitude:</span> <span class='info-value'>" . htmlspecialchars($station->getAltitude()) . " mètres</span></li>";
@@ -78,8 +77,8 @@ for ($i = 0; $i < 7; $i++) {
 
     $labels2[] = $jourEnFrancais; // Stocke le jour en français
 
-    if (isset($stationpardate[$i+1][0])) {
-        $values2[] = $stationpardate[$i+1][0]->getPression() /100 ?? 0;
+    if (isset($stationpardate[$i][0])) {
+        $values2[] = $stationpardate[$i][0]->getPression() /100 ?? 0;
     } else {
         $values2[] = 0;
     }
@@ -413,7 +412,7 @@ new Chart(ctx, gaugeConfig);
     // Date de départ (premier jour)
     $dateDepart = isset($stationpardate[1][1]) ? strtotime($stationpardate[1][1]) : time();
 
-    for ($i = 1; $i <= 7; $i++) {
+    for ($i = 0; $i <= 7; $i++) {
         // Initialize default values
         $jourEnAnglais = "Unknown";
         $forecastValue = "données indisponibles";
@@ -435,6 +434,7 @@ new Chart(ctx, gaugeConfig);
 </ul>
 
 </div>
+
 </div>
     
 </div>
@@ -603,12 +603,10 @@ for ($i = 0; $i < 7; $i++) {
         'Sunday' => 'Dimanche'
     );
 
-    // Date de départ
-    $dateDepart = isset($stationpardate[0][1]) ? strtotime($stationpardate[1][1]) : time();
+    $dateStr = $stationpardate[0][1]; // Récupère la date
+    $jourEnAnglais = (new \DateTime($dateStr))->format('l'); // Jour en anglais
+    $jourEnFrancais = $joursEnFrancais[$jourEnAnglais]; 
 
-
-        $jourEnFrancais = $joursEnFrancais[$jourEnAnglais];
-        
         // Récupération de la tendance barométrique
         $tendanceBarometrique = isset($stationpardate[$i][0]) ? ($stationpardate[$i][0]->gettypetendancebarometrique() ?? 'no data') : 0;
     ?>
@@ -729,7 +727,7 @@ document.addEventListener("DOMContentLoaded", function() {
     if (region) {
         let nv = document.querySelector('[id="' + region + '"]'); 
         if (nv) {
-            nv.style.fill = "red";
+            nv.style.fill = "#D32F2F";
         } else {
             console.error("Élément introuvable !");
         }
