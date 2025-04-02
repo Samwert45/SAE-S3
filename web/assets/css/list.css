@@ -50,7 +50,9 @@ footer {
     height: auto;
     width: 150px;
 }
-
+.infogranuanto{
+    background-image: url('../../assets/img/8.jpg');
+}
 .tout{
     display: flex;
     flex-direction: row;
@@ -143,6 +145,7 @@ header ul li img:hover {
 .carousel {
   position: relative;
   width: 100%;
+  min-width: 500px;
   overflow: hidden;
   display: flex;
   border-radius: 10px;
@@ -248,7 +251,7 @@ a {
 
 
 
-.dashboard-container {
+.aboard-container {
   width: 450px;
   display: flex;
   flex-direction: column;

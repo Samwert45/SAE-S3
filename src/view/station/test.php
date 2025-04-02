@@ -16,7 +16,7 @@ if (isset($valeurs) && $valeurs !== null) {
     --primary-color: #4a6fa5;
     --secondary-color: #166088;
     --accent-color: #4ecdc4;
-    --background-dark: #1e1e2f;
+    
     --card-bg: #27293d;
     --text-color: #ffffff;
     --text-secondary: #cbd5e0;
@@ -33,18 +33,16 @@ if (isset($valeurs) && $valeurs !== null) {
 
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background-image: url('../../../web/assets/img/8.jpg');
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed;
     color: var(--text-color);
     line-height: 1.6;
     min-height: 100vh;
     display: block;
     padding: 1rem;
+    margin-bottom: 5%;
 }
 
 .dashboard-container {
+    margin-top: 15%;
     width: 100%;
     max-width: 1500px;
     margin: 0 auto;
@@ -52,9 +50,9 @@ body {
     grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
     gap: 1rem;
     padding: 1rem;
-    background-color: rgba(30, 30, 46, 0.8);
+    background-color: transparent;
     border-radius: 15px;
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.87);
     backdrop-filter: blur(10px);
     position: relative;
     z-index: 1;
@@ -298,7 +296,7 @@ body {
 }
     </style>
 </head>
-<body>
+<body class="infogranuanto">
     <div class="dashboard-container">
         
         <!-- Temperature Card -->
