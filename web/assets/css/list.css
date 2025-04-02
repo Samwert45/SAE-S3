@@ -2129,3 +2129,23 @@ optgroup {
     font-size: 14px;
   }
 }
+.special-links {
+    margin: 20px 0;
+}
+
+.osm-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    background-color: #4a6fa5;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+.osm-link:hover {
+    background-color: #3a5982;
+}

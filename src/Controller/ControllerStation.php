@@ -56,8 +56,6 @@ class ControllerStation extends GenericController {
         }
     }
 
-
-
     public static function readStationDash() {
         $id_station = $_GET["station_id"];
         $stationpardate = [];
@@ -136,28 +134,26 @@ class ControllerStation extends GenericController {
         $stations = (new StationRepository())->selectAll();
         self::afficheVue('station/test.php', ['valeurs' => $valeurs], 'Dashboard');
     }
-/*
-    public static function semaine(){
-        if (isset($_GET["semaine"]) && isset($_GET["annee"])){
-            $NumSemaineChoisi = $_GET["semaine"];
-            $AnneeChoisi = $_GET["annee"];
-            $dateChoisi = new \DateTime();
-            $dateChoisi->setISODate($AnneeChoisi, $NumSemaineChoisi);
-            for ($i=0; $i < 7; $i++) {
-                $jour = clone $dateChoisi;
-                $jour->modify("+$i day");
-                $DataJour = (new MeteoRepository())->fetchMeteoDataDate("78897",$jour->format('Y-m-d'));
-                $DataMeteoSemaine[$i] = $DataJour;
+
+    public static function openstreetmap() {
+        $stations = (new StationRepository())->selectAll();
+        
+        // Récupérer les données météo pour chaque station
+        $meteoData = [];
+        foreach ($stations as $station) {
+            $meteoRepo = new MeteoRepository();
+            $meteo = $meteoRepo->fetchMeteoData($station->getId_station());
+            if ($meteo) {
+                $meteoData[$station->getId_station()] = $meteo;
             }
-            self::afficheVue('station/semaine.php', ['DataMeteoSemaine' => $DataMeteoSemaine], 'Liste des stations');
-        } else {
-
         }
+        
+        self::afficheVue('station/openstreetmap.php', [
+            'stations' => $stations,
+            'meteoData' => $meteoData
+        ], 'Carte OpenStreetMap');
     }
-
-*/
     
 }
-
 
 ?>
