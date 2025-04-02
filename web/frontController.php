@@ -1,12 +1,5 @@
 <?php
-require_once __DIR__ . '/../src/Lib/Psr4AutoloaderClass.php';
-
-// instantiate the loader
-$loader = new App\SAE3\Lib\Psr4AutoloaderClass();
-// register the base directories for the namespace prefix
-$loader->addNamespace('App\SAE3', __DIR__ . '/../src');
-// register the autoloader
-$loader->register();
+require __DIR__ . '/../vendor/autoload.php';
 
 use App\SAE3\Controller\GenericController;
 use App\SAE3\Controller\ControllerMeteotheque;
