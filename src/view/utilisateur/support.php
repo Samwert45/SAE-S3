@@ -1,4 +1,8 @@
 <link rel="stylesheet" href="../web/assets/css/support.css">
+<?php
+    use App\SAE3\Lib\ConnexionUtilisateur;
+?>
+<div id="userData" data-client="<?php echo ConnexionUtilisateur::getLoginUtilisateurConnecte(); ?>"></div>
 <div id="supportChatContainer" class="support-container">
     <div id="supportChatHeader" class="support-header">
         <h3>Chat</h3>
