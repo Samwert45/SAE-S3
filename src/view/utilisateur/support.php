@@ -10,7 +10,7 @@
     </div>
     
     <div id="supportRoomSection" class="support-room-section">
-        <form id="supportRoomChoice" class="support-room-form">
+        <form id="supportRoomChoice" class="support-room-form<?php if (ConnexionUtilisateur::estAdministrateur()){ echo " active";} ?>">
             <input type="text" id="supportRoomInput" class="support-input" placeholder="Choose a room..." />
             <button type="submit" class="support-button">Join</button>
         </form>

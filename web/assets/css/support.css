@@ -44,12 +44,26 @@
     background-color: #f9f9f9;
 }
 
+/* Par défaut, le formulaire de choix de salle est caché */
 #supportRoomChoice {
-    display: flex;
-    gap: 10px;
+    display: none;
+    opacity: 0;
+    height: 0;
+    transition: all 0.3s ease;
 }
 
-#supportRoomInput {
+/* Le formulaire n'est visible que pour les administrateurs (avec la classe active) */
+#supportRoomChoice.active {
+    display: flex;
+    opacity: 1;
+    height: auto;
+    gap: 10px;
+    padding: 12px 15px;
+    background-color: #f9f9f9;
+}
+
+/* Style des éléments du formulaire quand il est visible */
+#supportRoomChoice.active .support-input {
     flex-grow: 1;
     padding: 10px;
     border: 1px solid #ddd;
@@ -57,7 +71,7 @@
     font-size: 14px;
 }
 
-#supportRoomChoice button {
+#supportRoomChoice.active .support-button {
     background-color: #3F79AE;
     color: white;
     border: none;
@@ -67,7 +81,7 @@
     transition: background-color 0.2s;
 }
 
-#supportRoomChoice button:hover {
+#supportRoomChoice.active .support-button:hover {
     background-color: #2D5D86;
 }
 
